@@ -1,0 +1,10 @@
+// Variables SASS de Vuetify con la marca [Br]andisfera
+@use 'vuetify/settings' with (
+  $body-font-family: ('Atkinson Hyperlegible', system-ui, sans-serif),
+  $heading-font-family: ('Nunito', ui-rounded, system-ui, sans-serif),
+  $border-radius-root: 12px,
+  $button-height: 44px,
+  $button-font-weight: 700,
+  $button-text-transform: none,
+  $button-text-letter-spacing: 0,
+);
