@@ -11,7 +11,7 @@ const primero = id => MUESTRAS[id].lineal[0]
 </script>
 <template>
   <section class="paso-actual">
-    <h1>7. Iconos</h1>
+    <h1>6. Iconos</h1>
     <p>Elige la familia y cómo se dibujan. Abajo ves cómo quedan.</p>
     <v-select v-model="E.familia" :items="FAMILIAS" item-title="n" item-value="id" label="Familia de iconos">
       <template #item="{ props, item }">

@@ -2,15 +2,6 @@
 
 /* ===== Datos ===== */
 export const ELEMENTOS = "H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr".split(" ");
-export const MADRES = {
-  artehelio: {
-    nombre: "Art[He]lio",
-    reglas: ["Valores de Quantiverso como base", "El sol de Art[He]lio: naranja solar como color común", "WCAG AA en claro y oscuro"],
-    valores: ["Universal", "Humor", "Gratuito", "Libertad", "Confianza"],
-    tono: 30, elemento: true, gato: true
-  },
-  libre: { nombre: "Libre", reglas: ["Sin reglas heredadas"], valores: null, tono: null, elemento: false, gato: false }
-};
 export const SATELITES = {
   Universal: ["para todos", "sin barreras", "en cualquier idioma"], Humor: ["cercano", "ingenioso", "sin solemnidad"],
   Gratuito: ["sin muros de pago", "sin anuncios", "sin letra pequeña"], Libertad: ["sin cuenta", "tus datos son tuyos", "exporta cuando quieras"],
@@ -69,7 +60,7 @@ export const NOMBRES_COLOR = { primario: "Primario", secundario: "Secundario", t
 export function esc(s) { return String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch])); }
 
 export const estadoInicial = () => ({
-  paso: 1, usarIA: true, iaElegida: false, chatListo: false, elemento: false, gato: false, idea: "", refs: [], madre: "artehelio", nombres: [], nombre: "", valores: [],
+  paso: 1, usarIA: true, iaElegida: false, chatListo: false, elemento: false, gato: false, idea: "", refs: [], nombres: [], nombre: "", valores: [],
   colores: {}, tipo: 0, tipoPropio: { t: "Nunito", x: "Atkinson Hyperlegible" }, campos: { iconos: true, posicion: "dentro", lado: "izquierda" }, familia: "material", modo: "lineal", simbolo: "círculo", locks: {}, semilla: Math.floor(Math.random() * 1e6)
 });
 let E = estadoInicial();
@@ -120,14 +111,14 @@ export function genNombres() {
   return [...set].map(n => ({ base: n, motivo: "Sale de «" + base.find(b => n.toLowerCase().includes(b.slice(0, 3))) + "»" }));
 }
 export function genValores() {
-  const madre = MADRES[E.madre].valores;
+  const madre = null; // sin herencia: las marcas del usuario parten de cero
   const pool = madre ? [...madre.slice(0, 3), ...VALORES_EXTRA] : [...VALORES_EXTRA, "Confianza", "Libertad"];
   const out = madre ? madre.slice(0, 3) : [];
   while (out.length < 5) { const v = pick(pool); if (!out.includes(v)) out.push(v); }
-  return out.map(n => ({ nombre: n, satelites: [...SATELITES[n]] }));
+  return out.map(n => ({ nombre: n, satelites: [...SATELITES[n]], bloq: { nombre: false, sat: [false, false, false] } }));
 }
 export function genColores() {
-  const tonoMadre = MADRES[E.madre].tono;
+  const tonoMadre = null;
   const h = tonoMadre !== null ? (tonoMadre + (rnd() * 60 - 30) + 360) % 360 : rnd() * 360;
   const s = 55 + rnd() * 25, l = 42 + rnd() * 12;
   return {
@@ -139,7 +130,18 @@ export function generar(pasos) {
   for (const p of pasos) {
     if (E.locks[p]) continue;
     if (p === 3) { E.nombres = genNombres(); if (!E.nombres.some(n => n.base === E.nombre)) E.nombre = ""; }
-    if (p === 4) E.valores = genValores();
+    if (p === 4) {
+      // Candados por campo: lo bloqueado se queda; lo demás se renueva sin repetir valores bloqueados.
+      const viejos = E.valores, nuevos = genValores();
+      if (!viejos.length) { E.valores = nuevos; continue; }
+      const fijos = viejos.filter(v => v.bloq?.nombre).map(v => v.nombre);
+      const libres = nuevos.filter(n => !fijos.includes(n.nombre));
+      E.valores = viejos.map(v => {
+        const b = v.bloq || { nombre: false, sat: [false, false, false] };
+        const n = b.nombre ? { nombre: v.nombre, satelites: SATELITES[v.nombre] ? [...SATELITES[v.nombre]] : v.satelites } : libres.shift() || nuevos[0];
+        return { nombre: n.nombre, satelites: v.satelites.map((s, j) => b.sat?.[j] ? s : n.satelites[j]), bloq: { nombre: !!b.nombre, sat: [...(b.sat || [false, false, false])] } };
+      });
+    }
     if (p === 5) E.colores = genColores();
     if (p === 6) E.tipo = Math.floor(rnd() * TIPOS.length);
     if (p === 7) { const f = pick(FAMILIAS); E.familia = f.id; E.modo = pick(f.modos); }
@@ -176,7 +178,7 @@ const variante_ = variante;
 
 export function tokens() {
   const col = {}; for (const k of Object.keys(NOMBRES_COLOR)) col[k] = { $type: "color", $value: E.colores[k], claro: { $type: "color", $value: variante(E.colores[k], FONDO_CLARO) }, oscuro: { $type: "color", $value: variante(E.colores[k], FONDO_OSCURO) } };
-  return { marca: { nombre: { $type: "string", $value: nombreFinal().plano }, madre: { $type: "string", $value: MADRES[E.madre].nombre } }, color: col,
+  return { marca: { nombre: { $type: "string", $value: nombreFinal().plano } }, color: col,
     fuente: { titulos: { $type: "fontFamily", $value: tipoActual().t }, texto: { $type: "fontFamily", $value: tipoActual().x } },
     iconos: { familia: { $type: "string", $value: FAMILIAS.find(f => f.id === E.familia).n }, modo: { $type: "string", $value: E.modo } },
     valores: E.valores.map(v => ({ nombre: v.nombre, satelites: v.satelites })),

@@ -31,7 +31,7 @@ function seguir() { if (!puedeSeguir.value) return; if (i.value < PREGUNTAS.leng
         <p>Puedes cambiarlo cuando quieras en tu perfil.</p>
         <v-item-group v-model="P.usarIA" mandatory class="d-flex flex-column ga-2" role="radiogroup" aria-label="Uso de IA">
           <TarjetaOpcion :valor="true"><b>Sí, con IA</b> (recomendado)<br><span class="text-body-2 text-medium-emphasis">Te propone nombres, colores y textos a partir de tu idea.{{ ia.disponible ? '' : ' Ahora no está conectada: usaré mis reglas hasta que lo esté.' }}</span></TarjetaOpcion>
-          <TarjetaOpcion :valor="false"><b>No, sin IA</b><br><span class="text-body-2 text-medium-emphasis">Uso mis propias reglas. Tu nombre destacará un elemento químico entre corchetes, como [Br]andisfera.</span></TarjetaOpcion>
+          <TarjetaOpcion :valor="false"><b>No, sin IA</b><br><span class="text-body-2 text-medium-emphasis">Uso mis propias reglas para proponerte nombres, colores y textos.</span></TarjetaOpcion>
         </v-item-group>
       </v-window-item>
       <v-window-item :value="3">

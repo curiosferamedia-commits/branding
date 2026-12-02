@@ -25,3 +25,6 @@ p { margin: 0 0 12px; }
 /* Interlineados enteros (múltiplos de 4) en las clases de texto y mensajes de campos de Vuetify */
 .text-body-1 { line-height: 24px !important; } .text-body-2 { line-height: 20px !important; } .text-caption { line-height: 16px !important; }
 .v-input__details { min-height: 24px; padding-top: 4px; } .v-messages__message { line-height: 16px; }
+/* Estructura de app: la página no se desplaza; solo el contenido (v-main scrollable). Cabecera y pies siempre fijos. */
+html, body { overflow: hidden !important; height: 100%; }
+.v-application__wrap { height: 100dvh; min-height: 0; }

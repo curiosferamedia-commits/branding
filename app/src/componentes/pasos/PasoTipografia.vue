@@ -9,7 +9,7 @@ function alternar() { personalizar.value = !personalizar.value; if (personalizar
 </script>
 <template>
   <section class="paso-actual">
-    <h1>6. Tipografía</h1>
+    <h1>5. Tipografía</h1>
     <p>Elige la pareja: una letra para títulos y otra para el texto.</p>
     <v-item-group v-model="E.tipo" mandatory class="lista" role="radiogroup" aria-label="Parejas tipográficas">
       <TarjetaOpcion v-for="(t, i) in TIPOS" :key="i" :valor="i">

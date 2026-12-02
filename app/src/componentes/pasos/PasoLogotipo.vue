@@ -4,9 +4,8 @@ import { E } from '../../estado'
 </script>
 <template>
   <section class="paso-actual">
-    <h1>8. Logotipo</h1>
+    <h1>7. Logotipo</h1>
     <p>Horizontal, vertical e icono, en claro y oscuro.</p>
-    <v-checkbox v-model="E.gato" label="Esconder un gato sutil en el símbolo, como en Quantiverso (opcional)" />
     <v-radio-group v-model="E.simbolo" label="Símbolo" inline>
       <v-radio v-for="s in SIMBOLOS" :key="s" :value="s" :label="s" />
     </v-radio-group>

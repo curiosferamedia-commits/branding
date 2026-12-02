@@ -18,7 +18,7 @@ const ranura = computed(() => ({ dentro: { izquierda: 'prepend-inner', derecha: 
 </script>
 <template>
   <section class="paso-actual">
-    <h1>9. Componentes</h1>
+    <h1>8. Componentes</h1>
     <p>Así queda tu marca en botones y en un formulario.</p>
     <v-card class="pa-4 mb-4">
       <h2 class="mt-0">Iconos en los campos</h2>

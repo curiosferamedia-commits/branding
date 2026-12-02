@@ -5,7 +5,6 @@ import CargaQuantiverso from './componentes/CargaQuantiverso.vue'
 import CabeceraApp from './componentes/CabeceraApp.vue'
 import ChatInicio from './componentes/ChatInicio.vue'
 import NavPasos from './componentes/NavPasos.vue'
-import PasoMadre from './componentes/pasos/PasoMadre.vue'
 import PasoNombre from './componentes/pasos/PasoNombre.vue'
 import PasoValores from './componentes/pasos/PasoValores.vue'
 import PasoColores from './componentes/pasos/PasoColores.vue'
@@ -22,7 +21,7 @@ import PantallaBienvenida from './componentes/cuenta/PantallaBienvenida.vue'
 import PantallaPerfil from './componentes/cuenta/PantallaPerfil.vue'
 import { URL_FUENTES } from './logica/marca'
 
-const PASOS = { 2: PasoMadre, 3: PasoNombre, 4: PasoValores, 5: PasoColores, 6: PasoTipografia, 7: PasoIconos, 8: PasoLogotipo, 9: PasoComponentes, 10: PasoExportar }
+const PASOS = { 3: PasoNombre, 4: PasoValores, 5: PasoColores, 6: PasoTipografia, 7: PasoIconos, 8: PasoLogotipo, 9: PasoComponentes, 10: PasoExportar }
 const actual = computed(() => PASOS[E.paso])
 // La carga se cierra cuando la app está lista de verdad: fuentes cargadas y estado de la IA comprobado.
 const listo = ref(false)
@@ -44,7 +43,7 @@ onMounted(async () => {
   <v-app>
     <CargaQuantiverso :listo="listo" />
     <CabeceraApp />
-    <v-main>
+    <v-main scrollable>
       <v-container v-if="vista !== 'app'" class="contenedor">
         <PantallaAcceso v-if="vista === 'acceso'" />
         <PantallaBienvenida v-else-if="vista === 'bienvenida'" />
@@ -52,8 +51,8 @@ onMounted(async () => {
       </v-container>
       <v-container v-else class="contenedor">
         <template v-if="E.paso > 1">
-          <p class="paso-texto" aria-live="polite">Paso {{ E.paso }} de 10</p>
-          <v-progress-linear :model-value="E.paso * 10" aria-label="Progreso" />
+          <p class="paso-texto" aria-live="polite">Paso {{ E.paso - 1 }} de 9</p>
+          <v-progress-linear :model-value="(E.paso - 1) / 9 * 100" aria-label="Progreso" />
         </template>
         <ChatInicio v-if="E.paso === 1" />
         <component :is="actual" v-else :key="E.paso" />

@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from 'vue'
-import { NOMBRES_COLOR, tipoActual, FAMILIAS, MADRES, nombreFinal, variante, FONDO_CLARO, FONDO_OSCURO, logoSVG, tokens, css, vuetify, slug } from '../../logica/marca'
+import { NOMBRES_COLOR, tipoActual, FAMILIAS, nombreFinal, variante, FONDO_CLARO, FONDO_OSCURO, logoSVG, tokens, css, vuetify, slug } from '../../logica/marca'
 import { E, avisar, empezarDeNuevo } from '../../estado'
 import MuestraColor from '../atomos/MuestraColor.vue'
 const n = computed(() => nombreFinal())
@@ -22,11 +22,10 @@ const botones = [['tokens', 'Tokens (JSON)', 'lucide:braces'], ['css', 'Variable
 </script>
 <template>
   <section class="paso-actual">
-    <h1>10. Exportar</h1>
+    <h1>9. Exportar</h1>
     <v-card class="pa-4 resumen">
       <h2 class="mt-0" v-html="n.html" />
       <p>{{ E.idea }}</p>
-      <p>Marca madre: {{ MADRES[E.madre].nombre }}</p>
       <h3>Valores</h3>
       <v-list density="compact" class="pa-0 lista-texto" bg-color="transparent">
         <v-list-item v-for="v in E.valores" :key="v.nombre" class="px-0" :title="v.nombre" :subtitle="v.satelites.join(', ')" />

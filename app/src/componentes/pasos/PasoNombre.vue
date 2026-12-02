@@ -2,14 +2,12 @@
 import { formatoNombre, generar } from '../../logica/marca'
 import { E, errores, nombreMano } from '../../estado'
 import TarjetaOpcion from '../atomos/TarjetaOpcion.vue'
-function elemento(v) { E.elemento = v; if (!E.locks[3]) generar([3]) }
 function elegir(base) { E.nombre = base; nombreMano.value = ''; errores.nombre = false }
 </script>
 <template>
   <section class="paso-actual">
-    <h1>3. Nombre</h1>
+    <h1>2. Nombre</h1>
     <p>Elige uno.</p>
-    <v-checkbox :model-value="E.elemento" label="Destacar un elemento químico entre corchetes, como [Br]andisfera (opcional)" @update:model-value="elemento" />
     <v-item-group :model-value="E.nombre" class="lista" role="radiogroup" aria-label="Nombres propuestos" @update:model-value="elegir">
       <TarjetaOpcion v-for="n in E.nombres" :key="n.base" :valor="n.base">
         <strong class="titulo" v-html="formatoNombre(n.base, E.elemento).html" /> <span class="motivo">· {{ n.motivo }}</span>

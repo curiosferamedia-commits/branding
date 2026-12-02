@@ -11,7 +11,7 @@ const fila = k => { const c = E.colores[k], cc = contraste(c, FONDO_CLARO), co =
 </script>
 <template>
   <section class="paso-actual">
-    <h1>5. Colores</h1>
+    <h1>4. Colores</h1>
     <p>Toca un color para cambiarlo.</p>
     <v-list class="lista pa-2" rounded="lg" border bg-color="surface">
       <v-list-item v-for="(n, k) in NOMBRES_COLOR" :key="k" class="color" rounded min-height="56" :title="n" :subtitle="E.colores[k]"
