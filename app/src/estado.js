@@ -1,5 +1,5 @@
 import { reactive, ref } from 'vue'
-import { estadoInicial, usarEstado, generar, marcarElemento } from './logica/marca'
+import { estadoInicial, usarEstado, generar, marcarElemento, contraste, variante, FONDO_CLARO } from './logica/marca'
 import { iaDisponible } from './logica/ia'
 
 // Estado único de la app. La lógica de la fase 3 trabaja sobre este mismo objeto reactivo.
@@ -24,6 +24,14 @@ export function otraPropuesta() {
 
 // Cabecera y pie quedan fijos porque solo se desplaza el contenido (v-main scrollable), también dentro de visores que no fijan elementos.
 export const zonaScroll = () => document.querySelector('.v-main__scroller')
+
+// Ajusta lo justo los colores sin candado que no llegan a 4,5:1 sobre fondo claro (el modo oscuro ya usa su variante).
+export function corregirContraste() {
+  const malos = Object.keys(E.colores).filter(k => !E.bloqColores[k] && contraste(E.colores[k], FONDO_CLARO) < 4.5)
+  if (!malos.length) return
+  copia = JSON.stringify(E); malos.forEach(k => { E.colores[k] = variante(E.colores[k], FONDO_CLARO) })
+  avisar(malos.length === 1 ? 'Color corregido para que se lea bien' : malos.length + ' colores corregidos para que se lean bien', true)
+}
 
 export const errores = reactive({ idea: false, nombre: false })
 export const nombreMano = ref('')

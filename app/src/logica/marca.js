@@ -53,6 +53,16 @@ export function variante(hex, fondo, objetivo = 4.5) {
   while (contraste(out, fondo) < objetivo && n < 100) { l = clamp(l + (oscurecer ? -1 : 1), 0, 100); out = hslHex(h, s, l); n++; }
   return out;
 }
+/** Mezcla un color con otro (blanco o negro) en un porcentaje: 0 = igual, 100 = el otro color. */
+export function mezcla(hex, con, pct) {
+  const a = hex.match(/\w\w/g).map(x => parseInt(x, 16)), b = con.match(/\w\w/g).map(x => parseInt(x, 16)), t = pct / 100;
+  return "#" + a.map((v, i) => Math.round(v + (b[i] - v) * t).toString(16).padStart(2, "0")).join("").toUpperCase();
+}
+/** Tonos más claro y más oscuro de un color de la marca, con el porcentaje que elige el usuario (30 % por defecto). */
+export function tonosDe(k) {
+  const t = E.tonos[k] || { claro: 30, oscuro: 30 }, c = E.colores[k];
+  return { pctClaro: t.claro, pctOscuro: t.oscuro, claro: mezcla(c, "#FFFFFF", t.claro), oscuro: mezcla(c, "#000000", t.oscuro) };
+}
 export function texto(hexFondo) { return contraste(hexFondo, "#FFFFFF") >= contraste(hexFondo, "#111111") ? "#FFFFFF" : "#111111"; }
 
 
@@ -61,7 +71,7 @@ export function esc(s) { return String(s).replace(/[&<>"']/g, ch => ({ "&": "&am
 
 export const estadoInicial = () => ({
   paso: 1, usarIA: true, iaElegida: false, chatListo: false, elemento: false, gato: false, idea: "", refs: [], nombres: [], nombre: "", valores: [],
-  colores: {}, tipo: 0, tipoPropio: { t: "Nunito", x: "Atkinson Hyperlegible" }, campos: { iconos: true, posicion: "dentro", lado: "izquierda" }, familia: "material", modo: "lineal", simbolo: "círculo", locks: {}, semilla: Math.floor(Math.random() * 1e6)
+  colores: {}, bloqColores: {}, tonos: {}, tipo: 0, tipoPropio: { t: "Nunito", x: "Atkinson Hyperlegible" }, iconosCampos: { f1: "dentro-izquierda", f2: "dentro-izquierda", f3: "dentro-izquierda" }, familia: "material", modo: "lineal", simbolo: "círculo", locks: {}, semilla: Math.floor(Math.random() * 1e6)
 });
 let E = estadoInicial();
 /** Conecta la lógica con el estado reactivo de Vue. */
@@ -142,7 +152,7 @@ export function generar(pasos) {
         return { nombre: n.nombre, satelites: v.satelites.map((s, j) => b.sat?.[j] ? s : n.satelites[j]), bloq: { nombre: !!b.nombre, sat: [...(b.sat || [false, false, false])] } };
       });
     }
-    if (p === 5) E.colores = genColores();
+    if (p === 5) { const n = genColores(); for (const k of Object.keys(n)) if (!E.bloqColores[k] || !E.colores[k]) E.colores[k] = n[k]; }
     if (p === 6) E.tipo = Math.floor(rnd() * TIPOS.length);
     if (p === 7) { const f = pick(FAMILIAS); E.familia = f.id; E.modo = pick(f.modos); }
     if (p === 8) E.simbolo = pick(SIMBOLOS);
@@ -177,21 +187,21 @@ const variante_ = variante;
 
 
 export function tokens() {
-  const col = {}; for (const k of Object.keys(NOMBRES_COLOR)) col[k] = { $type: "color", $value: E.colores[k], claro: { $type: "color", $value: variante(E.colores[k], FONDO_CLARO) }, oscuro: { $type: "color", $value: variante(E.colores[k], FONDO_OSCURO) } };
+  const col = {}; for (const k of Object.keys(NOMBRES_COLOR)) col[k] = { $type: "color", $value: E.colores[k], claro: { $type: "color", $value: variante(E.colores[k], FONDO_CLARO) }, oscuro: { $type: "color", $value: variante(E.colores[k], FONDO_OSCURO) }, "tono-claro": { $type: "color", $value: tonosDe(k).claro }, "tono-oscuro": { $type: "color", $value: tonosDe(k).oscuro } };
   return { marca: { nombre: { $type: "string", $value: nombreFinal().plano } }, color: col,
     fuente: { titulos: { $type: "fontFamily", $value: tipoActual().t }, texto: { $type: "fontFamily", $value: tipoActual().x } },
     iconos: { familia: { $type: "string", $value: FAMILIAS.find(f => f.id === E.familia).n }, modo: { $type: "string", $value: E.modo } },
     valores: E.valores.map(v => ({ nombre: v.nombre, satelites: v.satelites })),
-    formularios: { iconos: { $type: "string", $value: E.campos.iconos ? E.campos.posicion + "-" + E.campos.lado : "sin iconos" } } };
+    formularios: { iconos: Object.fromEntries(Object.entries(E.iconosCampos).map(([k, v]) => [{ f1: "nombre", f2: "correo", f3: "tipo" }[k], { $type: "string", $value: v }])) } };
 }
 export function css() {
-  const l = Object.keys(NOMBRES_COLOR).map(k => `  --color-${k}: ${variante(E.colores[k], FONDO_CLARO)};`).join("\n");
+  const l = Object.keys(NOMBRES_COLOR).map(k => `  --color-${k}: ${variante(E.colores[k], FONDO_CLARO)};\n  --color-${k}-tono-claro: ${tonosDe(k).claro};\n  --color-${k}-tono-oscuro: ${tonosDe(k).oscuro};`).join("\n");
   const o = Object.keys(NOMBRES_COLOR).map(k => `  --color-${k}: ${variante(E.colores[k], FONDO_OSCURO)};`).join("\n");
   return `/* ${nombreFinal().plano} · generado con [Br]andisfera */\n:root {\n${l}\n  --fuente-titulos: "${tipoActual().t}", sans-serif;\n  --fuente-texto: "${tipoActual().x}", sans-serif;\n}\n@media (prefers-color-scheme: dark) {\n  :root {\n${o.replace(/^/gm, "  ")}\n  }\n}\n`;
 }
 export function vuetify() {
   const map = { primario: "primary", secundario: "secondary", terciario: "accent", exito: "success", error: "error", aviso: "warning", info: "info" };
-  const tema = fondo => Object.keys(map).map(k => `        ${map[k]}: '${variante(E.colores[k], fondo)}',`).join("\n");
+  const tema = fondo => Object.keys(map).map(k => `        ${map[k]}: '${variante(E.colores[k], fondo)}',\n        '${map[k]}-lighten-1': '${tonosDe(k).claro}',\n        '${map[k]}-darken-1': '${tonosDe(k).oscuro}',`).join("\n");
   return `// ${nombreFinal().plano} · tema de Vuetify 3 generado con [Br]andisfera\nimport { createVuetify } from 'vuetify'\n\nexport default createVuetify({\n  theme: {\n    defaultTheme: 'claro',\n    themes: {\n      claro: { dark: false, colors: {\n        background: '#FFFFFF', surface: '#FFFFFF',\n${tema(FONDO_CLARO)}\n      } },\n      oscuro: { dark: true, colors: {\n        background: '${FONDO_OSCURO}', surface: '#1E1E1E',\n${tema(FONDO_OSCURO)}\n      } },\n    },\n  },\n  defaults: { global: { ripple: true }, VBtn: { rounded: 'lg' } },\n})\n\n// Fuentes: ${tipoActual().t} (títulos) y ${tipoActual().x} (texto), de Google Fonts.\n// Iconos: ${FAMILIAS.find(f => f.id === E.familia).n} (${E.modo}).\n`;
 }
 export function slug() { return nombreFinal().plano.toLowerCase().replace(/[\[\]]/g, "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-"); }

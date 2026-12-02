@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from 'vue'
+import { zipSync, strToU8 } from 'fflate'
 import { NOMBRES_COLOR, tipoActual, FAMILIAS, nombreFinal, variante, FONDO_CLARO, FONDO_OSCURO, logoSVG, tokens, css, vuetify, slug } from '../../logica/marca'
 import { E, avisar, empezarDeNuevo } from '../../estado'
 import MuestraColor from '../atomos/MuestraColor.vue'
@@ -8,6 +9,19 @@ const fam = computed(() => FAMILIAS.find(f => f.id === E.familia))
 function descargar(nombre, contenido, tipo) {
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([contenido], { type: tipo })); a.download = nombre
   document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove() }, 500)
+}
+// Todo en un .zip: tokens, CSS, tema de Vuetify, los 6 logotipos SVG y un LEEME con el resumen de la marca.
+function zipTodo() {
+  const s = slug(), t = tokens()
+  const leeme = [`${n.value.plano} · marca generada con [Br]andisfera`, '', `Idea: ${E.idea}`, '',
+    'Colores:', ...Object.keys(NOMBRES_COLOR).map(k => `  ${NOMBRES_COLOR[k]}: ${E.colores[k]} (texto en claro ${variante(E.colores[k], FONDO_CLARO)}, en oscuro ${variante(E.colores[k], FONDO_OSCURO)})`), '',
+    `Tipografía: ${tipoActual().t} (títulos) y ${tipoActual().x} (texto), de Google Fonts.`, `Iconos: ${fam.value.n}, ${E.modo}.`, '',
+    'Valores:', ...E.valores.map(v => `  ${v.nombre}: ${v.satelites.join(', ')}`), '',
+    'Archivos:', `  ${s}.tokens.json  tokens de diseño (formato W3C)`, `  ${s}.css  variables CSS (claro y oscuro)`, `  ${s}.vuetify.js  tema de Vuetify 3`, '  logotipos/  horizontal, vertical e icono, en claro y oscuro (SVG)', ''].join('\n')
+  const archivos = { 'LEEME.txt': strToU8(leeme), [`${s}.tokens.json`]: strToU8(JSON.stringify(t, null, 2)), [`${s}.css`]: strToU8(css()), [`${s}.vuetify.js`]: strToU8(vuetify()) }
+  for (const v of ['horizontal', 'vertical', 'icono']) for (const m of ['claro', 'oscuro']) archivos[`logotipos/${s}-${v}-${m}.svg`] = strToU8(logoSVG(v, m))
+  descargar(`${s}-marca.zip`, zipSync({ [s]: archivos }), 'application/zip')
+  avisar('Descargando tu marca en un .zip')
 }
 function exportar(que) {
   const s = slug()
@@ -46,6 +60,8 @@ const botones = [['tokens', 'Tokens (JSON)', 'lucide:braces'], ['css', 'Variable
       </v-row>
     </v-card>
     <h2>Descargas</h2>
+    <v-btn variant="flat" color="primary" size="large" height="52" prepend-icon="lucide:download" class="zip no-print mb-2" :block="$vuetify.display.xs" :width="$vuetify.display.xs ? undefined : 280" @click="zipTodo">Descargar todo (.zip)</v-btn>
+    <p class="text-body-2 text-medium-emphasis no-print mb-4">Tokens, CSS, tema de Vuetify, logotipos SVG y un resumen. O descarga solo lo que necesites:</p>
     <v-row dense class="rejilla no-print">
       <v-col v-for="[k, txt, ic] in botones" :key="k" cols="12" sm="auto">
         <v-btn :prepend-icon="ic" class="justify-start" :block="$vuetify.display.xs" :width="$vuetify.display.xs ? undefined : 232" @click="exportar(k)">{{ txt }}</v-btn>
