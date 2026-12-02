@@ -11,7 +11,7 @@ Se desarrolla con la skill de I+D, fase a fase:
 | 1. Investigación funcional | Aprobada (2026-12-02) | [Alcance funcional](https://claude.ai/artifact/Csa1S1Cz852b9uwmoJQvrs) |
 | 1B. Brainstorming de branding | Cerrada (visto bueno de Moli, 2026-12-02) | [Ficha](docs/ficha-brainstorming.md) |
 | 2. Prototipo funcional + QA | Cerrada (QA liberada + visto bueno de Moli, 2026-12-02) | `prototipos/fase2/` · [QA](docs/qa-fase2.md) |
-| 3. Identidad de marca | En curso | |
+| 3. Identidad de marca | En curso | Nombre: [Br]andisfera (planeta de Art[He]lio). Paleta: fase3/paleta.html |
 | 4. Vue + Vuetify | Pendiente | |
 | 5. Experiencia de usuario | Pendiente | |
 | 6. Prototipo final | Pendiente | |

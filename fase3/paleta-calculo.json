@@ -1,0 +1,227 @@
+{
+ "base": {
+  "primario": {
+   "oklch": "oklch(0.570 0.17 48)",
+   "hex": "#c34e00",
+   "on": "#ffffff",
+   "c_on": 4.76,
+   "c_fondo": 4.66,
+   "oscuro": "#ca672c",
+   "on_oscuro": "#1a1714",
+   "c_oscuro": 4.66
+  },
+  "secundario": {
+   "oklch": "oklch(0.535 0.11 195)",
+   "hex": "#008081",
+   "on": "#ffffff",
+   "c_on": 4.77,
+   "c_fondo": 4.66,
+   "oscuro": "#229090",
+   "on_oscuro": "#1a1714",
+   "c_oscuro": 4.64
+  },
+  "terciario": {
+   "oklch": "oklch(0.565 0.13 285)",
+   "hex": "#6f69be",
+   "on": "#ffffff",
+   "c_on": 4.73,
+   "c_fondo": 4.62,
+   "oscuro": "#7e7ac4",
+   "on_oscuro": "#1a1714",
+   "c_oscuro": 4.65
+  },
+  "success": {
+   "oklch": "oklch(0.540 0.13 148)",
+   "hex": "#2c8240",
+   "on": "#ffffff",
+   "c_on": 4.8,
+   "c_fondo": 4.69,
+   "oscuro": "#4c9158",
+   "on_oscuro": "#1a1714",
+   "c_oscuro": 4.67
+  },
+  "error": {
+   "oklch": "oklch(0.575 0.17 25)",
+   "hex": "#ca4442",
+   "on": "#ffffff",
+   "c_on": 4.75,
+   "c_fondo": 4.65,
+   "oscuro": "#d15f5a",
+   "on_oscuro": "#1a1714",
+   "c_oscuro": 4.67
+  },
+  "warning": {
+   "oklch": "oklch(0.560 0.14 75)",
+   "hex": "#a36500",
+   "on": "#ffffff",
+   "c_on": 4.75,
+   "c_fondo": 4.65,
+   "oscuro": "#ac771d",
+   "on_oscuro": "#1a1714",
+   "c_oscuro": 4.6
+  },
+  "info": {
+   "oklch": "oklch(0.550 0.12 245)",
+   "hex": "#2677b2",
+   "on": "#ffffff",
+   "c_on": 4.81,
+   "c_fondo": 4.7,
+   "oscuro": "#4887bb",
+   "on_oscuro": "#1a1714",
+   "c_oscuro": 4.64
+  }
+ },
+ "viva": {
+  "primario": {
+   "oklch": "oklch(0.575 0.2 45)",
+   "hex": "#d14000",
+   "on": "#ffffff",
+   "c_on": 4.73,
+   "c_fondo": 4.62,
+   "oscuro": "#d75e16",
+   "on_oscuro": "#1a1714",
+   "c_oscuro": 4.68
+  },
+  "secundario": {
+   "oklch": "oklch(0.525 0.13 190)",
+   "hex": "#00817b",
+   "on": "#ffffff",
+   "c_on": 4.74,
+   "c_fondo": 4.64,
+   "oscuro": "#00928c",
+   "on_oscuro": "#1a1714",
+   "c_oscuro": 4.67
+  },
+  "terciario": {
+   "oklch": "oklch(0.565 0.13 285)",
+   "hex": "#6f69be",
+   "on": "#ffffff",
+   "c_on": 4.73,
+   "c_fondo": 4.62,
+   "oscuro": "#7e7ac4",
+   "on_oscuro": "#1a1714",
+   "c_oscuro": 4.65
+  },
+  "success": {
+   "oklch": "oklch(0.540 0.13 148)",
+   "hex": "#2c8240",
+   "on": "#ffffff",
+   "c_on": 4.8,
+   "c_fondo": 4.69,
+   "oscuro": "#4c9158",
+   "on_oscuro": "#1a1714",
+   "c_oscuro": 4.67
+  },
+  "error": {
+   "oklch": "oklch(0.575 0.17 25)",
+   "hex": "#ca4442",
+   "on": "#ffffff",
+   "c_on": 4.75,
+   "c_fondo": 4.65,
+   "oscuro": "#d15f5a",
+   "on_oscuro": "#1a1714",
+   "c_oscuro": 4.67
+  },
+  "warning": {
+   "oklch": "oklch(0.560 0.14 75)",
+   "hex": "#a36500",
+   "on": "#ffffff",
+   "c_on": 4.75,
+   "c_fondo": 4.65,
+   "oscuro": "#ac771d",
+   "on_oscuro": "#1a1714",
+   "c_oscuro": 4.6
+  },
+  "info": {
+   "oklch": "oklch(0.550 0.12 245)",
+   "hex": "#2677b2",
+   "on": "#ffffff",
+   "c_on": 4.81,
+   "c_fondo": 4.7,
+   "oscuro": "#4887bb",
+   "on_oscuro": "#1a1714",
+   "c_oscuro": 4.64
+  }
+ },
+ "sobria": {
+  "primario": {
+   "oklch": "oklch(0.565 0.13 52)",
+   "hex": "#b05c1f",
+   "on": "#ffffff",
+   "c_on": 4.78,
+   "c_fondo": 4.67,
+   "oscuro": "#b87042",
+   "on_oscuro": "#1a1714",
+   "c_oscuro": 4.62
+  },
+  "secundario": {
+   "oklch": "oklch(0.545 0.08 200)",
+   "hex": "#287e82",
+   "on": "#ffffff",
+   "c_on": 4.78,
+   "c_fondo": 4.67,
+   "oscuro": "#4a8d90",
+   "on_oscuro": "#1a1714",
+   "c_oscuro": 4.68
+  },
+  "terciario": {
+   "oklch": "oklch(0.560 0.09 280)",
+   "hex": "#6a6ea8",
+   "on": "#ffffff",
+   "c_on": 4.76,
+   "c_fondo": 4.66,
+   "oscuro": "#7a7eb1",
+   "on_oscuro": "#1a1714",
+   "c_oscuro": 4.63
+  },
+  "success": {
+   "oklch": "oklch(0.540 0.13 148)",
+   "hex": "#2c8240",
+   "on": "#ffffff",
+   "c_on": 4.8,
+   "c_fondo": 4.69,
+   "oscuro": "#4c9158",
+   "on_oscuro": "#1a1714",
+   "c_oscuro": 4.67
+  },
+  "error": {
+   "oklch": "oklch(0.575 0.17 25)",
+   "hex": "#ca4442",
+   "on": "#ffffff",
+   "c_on": 4.75,
+   "c_fondo": 4.65,
+   "oscuro": "#d15f5a",
+   "on_oscuro": "#1a1714",
+   "c_oscuro": 4.67
+  },
+  "warning": {
+   "oklch": "oklch(0.560 0.14 75)",
+   "hex": "#a36500",
+   "on": "#ffffff",
+   "c_on": 4.75,
+   "c_fondo": 4.65,
+   "oscuro": "#ac771d",
+   "on_oscuro": "#1a1714",
+   "c_oscuro": 4.6
+  },
+  "info": {
+   "oklch": "oklch(0.550 0.12 245)",
+   "hex": "#2677b2",
+   "on": "#ffffff",
+   "c_on": 4.81,
+   "c_fondo": 4.7,
+   "oscuro": "#4887bb",
+   "on_oscuro": "#1a1714",
+   "c_oscuro": 4.64
+  }
+ },
+ "neutros": [
+  "#fffbf6",
+  "#efeae6",
+  "#a29d99",
+  "#504c49",
+  "#191512"
+ ],
+ "texto/fondo": 17.61,
+ "textoOsc/fondoOsc": 14.94
+}
