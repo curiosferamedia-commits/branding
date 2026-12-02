@@ -37,3 +37,8 @@ Cambios pedidos por Moli: la app se presenta al principio como un chatbot, y lo 
 - **Sin IA** (reglas propias): el elemento entre corchetes va activado por defecto y se puede quitar en el paso 3. **Con IA**: desactivado, se puede activar.
 - El gato escondido es una casilla opcional en el paso 8, desactivada por defecto.
 - QA: con y sin elemento, con y sin gato, flujo completo a 390 y 1440 px sin errores. **Veredicto: aprobado.**
+
+## Revisión 4 (2026-12-02): el chat es lo primero
+- Moli no veía la pregunta de IA al principio. Ahora el paso 1 es solo el chat: sin título, barra de pasos ni botones de navegación. Lo primero en pantalla es el saludo y «¿Quieres que use inteligencia artificial?» con dos botones. La etiqueta de IA de la cabecera no aparece hasta elegir.
+- Tras la idea aparece «Crear mi marca» dentro del chat; desde ahí empiezan los pasos con su barra.
+- QA (390 y 1440 px): primera pantalla comprobada con captura, flujo completo, volver atrás al chat, reinicio. Sin errores. **Veredicto: liberada**, pendiente del visto bueno de Moli.

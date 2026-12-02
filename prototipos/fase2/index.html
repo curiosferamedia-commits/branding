@@ -27,6 +27,7 @@
   .logo-box svg { display: block; }
   progress { width: 100%; height: 12px; }
   [hidden] { display: none !important; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   #toast { flex-basis: 100%; background: CanvasText; color: Canvas; padding: 8px 12px; display: flex; gap: 12px; align-items: center; }
   #toast button { margin-left: auto; }
   table { border-collapse: collapse; } td, th { border: 1px solid GrayText; padding: 4px 8px; text-align: left; }
@@ -36,7 +37,7 @@
 <body>
 <header>
   <strong>Branding</strong>
-  <span id="estadoIA">Sin IA · reglas propias</span>
+  <span id="estadoIA"></span>
 </header>
 <p id="pasoTexto" aria-live="polite"></p>
 <progress id="progreso" max="10" value="1"></progress>
@@ -44,7 +45,7 @@
 <main id="app">
 
 <section data-paso="1">
-  <h1>1. Tu idea</h1>
+  <h1 class="sr">1. Tu idea</h1>
   <div id="chat" role="log" aria-live="polite" aria-label="Conversación con Branding"></div>
   <div id="respIA" class="fila" hidden>
     <button type="button" data-ia="si">Sí, con IA (recomendado)</button>
@@ -58,6 +59,7 @@
     <p id="refsInfo"></p>
   </form>
   <p class="aviso" id="errIdea" role="alert" hidden>Contesta en el chat para poder seguir.</p>
+  <p id="arrancar" hidden><button type="button" id="btnArrancar">Crear mi marca</button></p>
 </section>
 
 <section data-paso="2" hidden>
@@ -231,6 +233,7 @@ const IA = {
 };
 
 function pintarEstadoIA() {
+  if (!E.iaElegida) { $("#estadoIA").textContent = ""; return; }
   $("#estadoIA").textContent = !E.usarIA ? "Sin IA · elegido por ti" : IA.disponible ? "Con IA" : "Sin IA · reglas propias";
 }
 /* Estilo Quantiverso opcional: solo la marca de la propia app lo lleva siempre; el usuario decide */
@@ -250,7 +253,7 @@ function iniciarChat() {
   $("#respIA").hidden = false; $("#composer").hidden = true; $("#errIdea").hidden = true;
 }
 document.querySelectorAll("[data-ia]").forEach(b => b.onclick = () => {
-  E.usarIA = b.dataset.ia === "si"; burbuja("yo", b.textContent); pintarEstadoIA(); $("#respIA").hidden = true;
+  E.usarIA = b.dataset.ia === "si"; E.iaElegida = true; burbuja("yo", b.textContent); pintarEstadoIA(); $("#respIA").hidden = true;
   // Sin IA se usan las reglas propias de la app: el elemento químico entre corchetes va activado (se puede quitar en el paso 3).
   E.elemento = !E.usarIA;
   if (!E.usarIA) burbuja("bot", "Perfecto. Sin IA uso mis propias reglas: tu nombre destacará un elemento químico entre corchetes, como [Br]anding. Podrás quitarlo en el paso del nombre.");
@@ -263,7 +266,7 @@ $("#composer").onsubmit = e => {
   burbuja("yo", txt); $("#idea").value = "";
   if (txt.split(/\s+/).length < 4) { burbuja("bot", "Necesito un poco más: al menos cuatro palabras sobre qué hace la app y para quién."); return; }
   E.idea = txt; E.chatListo = true; $("#errIdea").hidden = true;
-  burbuja("bot", "¡Entendido! Pulsa «Seguir» y te guío en 9 pasos hasta tener la marca lista para programar. Si quieres cambiar la idea, escríbela otra vez.");
+  burbuja("bot", "¡Entendido! Pulsa «Crear mi marca» y te guío en 9 pasos hasta tenerla lista para programar. Si quieres cambiar la idea, escríbela otra vez.");
   pintar();
 };
 $("#idea").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("#composer").requestSubmit(); } });
@@ -370,7 +373,10 @@ function pintar() {
   $("#candado").checked = !!E.locks[E.paso];
   $("#optElemento").checked = E.elemento; $("#optGato").checked = E.gato;
   $("#seguir").hidden = E.paso === 10;
-  $("#seguir").disabled = E.paso === 1 && !E.chatListo;
+  // Paso 1 = solo el chat: sin barra de pasos ni navegación, para que lo primero sea la conversación.
+  const enChat = E.paso === 1;
+  $("nav").hidden = enChat; $("#pasoTexto").hidden = enChat; $("#progreso").hidden = enChat;
+  $("#arrancar").hidden = !(enChat && E.chatListo);
   $("#seguir").textContent = E.paso === 9 ? "Ir a exportar" : "Seguir";
   const f = { 2: pintarMadre, 3: pintarNombres, 4: pintarValores, 5: pintarColores, 6: pintarTipos, 7: pintarIconos, 8: pintarLogo, 9: pintarComp, 10: pintarFinal }[E.paso];
   if (f) f();
@@ -504,6 +510,7 @@ function avisar(txt, conDeshacer) {
   $("#toastTxt").textContent = txt; $("#toastDeshacer").hidden = !conDeshacer; $("#toast").hidden = false;
   clearTimeout(avisar.t); avisar.t = setTimeout(() => $("#toast").hidden = true, 6000);
 }
+$("#btnArrancar").onclick = () => { if (validar()) ir(2); };
 $("#seguir").onclick = () => { if (validar()) ir(E.paso + 1); };
 $("#atras").onclick = () => ir(Math.max(1, E.paso - 1));
 $("#otra").onclick = () => {
