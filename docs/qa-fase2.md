@@ -25,3 +25,9 @@ Probado con Playwright (Chromium) a 390 px en claro y 1440 px en oscuro: el fluj
 - Las imágenes de referencia solo se cuentan; se analizan cuando haya IA conectada.
 - El gato escondido es provisional (orejas sobre el símbolo): se diseña en la fase 3.
 - La capa de IA (`api/ia/*`) existe pero no hay servidor en GitHub Pages.
+
+## Revisión 2 (2026-12-02): inicio como chatbot y pregunta de IA
+Cambios pedidos por Moli: la app se presenta al principio como un chatbot, y lo primero que pregunta es si quieres usar IA.
+- Paso 1 es ahora una conversación: el bot saluda, pregunta «¿Quieres usar IA?» (Sí / No) y luego pide la idea. Enter envía; «Seguir» se activa solo con una idea válida.
+- Si eliges IA y no hay modelo conectado, el bot lo dice y sigue con reglas; la etiqueta de la cabecera refleja la elección.
+- QA repetido (390 px claro, 1440 px oscuro): flujo completo, idea demasiado corta (el bot pide más), «Sin IA» elegido, «Empezar otra marca» reinicia el chat. Sin errores ni scroll horizontal. **Veredicto: aprobado.**

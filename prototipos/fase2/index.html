@@ -19,6 +19,10 @@
   .muestra { width: 44px; height: 44px; border: 1px solid GrayText; border-radius: 50%; flex: none; }
   .aviso { border: 1px solid GrayText; padding: 8px; }
   .elem { text-decoration: underline; }
+  #chat { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+  .msg { max-width: 85%; padding: 8px 12px; border: 1px solid GrayText; border-radius: 12px; }
+  .msg.bot { align-self: flex-start; } .msg.yo { align-self: flex-end; background: color-mix(in srgb, CanvasText 8%, Canvas); }
+  .msg b { display: block; font-size: 13px; }
   .logo-box { border: 1px dashed GrayText; padding: 8px; display: inline-block; margin: 4px; }
   .logo-box svg { display: block; }
   progress { width: 100%; height: 12px; }
@@ -41,12 +45,19 @@
 
 <section data-paso="1">
   <h1>1. Tu idea</h1>
-  <label for="idea">¿De qué va tu aplicación? (una o dos frases)</label>
-  <textarea id="idea" rows="3" placeholder="Ej.: una app para que los fisioterapeutas preparen planes de ejercicios para sus pacientes"></textarea>
-  <p><label for="refs">Imágenes de referencia (opcional)</label><br>
-  <input id="refs" type="file" accept="image/*" multiple></p>
-  <p id="refsInfo"></p>
-  <p class="aviso" id="errIdea" role="alert" hidden>Escribe al menos cuatro palabras para poder proponerte algo.</p>
+  <div id="chat" role="log" aria-live="polite" aria-label="Conversación con Branding"></div>
+  <div id="respIA" class="fila" hidden>
+    <button type="button" data-ia="si">Sí, con IA (recomendado)</button>
+    <button type="button" data-ia="no">No, sin IA</button>
+  </div>
+  <form id="composer" hidden>
+    <label for="idea">Tu respuesta</label>
+    <div class="fila"><textarea id="idea" rows="2" placeholder="Ej.: una app para que los fisioterapeutas preparen planes de ejercicios" style="flex:1"></textarea>
+    <button type="submit">Enviar</button></div>
+    <p><label for="refs">Añadir imágenes de referencia (opcional)</label><br><input id="refs" type="file" accept="image/*" multiple></p>
+    <p id="refsInfo"></p>
+  </form>
+  <p class="aviso" id="errIdea" role="alert" hidden>Contesta en el chat para poder seguir.</p>
 </section>
 
 <section data-paso="2" hidden>
@@ -195,7 +206,7 @@ function texto(hexFondo) { return contraste(hexFondo, "#FFFFFF") >= contraste(he
 
 /* ===== Estado ===== */
 const estadoInicial = () => ({
-  paso: 1, idea: "", refs: [], madre: "artehelio", nombres: [], nombre: "", valores: [], colores: {}, tipo: 0, familia: "material", modo: "lineal", simbolo: "círculo",
+  paso: 1, usarIA: true, idea: "", refs: [], madre: "artehelio", nombres: [], nombre: "", valores: [], colores: {}, tipo: 0, familia: "material", modo: "lineal", simbolo: "círculo",
   locks: {}, semilla: Math.floor(Math.random() * 1e6)
 });
 let E = estadoInicial();
@@ -209,13 +220,44 @@ const IA = {
   disponible: false,
   async comprobar() {
     try { const r = await fetch("api/ia/estado", { cache: "no-store" }); if (r.ok) { const j = await r.json(); this.disponible = !!j.conectada; } } catch (e) { this.disponible = false; }
-    $("#estadoIA").textContent = this.disponible ? "IA conectada" : "Sin IA · reglas propias";
+    pintarEstadoIA();
   },
   async proponer(tipo, contexto) {
-    if (!this.disponible) return null;
+    if (!this.disponible || !E.usarIA) return null;
     try { const r = await fetch("api/ia/" + tipo, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(contexto) }); return r.ok ? await r.json() : null; } catch (e) { return null; }
   }
 };
+
+function pintarEstadoIA() {
+  $("#estadoIA").textContent = !E.usarIA ? "Sin IA · elegido por ti" : IA.disponible ? "Con IA" : "Sin IA · reglas propias";
+}
+/* ===== Chat inicial: la app se presenta como un chatbot ===== */
+function burbuja(quien, txt) {
+  const d = document.createElement("div"); d.className = "msg " + quien;
+  const b = document.createElement("b"); b.textContent = quien === "bot" ? "Branding" : "Tú";
+  const t = document.createElement("span"); t.textContent = txt; d.append(b, t); $("#chat").appendChild(d); d.scrollIntoView({ block: "nearest" });
+}
+function iniciarChat() {
+  $("#chat").innerHTML = ""; E.chatListo = false;
+  burbuja("bot", "¡Hola! Te ayudo a crear la marca de tu app, paso a paso.");
+  burbuja("bot", "Antes de nada: ¿quieres que use inteligencia artificial para proponerte ideas?");
+  $("#respIA").hidden = false; $("#composer").hidden = true; $("#errIdea").hidden = true;
+}
+document.querySelectorAll("[data-ia]").forEach(b => b.onclick = () => {
+  E.usarIA = b.dataset.ia === "si"; burbuja("yo", b.textContent); pintarEstadoIA(); $("#respIA").hidden = true;
+  if (E.usarIA && !IA.disponible) burbuja("bot", "Ahora mismo la IA no está conectada, así que usaré mis reglas. Me acuerdo de tu elección por si se conecta.");
+  burbuja("bot", "Cuéntame de qué va tu aplicación, en una o dos frases.");
+  $("#composer").hidden = false; $("#idea").focus();
+});
+$("#composer").onsubmit = e => {
+  e.preventDefault(); const txt = $("#idea").value.trim(); if (!txt) return;
+  burbuja("yo", txt); $("#idea").value = "";
+  if (txt.split(/\s+/).length < 4) { burbuja("bot", "Necesito un poco más: al menos cuatro palabras sobre qué hace la app y para quién."); return; }
+  E.idea = txt; E.chatListo = true; $("#errIdea").hidden = true;
+  burbuja("bot", "¡Entendido! Pulsa «Seguir» y te guío en 9 pasos hasta tener la marca lista para programar. Si quieres cambiar la idea, escríbela otra vez.");
+  pintar();
+};
+$("#idea").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("#composer").requestSubmit(); } });
 
 /* ===== Generadores por reglas ===== */
 function palabrasClave(idea) {
@@ -318,6 +360,7 @@ function pintar() {
   $("#otra").hidden = !regenerable; $("#candado").parentElement.hidden = !regenerable;
   $("#candado").checked = !!E.locks[E.paso];
   $("#seguir").hidden = E.paso === 10;
+  $("#seguir").disabled = E.paso === 1 && !E.chatListo;
   $("#seguir").textContent = E.paso === 9 ? "Ir a exportar" : "Seguir";
   const f = { 2: pintarMadre, 3: pintarNombres, 4: pintarValores, 5: pintarColores, 6: pintarTipos, 7: pintarIconos, 8: pintarLogo, 9: pintarComp, 10: pintarFinal }[E.paso];
   if (f) f();
@@ -430,7 +473,7 @@ function exportar(que) {
 
 /* ===== Navegación, validación, candados y deshacer ===== */
 function validar() {
-  if (E.paso === 1) { E.idea = $("#idea").value.trim(); const ok = E.idea.split(/\s+/).filter(Boolean).length >= 4; $("#errIdea").hidden = ok; if (!ok) $("#idea").focus(); return ok; }
+  if (E.paso === 1) { const ok = !!E.chatListo; $("#errIdea").hidden = ok; return ok; }
   if (E.paso === 3) {
     const mano = $("#nombreMano").value.trim(); if (mano) E.nombre = mano.replace(/[\[\]<>]/g, "");
     const ok = !!E.nombre; $("#errNombre").hidden = ok;
@@ -466,9 +509,10 @@ document.querySelectorAll('input[name="madre"]').forEach(r => r.onchange = () =>
 });
 $("#refs").onchange = e => { E.refs = [...e.target.files].map(f => f.name); $("#refsInfo").textContent = E.refs.length ? E.refs.length + " imagen(es) añadida(s). Sin IA no se analizan; con IA conectada se envían al modelo." : ""; };
 document.querySelectorAll("[data-export]").forEach(b => b.onclick = () => exportar(b.dataset.export));
-$("#empezar").onclick = () => { if (confirm("¿Empezar otra marca? Se pierde la actual (no se guarda nada).")) { E = estadoInicial(); $("#idea").value = ""; $("#nombreMano").value = ""; ir(1); } };
+$("#empezar").onclick = () => { if (confirm("¿Empezar otra marca? Se pierde la actual (no se guarda nada).")) { E = estadoInicial(); $("#idea").value = ""; iniciarChat(); pintarEstadoIA(); $("#nombreMano").value = ""; ir(1); } };
 
 IA.comprobar();
+iniciarChat();
 pintar();
 </script>
 </body>
