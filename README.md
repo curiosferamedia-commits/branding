@@ -1,0 +1,19 @@
+# Branding
+
+Herramienta web, gratuita y para móvil primero, que convierte la idea de una aplicación en un paquete de marca listo para programar: nombre, valores, colores con WCAG AA, tipografía, iconos, logotipo SVG, componentes y exportación (tokens, CSS, tema de Vuetify y PDF).
+
+Pertenece al sistema solar **Art[He]lio** (apps para profesionales) dentro de **Quantiverso**.
+
+Se desarrolla con la skill de I+D, fase a fase:
+
+| Fase | Estado | Dónde |
+|---|---|---|
+| 1. Investigación funcional | Aprobada (2026-12-02) | [Alcance funcional](https://claude.ai/artifact/Csa1S1Cz852b9uwmoJQvrs) |
+| 2. Prototipo funcional + QA | En revisión | `prototipos/fase2/` · [QA](docs/qa-fase2.md) |
+| 3. Identidad de marca | Pendiente | |
+| 4. Vue + Vuetify | Pendiente | |
+| 5. Experiencia de usuario | Pendiente | |
+| 6. Prototipo final | Pendiente | |
+
+## Probar el prototipo
+Abrir `prototipos/fase2/index.html` en el navegador. No necesita servidor ni instalación. Sin servidor de IA funciona con reglas propias (IA opcional).
