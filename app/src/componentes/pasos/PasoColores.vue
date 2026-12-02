@@ -13,8 +13,8 @@ const fila = k => { const c = E.colores[k], cc = contraste(c, FONDO_CLARO), co =
   <section class="paso-actual">
     <h1>5. Colores</h1>
     <p>Toca un color para cambiarlo.</p>
-    <v-list class="lista pa-2" rounded="xl" border bg-color="surface">
-      <v-list-item v-for="(n, k) in NOMBRES_COLOR" :key="k" class="color" rounded="lg" min-height="56" :title="n" :subtitle="E.colores[k]"
+    <v-list class="lista pa-2" rounded="lg" border bg-color="surface">
+      <v-list-item v-for="(n, k) in NOMBRES_COLOR" :key="k" class="color" rounded min-height="56" :title="n" :subtitle="E.colores[k]"
         :aria-label="'Cambiar ' + n + ', ' + E.colores[k]" @click="editar(k)">
         <template #prepend><MuestraColor :color="E.colores[k]" :tamano="40" class="mr-3" /></template>
         <template #append>
@@ -25,7 +25,7 @@ const fila = k => { const c = E.colores[k], cc = contraste(c, FONDO_CLARO), co =
       </v-list-item>
     </v-list>
     <SelectorColor v-model="abierto" :color="E.colores[editando]" :nombre="NOMBRES_COLOR[editando]" @elegir="E.colores[editando] = $event" />
-    <v-expansion-panels class="detalle mt-6" flat rounded="xl">
+    <v-expansion-panels class="detalle mt-6" flat rounded="lg">
       <v-expansion-panel class="border" title="Ver contraste (WCAG AA)">
         <v-expansion-panel-text>
           <p>Como texto sobre fondo claro y oscuro. Si no llega a 4,5:1, la app calcula la variante que sí llega y la exporta sola.</p>

@@ -27,11 +27,14 @@ export const TIPOS = [
   { t: "Nunito", x: "Nunito Sans", p: "redonda y cercana" }
 ];
 export const FAMILIAS = [
-  { id: "material", n: "Material Symbols", modos: ["lineal", "relleno", "dos colores"], url: "https://fonts.google.com/icons" },
+  { id: "material", n: "Material Symbols (Google)", modos: ["lineal", "relleno", "dos colores"], url: "https://fonts.google.com/icons" },
+  { id: "fontawesome", n: "Font Awesome", modos: ["lineal", "relleno"], url: "https://fontawesome.com/icons" },
   { id: "lucide", n: "Lucide", modos: ["lineal"], url: "https://lucide.dev" },
   { id: "phosphor", n: "Phosphor", modos: ["lineal", "relleno", "dos colores"], url: "https://phosphoricons.com" },
   { id: "tabler", n: "Tabler", modos: ["lineal", "relleno"], url: "https://tabler.io/icons" },
-  { id: "remix", n: "Remix Icon", modos: ["lineal", "relleno"], url: "https://remixicon.com" }
+  { id: "remix", n: "Remix Icon", modos: ["lineal", "relleno"], url: "https://remixicon.com" },
+  { id: "heroicons", n: "Heroicons", modos: ["lineal", "relleno"], url: "https://heroicons.com" },
+  { id: "bootstrap", n: "Bootstrap Icons", modos: ["lineal", "relleno"], url: "https://icons.getbootstrap.com" }
 ];
 export const SIMBOLOS = ["círculo", "sol", "hexágono", "monograma"];
 export const PALABRAS_VACIAS = new Set("una uno unos unas el la los las de del para que con por en y o a al su sus sin mi tu app aplicación aplicacion herramienta web mis tus como hacer puedan pueda".split(" "));
