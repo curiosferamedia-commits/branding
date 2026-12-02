@@ -34,8 +34,8 @@
   button, select, input, textarea { font: inherit; color: inherit; min-height: 44px; }
   button { cursor: pointer; border-radius: 22px; padding: 0 18px; border: 1.5px solid var(--s); background: transparent; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; }
   button:hover { background: color-mix(in srgb, var(--s) 10%, transparent); }
-  button.primaria, #btnArrancar, [data-ia=si], #composer button[type=submit] { background: var(--p); border-color: var(--p); color: var(--onp); }
-  button.primaria:hover, #btnArrancar:hover, [data-ia=si]:hover, #composer button[type=submit]:hover { background: var(--p2); border-color: var(--p2); }
+  button.primaria, #btnArrancar, [data-ia=si] { background: var(--p); border-color: var(--p); color: var(--onp); }
+  button.primaria:hover, #btnArrancar:hover, [data-ia=si]:hover { background: var(--p2); border-color: var(--p2); }
   :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
   .i { width: 20px; height: 20px; flex: none; }
   textarea, input[type=text], input[type=url], input[type=email], select { width: 100%; background: var(--surf); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; }
@@ -55,12 +55,23 @@
   .msg b { display: block; font: 800 13px var(--font-t); color: var(--soft); margin-bottom: 2px; }
   @keyframes sube { from { opacity: 0; transform: translateY(8px); } }
   #respIA { margin: 4px 0 12px; }
-  #composer { background: var(--surf); border: 1px solid var(--line2); border-radius: var(--r); padding: 12px; }
-  #composer label { font-weight: 700; font-size: 14px; }
-  body:has(#arrancar:not([hidden])) #composer button[type=submit] { background: transparent; color: var(--ink); border-color: var(--s); }
   input[type=file]::file-selector-button { font: inherit; font-weight: 700; min-height: 44px; padding: 0 16px; margin-right: 10px; border-radius: 22px; border: 1.5px solid var(--s); background: transparent; color: var(--ink); cursor: pointer; }
-  button.solo-icono { width: 48px; min-width: 48px; height: 48px; padding: 0; justify-content: center; border-radius: 50%; }
-  #composer .fila { flex-wrap: nowrap; align-items: flex-end; }
+  /* Campo del chat al estilo de las apps de chat: píldora con + a la izquierda y enviar redondo a la derecha */
+  #composer { position: sticky; bottom: 0; background: var(--bg); padding: 8px 0 calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 4; }
+  .caja-chat { display: flex; align-items: flex-end; gap: 8px; background: var(--surf); border: 1px solid var(--line2); border-radius: 28px; padding: 6px; box-shadow: 0 2px 10px rgb(0 0 0 / .06); }
+  .caja-chat:focus-within { border-color: var(--s); }
+  .caja-chat textarea { flex: 1; border: 0; background: transparent; resize: none; padding: 12px 4px; min-height: 48px; max-height: 136px; line-height: 24px; outline: none; }
+  .caja-chat:focus-within { box-shadow: 0 0 0 1px var(--s), 0 2px 10px rgb(0 0 0 / .06); }
+  .caja-chat textarea:focus-visible { outline: none; }
+  .mas, .enviar { width: 48px; height: 48px; min-width: 48px; padding: 0; border-radius: 50%; display: inline-grid; place-items: center; cursor: pointer; }
+  .mas { background: var(--surf2); color: var(--ink); }
+  .mas:hover { background: color-mix(in srgb, var(--ink) 12%, var(--surf2)); }
+  #refs:focus-visible + * , .mas:has(+ #refs:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .enviar { background: var(--p); border: 0; color: var(--onp); }
+  .enviar:hover { background: var(--p2); }
+  .enviar:disabled { background: var(--surf2); color: var(--soft); cursor: default; }
+  body:has(#arrancar:not([hidden])) .enviar:not(:disabled) { background: transparent; color: var(--ink); border: 1.5px solid var(--s); }
+  #refsInfo { margin: 0 0 6px 8px; font-size: 14px; color: var(--soft); } #refsInfo:empty { display: none; }
   #arrancar { text-align: center; } #btnArrancar { min-height: 52px; padding: 0 28px; font-size: 18px; }
   .logo-box { border: 1px solid var(--line2); border-radius: 12px; padding: 8px; display: inline-block; margin: 4px; background: var(--surf); }
   .logo-box svg { display: block; }
@@ -103,12 +114,16 @@
     <button type="button" data-ia="no">No, sin IA</button>
   </div>
   <form id="composer" hidden>
-    <label for="idea">Tu respuesta</label>
-    <div class="fila"><textarea id="idea" rows="2" placeholder="Ej.: una app para que los fisios preparen ejercicios" style="flex:1"></textarea>
-    <button type="submit" class="solo-icono" aria-label="Enviar" title="Enviar"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" />
-  <path d="m21.854 2.147-10.94 10.939" /></svg></button></div>
-    <p><label for="refs">Añadir imágenes de referencia (opcional)</label><br><input id="refs" type="file" accept="image/*" multiple></p>
-    <p id="refsInfo"></p>
+    <p id="refsInfo" aria-live="polite"></p>
+    <div class="caja-chat">
+      <label for="refs" class="mas" title="Añadir imágenes de referencia (opcional)"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg><span class="sr">Añadir imágenes de referencia (opcional)</span></label>
+      <input id="refs" class="sr" type="file" accept="image/*" multiple>
+      <label for="idea" class="sr">Tu respuesta</label>
+      <textarea id="idea" rows="1" placeholder="Cuéntame tu idea…"></textarea>
+      <button type="submit" class="enviar" aria-label="Enviar" title="Enviar" disabled><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7" />
+  <path d="M12 19V5" /></svg></button>
+    </div>
   </form>
   <p class="aviso" id="errIdea" role="alert" hidden>Contesta en el chat para poder seguir.</p>
   <p id="arrancar" hidden><button type="button" id="btnArrancar"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
@@ -359,12 +374,14 @@ document.querySelectorAll("[data-ia]").forEach(b => b.onclick = () => {
 });
 $("#composer").onsubmit = e => {
   e.preventDefault(); const txt = $("#idea").value.trim(); if (!txt) return;
-  burbuja("yo", txt); $("#idea").value = "";
+  burbuja("yo", txt); $("#idea").value = ""; ajustarIdea();
   if (txt.split(/\s+/).length < 4) { burbuja("bot", "Necesito un poco más: al menos cuatro palabras sobre qué hace la app y para quién."); return; }
   E.idea = txt; E.chatListo = true; $("#errIdea").hidden = true;
   burbuja("bot", "¡Entendido! Pulsa «Crear mi marca» y te guío en 9 pasos hasta tenerla lista para programar. Si quieres cambiar la idea, escríbela otra vez.");
   pintar();
 };
+const ajustarIdea = () => { const t = $("#idea"); t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight, 136) + "px"; $("#composer .enviar").disabled = !t.value.trim(); };
+$("#idea").addEventListener("input", ajustarIdea);
 $("#idea").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("#composer").requestSubmit(); } });
 
 /* ===== Generadores por reglas ===== */
@@ -622,7 +639,7 @@ document.querySelectorAll('input[name="madre"]').forEach(r => r.onchange = () =>
 });
 $("#refs").onchange = e => { E.refs = [...e.target.files].map(f => f.name); $("#refsInfo").textContent = E.refs.length ? E.refs.length + " imagen(es) añadida(s). Sin IA no se analizan; con IA conectada se envían al modelo." : ""; };
 document.querySelectorAll("[data-export]").forEach(b => b.onclick = () => exportar(b.dataset.export));
-$("#empezar").onclick = () => { if (confirm("¿Empezar otra marca? Se pierde la actual (no se guarda nada).")) { E = estadoInicial(); $("#idea").value = ""; iniciarChat(); pintarEstadoIA(); $("#nombreMano").value = ""; ir(1); } };
+$("#empezar").onclick = () => { if (confirm("¿Empezar otra marca? Se pierde la actual (no se guarda nada).")) { E = estadoInicial(); $("#idea").value = ""; ajustarIdea(); iniciarChat(); pintarEstadoIA(); $("#nombreMano").value = ""; ir(1); } };
 
 IA.comprobar();
 iniciarChat();
