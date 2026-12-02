@@ -1,0 +1,149 @@
+<title>Brainstorming Branding · ronda 1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: un cuestionario cómodo desde el móvil
+   IDEA una carta de muestras de taller: cada referencia es una ficha de muestrario
+   PICTURE las 5 fichas dibujadas con el estilo de cada referencia (sin logos)
+   COLOUR fondo papel blanco, tinta casi negra, ocre helio #B8640F, verde visto bueno
+   TYPE Fraunces (títulos) + Work Sans (texto)
+   LAYOUT una pregunta por pantalla; fichas en rejilla de 2 columnas en escritorio, 1 en móvil */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15130f);--ink:light-dark(#1c1a16,#f3efe6);--soft:light-dark(#5d574c,#bdb5a6);--line:light-dark(#d9d2c4,#3a352c);--panel:light-dark(#f7f3ea,#1f1c16);--acc:light-dark(#9a510a,#f0a24a);--accInk:light-dark(#ffffff,#1c1a16);--ok:light-dark(#1f6b3a,#6fd394)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Work Sans",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(20px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:980px;margin:auto}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.02em;margin:0 0 8px}
+h1{font-size:clamp(30px,6vw,44px)}h2{font-size:clamp(22px,4.5vw,30px)}
+p{margin:0 0 12px;max-width:64ch}.soft{color:var(--soft)}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:12px 0 4px}.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.prog{font-size:14px;color:var(--soft)}
+.refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:16px}
+.ref{border:2px solid var(--line);border-radius:14px;padding:0;background:var(--panel);text-align:left;color:inherit;font:inherit;cursor:pointer;overflow:hidden;display:flex;flex-direction:column}
+.ref[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.ref[disabled]{opacity:.5;cursor:not-allowed}
+.ref .mock{height:120px;position:relative}
+.ref .txt{padding:12px 14px 14px}
+.ref h3{margin:0 0 4px;font-size:18px;display:flex;justify-content:space-between;gap:8px}
+.ref ul{margin:6px 0 8px;padding-left:18px;font-size:14px}
+.ref .aporta{font-size:14px}
+.tick{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:15px}
+.ref[aria-pressed=true] .tick{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+.opts{display:grid;gap:10px;margin:16px 0}
+.opt{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);border-radius:12px;padding:12px 14px;min-height:56px;cursor:pointer;background:var(--panel)}
+.opt:has(input:checked){border-color:var(--acc)}
+.opt input{width:20px;height:20px;margin-top:3px;accent-color:var(--acc);flex:none}
+.rec{display:inline-block;font-size:13px;font-weight:600;color:var(--ok);margin-left:6px;white-space:nowrap}
+.why{display:block;font-size:14px;color:var(--soft)}
+label.libre{display:block;margin-top:4px;font-weight:500}
+textarea{width:100%;font:inherit;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:64px}
+.nav{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;justify-content:space-between;align-items:center}
+button.b{font:inherit;font-weight:600;min-height:48px;padding:0 20px;border-radius:24px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button.p{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+button.b:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,.opt:focus-within,.ref:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.msg{font-size:14px;color:var(--soft);flex:1;text-align:center}
+.res dt{font-weight:600;margin-top:10px}.res dd{margin:0}
+.saved{color:var(--ok);font-weight:600}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+
+<div class="band">
+  <h1>Cómo debe sentirse Branding</h1>
+  <p class="soft">Antes de diseñar la marca de Branding (sistema Art[He]lio). Elige referencias y contesta 10 preguntas cortas. Todas tienen una respuesta recomendada.</p>
+  <div class="bar" aria-hidden="true"><i id="barra" style="width:0"></i></div>
+  <div class="prog" id="prog" aria-live="polite"></div>
+</div>
+<main class="band" id="vista" style="padding-top:0"></main>
+<div class="nav"><button class="b" id="atras" type="button">Atrás</button><span class="msg" id="msg" role="status"></span><button class="b p" id="sig" type="button">Seguir</button></div>
+
+<script>
+{
+const REFS=[
+ {id:"coolors",n:"Coolors",url:"https://coolors.co",rasgos:["El color ocupa la pantalla en franjas","Interfaz blanca y casi vacía","Iconos lineales finos, densidad baja"],aporta:"El color como protagonista absoluto.",
+  mock:'<div style="position:absolute;inset:0;display:flex"><i style="flex:1;background:#264653"></i><i style="flex:1;background:#2a9d8f"></i><i style="flex:1;background:#e9c46a"></i><i style="flex:1;background:#f4a261"></i><i style="flex:1;background:#e76f51"></i></div>'},
+ {id:"khroma",n:"Khroma",url:"https://www.khroma.co",rasgos:["Rejilla densa de combinaciones","Estética minimalista de laboratorio","Aprende de lo que te gusta"],aporta:"Comparar muchas opciones de un vistazo.",
+  mock:'<div style="position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:8px;background:#111">'+["#ef476f","#ffd166","#06d6a0","#118ab2","#073b4c","#f78c6b","#8338ec","#3a86ff","#fb5607","#ff006e","#ffbe0b","#2ec4b6","#e71d36","#011627","#fdfffc","#41ead4","#ff9f1c","#cbf3f0"].map(c=>'<i style="background:'+c+';border-radius:3px"></i>').join("")+'</div>'},
+ {id:"looka",n:"Looka",url:"https://looka.com",rasgos:["Asistente paso a paso con tarjetas grandes","Muestra la marca en objetos (tarjetas, camisetas)","Tono amable y comercial"],aporta:"Ver la marca aplicada a cosas reales.",
+  mock:'<div style="position:absolute;inset:0;background:#f2f0ff;display:flex;gap:10px;align-items:center;justify-content:center"><i style="width:84px;height:52px;background:#fff;border-radius:6px;box-shadow:0 2px 6px #0002;display:grid;place-items:center;font:700 13px sans-serif;color:#3b2a8c">Marca</i><i style="width:54px;height:62px;background:#3b2a8c;border-radius:10px 10px 4px 4px;display:grid;place-items:center;color:#fff;font:700 11px sans-serif">M</i></div>'},
+ {id:"canva",n:"Canva",url:"https://www.canva.com",rasgos:["Colorido, esquinas muy redondeadas","Degradados y muchas ilustraciones","Tono divertido y cercano"],aporta:"Cercanía y ganas de jugar.",
+  mock:'<div style="position:absolute;inset:0;background:linear-gradient(135deg,#00c4cc,#7d2ae8);display:flex;gap:8px;align-items:center;justify-content:center"><i style="width:46px;height:46px;border-radius:50%;background:#fff"></i><i style="width:70px;height:46px;border-radius:16px;background:#ffd23f"></i><i style="width:46px;height:46px;border-radius:12px;background:#ff6b6b"></i></div>'},
+ {id:"huemint",n:"Huemint",url:"https://huemint.com",rasgos:["Paletas aplicadas a ilustraciones y maquetas","Controles técnicos a la vista","Sobrio y funcional"],aporta:"Ver el color en contexto antes de decidir.",
+  mock:'<div style="position:absolute;inset:0;background:#fafafa;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px"><div style="background:#0f3d3e;border-radius:6px;position:relative"><i style="position:absolute;left:10px;top:12px;width:50%;height:8px;background:#e2dcc8;border-radius:4px"></i><i style="position:absolute;left:10px;bottom:12px;width:36px;height:18px;background:#f0a500;border-radius:9px"></i></div><div style="display:grid;gap:6px"><i style="background:#0f3d3e;border-radius:4px"></i><i style="background:#e2dcc8;border-radius:4px"></i><i style="background:#f0a500;border-radius:4px"></i></div></div>'}
+];
+const Q=[
+ {k:"publico",t:"¿Quién la usa sobre todo, y dónde?",o:[["Freelance que programan apps, desde el móvil y el PC","Es quien aprovecha el tema de Vuetify y los tokens.",1],["Diseñadores y agencias pequeñas, en escritorio",""],["Emprendedores sin saber de diseño, desde el móvil",""],["Una mezcla de todos",""]]},
+ {k:"sentir",t:"¿Qué debe sentir al abrirla?",o:[["Confianza profesional","Art[He]lio es el sistema de los profesionales.",1],["Calma y control",""],["Energía creativa",""],["Diversión",""]]},
+ {k:"persona",t:"Si la marca fuera una persona, sería…",o:[["Un artesano meticuloso","Encaja con el «arte» de Art[He]lio y con «oficio artesano» de la marca.",1],["Una mentora cercana",""],["Un ingeniero preciso",""],["Una artista curiosa",""]]},
+ {k:"tono",t:"¿Cómo hablan los textos?",o:[["Cercano y claro, de tú","Fácil de leer en el móvil, sin jerga.",1],["Profesional y sobrio",""],["Técnico, para quien programa",""],["Con humor y refranes retorcidos, como Curiosfera",""]]},
+ {k:"diferencia",t:"¿Cómo se diferencia de Looka, Coolors y compañía?",o:[["Cálida y artesana frente a lo frío y de plantilla","Las quejas a Looka hablan de diseños genéricos.",1],["Sobria y técnica, como una herramienta de código",""],["Colorida y lúdica",""],["Editorial y elegante",""]]},
+ {k:"rasgos",t:"De tus referencias, ¿qué pesa más?",dyn:true},
+ {k:"sobriedad",t:"¿Sobria o expresiva?",o:[["Sobria, con detalles que sorprenden","Profesional sin ser aburrida.",1],["Muy sobria",""],["Equilibrada",""],["Expresiva",""]]},
+ {k:"familia",t:"¿Cuánto se parece al resto de Quantiverso?",o:[["Familia clara: corchetes y gato, pero colores propios de Art[He]lio","Se reconoce la familia y el sistema tiene su sitio.",1],["Igual que Curiosfera",""],["Independiente, solo comparte las reglas de nombre",""]]},
+ {k:"limites",t:"¿Algo prohibido o que cuidar?",o:[["Solo WCAG AA en claro y oscuro","Ya es norma y no limita el estilo.",1],["Evitar morados y neones",""],["Pensar en personas mayores: letra grande",""],["Nada de degradados",""]]},
+ {k:"recuerdo",t:"¿Qué frase debe quedar en la cabeza?",o:[["Hecha con oficio, no con plantilla","Resume la diferencia frente a la competencia.",1],["Tu marca lista para programar",""],["Del boceto al código sin perder nada",""]]}
+];
+let S={refs:[],r:{},libre:{},paso:0};
+let db=null,doc=null,guardando=false;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TOTAL=Q.length+2; // referencias + 10 preguntas + resumen
+function opcionesRasgos(){
+  const sel=REFS.filter(r=>S.refs.includes(r.id));
+  const o=sel.map((r,i)=>[r.n+": "+r.rasgos[0].toLowerCase(),i===0?r.aporta:"",i===0?1:0]);
+  o.push(["Una mezcla equilibrada de todas","",0]);
+  return o.slice(0,4);
+}
+function pintar(){
+  const v=$("#vista"),p=S.paso;
+  $("#barra").style.width=Math.round(p/(TOTAL-1)*100)+"%";
+  $("#atras").disabled=p===0;
+  $("#sig").textContent=p===TOTAL-1?"Guardar respuestas":"Seguir";
+  if(p===0){
+    $("#prog").textContent="Referencias · elige de 1 a 3";
+    v.innerHTML='<h2>¿Qué estilos te atraen?</h2><p class="soft">Son apps parecidas a Branding. Inspiran, no se copian. Descripción a partir de sus webs; los dibujos son una evocación, no capturas.</p><div class="refs">'+REFS.map(r=>{const on=S.refs.includes(r.id),lleno=S.refs.length>=3&&!on;
+      return '<button type="button" class="ref" data-r="'+r.id+'" aria-pressed="'+on+'" '+(lleno?'disabled':'')+'><div class="mock" aria-hidden="true">'+r.mock+'</div><div class="txt"><h3>'+esc(r.n)+'<span class="tick" aria-hidden="true">'+(on?'✓':'')+'</span></h3><ul>'+r.rasgos.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul><div class="aporta"><strong>Aporta:</strong> '+esc(r.aporta)+'</div></div></button>'}).join("")+'</div><p class="soft" style="margin-top:12px">Fuentes: '+REFS.map(r=>'<a href="'+r.url+'">'+esc(r.n)+'</a>').join(", ")+'.</p>';
+    v.querySelectorAll(".ref").forEach(b=>b.onclick=()=>{const id=b.dataset.r;S.refs=S.refs.includes(id)?S.refs.filter(x=>x!==id):S.refs.concat(S.refs.length<3?[id]:[]);pintar()});
+    return;
+  }
+  if(p===TOTAL-1){
+    $("#prog").textContent="Resumen";
+    const fila=q=>{const o=q.dyn?opcionesRasgos():q.o;const r=S.r[q.k];const txt=(r!==undefined&&o[r]?o[r][0]:"")+(S.libre[q.k]?(r!==undefined?" · ":"")+S.libre[q.k]:"");return '<dt>'+esc(q.t)+'</dt><dd>'+(txt?esc(txt):'<em>Sin responder</em>')+'</dd>'};
+    v.innerHTML='<h2>Tus respuestas</h2><dl class="res"><dt>Referencias</dt><dd>'+esc(REFS.filter(r=>S.refs.includes(r.id)).map(r=>r.n).join(", ")||"Ninguna")+'</dd>'+Q.map(fila).join("")+'</dl><p id="estado" class="soft"></p><button class="b" type="button" id="copiar">Copiar para pegar en el chat</button>';
+    $("#copiar").onclick=async()=>{try{await navigator.clipboard.writeText(textoPlano());$("#estado").textContent="Copiado."}catch(e){$("#estado").textContent="No se pudo copiar; usa «Guardar respuestas»."}};
+    return;
+  }
+  const q=Q[p-1],o=q.dyn?opcionesRasgos():q.o;
+  $("#prog").textContent="Pregunta "+p+" de "+Q.length;
+  v.innerHTML='<h2>'+esc(q.t)+'</h2><div class="opts" role="radiogroup" aria-label="'+esc(q.t)+'">'+o.map((x,i)=>'<label class="opt"><input type="radio" name="q" value="'+i+'" '+(S.r[q.k]===i?'checked':'')+'><span>'+esc(x[0])+(x[2]?'<span class="rec">Recomendada</span>':'')+(x[2]&&x[1]?'<span class="why">'+esc(x[1])+'</span>':'')+'</span></label>').join("")+'</div><label class="libre" for="libre">Otra respuesta o matiz (opcional)</label><textarea id="libre">'+esc(S.libre[q.k]||"")+'</textarea>';
+  v.querySelectorAll("input[name=q]").forEach(i=>i.onchange=()=>{S.r[q.k]=+i.value;$("#msg").textContent=""});
+  $("#libre").oninput=e=>{S.libre[q.k]=e.target.value};
+}
+function textoPlano(){
+  const l=["Referencias: "+REFS.filter(r=>S.refs.includes(r.id)).map(r=>r.n).join(", ")];
+  Q.forEach((q,i)=>{const o=q.dyn?opcionesRasgos():q.o;const r=S.r[q.k];l.push((i+1)+". "+q.t+" → "+(r!==undefined&&o[r]?o[r][0]:"(sin responder)")+(S.libre[q.k]?" · "+S.libre[q.k]:""))});
+  return l.join("\n");
+}
+async function guardar(){
+  if(!doc){$("#msg").textContent="Aquí no se puede guardar: copia y pega las respuestas en el chat.";return}
+  if(guardando)return;guardando=true;$("#sig").disabled=true;
+  try{const o={};Q.forEach(q=>{const op=q.dyn?opcionesRasgos():q.o;o[q.k]={pregunta:q.t,eleccion:S.r[q.k]!==undefined&&op[S.r[q.k]]?op[S.r[q.k]][0]:null,libre:S.libre[q.k]||""}});
+    await doc.set({referencias:S.refs,respuestas:o,estado:S,guardado:new Date().toISOString()});
+    $("#msg").innerHTML='<span class="saved">✓ Guardado. Ya puedes volver al chat.</span>';
+  }catch(e){$("#msg").textContent="No se pudo guardar ("+esc(e&&e.code||"error")+"). Copia y pega en el chat."}
+  guardando=false;$("#sig").disabled=false;
+}
+$("#sig").onclick=()=>{
+  const p=S.paso;
+  if(p===0&&!S.refs.length){$("#msg").textContent="Elige al menos una referencia.";return}
+  if(p>0&&p<TOTAL-1){const q=Q[p-1];if(S.r[q.k]===undefined&&!(S.libre[q.k]||"").trim()){const o=q.dyn?opcionesRasgos():q.o;const rec=o.findIndex(x=>x[2]);S.r[q.k]=rec<0?0:rec;$("#msg").textContent="Sin respuesta: he marcado la recomendada."}}
+  else $("#msg").textContent="";
+  if(p===TOTAL-1){guardar();return}
+  S.paso++;pintar();window.scrollTo(0,0);
+};
+$("#atras").onclick=()=>{if(S.paso>0){S.paso--;$("#msg").textContent="";pintar()}};
+pintar();
+(async()=>{try{db=await window.claude?.use?.("db");if(!db)return;doc=db.doc("brainstorming/ronda1");const s=await doc.get();const d=s&&s.exists&&s.data?s.data():null;if(d&&d.estado){S=Object.assign(S,d.estado);S.paso=Math.min(S.paso,TOTAL-1);pintar()}}catch(e){doc=doc||null}})();
+}
+</script>
