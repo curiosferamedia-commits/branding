@@ -31,3 +31,9 @@ Cambios pedidos por Moli: la app se presenta al principio como un chatbot, y lo 
 - Paso 1 es ahora una conversación: el bot saluda, pregunta «¿Quieres usar IA?» (Sí / No) y luego pide la idea. Enter envía; «Seguir» se activa solo con una idea válida.
 - Si eliges IA y no hay modelo conectado, el bot lo dice y sigue con reglas; la etiqueta de la cabecera refleja la elección.
 - QA repetido (390 px claro, 1440 px oscuro): flujo completo, idea demasiado corta (el bot pide más), «Sin IA» elegido, «Empezar otra marca» reinicia el chat. Sin errores ni scroll horizontal. **Veredicto: aprobado.**
+
+## Revisión 3 (2026-12-02): estilo Quantiverso opcional
+- El elemento químico entre corchetes y el gato escondido son de la marca de la propia app, no del branding del usuario.
+- **Sin IA** (reglas propias): el elemento entre corchetes va activado por defecto y se puede quitar en el paso 3. **Con IA**: desactivado, se puede activar.
+- El gato escondido es una casilla opcional en el paso 8, desactivada por defecto.
+- QA: con y sin elemento, con y sin gato, flujo completo a 390 y 1440 px sin errores. **Veredicto: aprobado.**

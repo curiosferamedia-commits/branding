@@ -73,7 +73,8 @@
 
 <section data-paso="3" hidden>
   <h1>3. Nombre</h1>
-  <p>Elige uno. Lo destacado es el elemento químico (regla heredada).</p>
+  <p>Elige uno.</p>
+  <p><label><input type="checkbox" id="optElemento"> Destacar un elemento químico entre corchetes, como [Br]anding (opcional)</label></p>
   <div id="listaNombres" role="radiogroup" aria-label="Nombres propuestos"></div>
   <p><label for="nombreMano">O escribe el tuyo</label><input id="nombreMano" type="text"></p>
   <p class="aviso" id="errNombre" role="alert" hidden>Elige un nombre o escribe el tuyo para seguir.</p>
@@ -106,7 +107,8 @@
 
 <section data-paso="8" hidden>
   <h1>8. Logotipo</h1>
-  <p>Horizontal, vertical e icono, en claro y oscuro. El gato va escondido (regla heredada).</p>
+  <p>Horizontal, vertical e icono, en claro y oscuro.</p>
+  <p><label><input type="checkbox" id="optGato"> Esconder un gato sutil en el símbolo, como en Quantiverso (opcional)</label></p>
   <fieldset><legend>Símbolo</legend><div id="listaSimbolos"></div></fieldset>
   <div id="previewLogo"></div>
 </section>
@@ -148,7 +150,7 @@ const ELEMENTOS = "H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr
 const MADRES = {
   artehelio: {
     nombre: "Art[He]lio",
-    reglas: ["Nombre de una palabra con un elemento químico real entre corchetes", "Logotipo con un gato sutil escondido", "Valores de Quantiverso como base", "Colores cálidos de la familia (base provisional hasta la fase 3)", "WCAG AA en claro y oscuro"],
+    reglas: ["Valores de Quantiverso como base", "Colores cálidos de la familia (base provisional hasta la fase 3)", "WCAG AA en claro y oscuro"],
     valores: ["Universal", "Humor", "Gratuito", "Libertad", "Confianza"],
     tono: 30, elemento: true, gato: true
   },
@@ -206,7 +208,7 @@ function texto(hexFondo) { return contraste(hexFondo, "#FFFFFF") >= contraste(he
 
 /* ===== Estado ===== */
 const estadoInicial = () => ({
-  paso: 1, usarIA: true, idea: "", refs: [], madre: "artehelio", nombres: [], nombre: "", valores: [], colores: {}, tipo: 0, familia: "material", modo: "lineal", simbolo: "círculo",
+  paso: 1, usarIA: true, elemento: false, gato: false, idea: "", refs: [], madre: "artehelio", nombres: [], nombre: "", valores: [], colores: {}, tipo: 0, familia: "material", modo: "lineal", simbolo: "círculo",
   locks: {}, semilla: Math.floor(Math.random() * 1e6)
 });
 let E = estadoInicial();
@@ -231,6 +233,10 @@ const IA = {
 function pintarEstadoIA() {
   $("#estadoIA").textContent = !E.usarIA ? "Sin IA · elegido por ti" : IA.disponible ? "Con IA" : "Sin IA · reglas propias";
 }
+/* Estilo Quantiverso opcional: solo la marca de la propia app lo lleva siempre; el usuario decide */
+$("#optElemento").onchange = e => { E.elemento = e.target.checked; if (!E.locks[3]) { generar([3]); } pintar(); };
+$("#optGato").onchange = e => { E.gato = e.target.checked; pintarLogo(); };
+
 /* ===== Chat inicial: la app se presenta como un chatbot ===== */
 function burbuja(quien, txt) {
   const d = document.createElement("div"); d.className = "msg " + quien;
@@ -245,6 +251,9 @@ function iniciarChat() {
 }
 document.querySelectorAll("[data-ia]").forEach(b => b.onclick = () => {
   E.usarIA = b.dataset.ia === "si"; burbuja("yo", b.textContent); pintarEstadoIA(); $("#respIA").hidden = true;
+  // Sin IA se usan las reglas propias de la app: el elemento químico entre corchetes va activado (se puede quitar en el paso 3).
+  E.elemento = !E.usarIA;
+  if (!E.usarIA) burbuja("bot", "Perfecto. Sin IA uso mis propias reglas: tu nombre destacará un elemento químico entre corchetes, como [Br]anding. Podrás quitarlo en el paso del nombre.");
   if (E.usarIA && !IA.disponible) burbuja("bot", "Ahora mismo la IA no está conectada, así que usaré mis reglas. Me acuerdo de tu elección por si se conecta.");
   burbuja("bot", "Cuéntame de qué va tu aplicación, en una o dos frases.");
   $("#composer").hidden = false; $("#idea").focus();
@@ -291,7 +300,7 @@ function genNombres() {
     const w = pick(base); const corte = Math.max(3, Math.min(w.length - 1, 4 + Math.floor(rnd() * 3)));
     let n = w.slice(0, corte).replace(/[aeiou]+$/, "") + pick(suf);
     n = n.replace(/(.)\1\1/g, "$1$1");
-    if (n.length >= 4 && n.length <= 11 && (!MADRES[E.madre].elemento || marcarElemento(n))) set.add(n);
+    if (n.length >= 4 && n.length <= 11 && (!E.elemento || marcarElemento(n))) set.add(n);
   }
   return [...set].map(n => ({ base: n, motivo: "Sale de «" + base.find(b => n.toLowerCase().includes(b.slice(0, 3))) + "»" }));
 }
@@ -324,9 +333,9 @@ function generar(pasos) {
 }
 
 /* ===== Logotipo SVG ===== */
-function nombreFinal() { return formatoNombre(E.nombre || "Marca", MADRES[E.madre].elemento); }
+function nombreFinal() { return formatoNombre(E.nombre || "Marca", E.elemento); }
 function simboloSVG(c, fondo) {
-  const p = c.primario, conGato = MADRES[E.madre].gato;
+  const p = c.primario, conGato = E.gato;
   const sim = nombreFinal().sim || (E.nombre || "M").slice(0, 2);
   // Gato escondido: dos orejas triangulares integradas en el borde superior del símbolo.
   const orejas = conGato ? `<path d="M30 14 L36 2 L42 14 Z M58 14 L64 2 L70 14 Z" fill="${p}"/>` : "";
@@ -359,6 +368,7 @@ function pintar() {
   const regenerable = [3, 4, 5, 6, 7, 8].includes(E.paso);
   $("#otra").hidden = !regenerable; $("#candado").parentElement.hidden = !regenerable;
   $("#candado").checked = !!E.locks[E.paso];
+  $("#optElemento").checked = E.elemento; $("#optGato").checked = E.gato;
   $("#seguir").hidden = E.paso === 10;
   $("#seguir").disabled = E.paso === 1 && !E.chatListo;
   $("#seguir").textContent = E.paso === 9 ? "Ir a exportar" : "Seguir";
@@ -368,7 +378,7 @@ function pintar() {
 function pintarMadre() { $("#reglasMadre").innerHTML = "<p>Reglas que hereda:</p><ul>" + MADRES[E.madre].reglas.map(r => "<li>" + esc(r) + "</li>").join("") + "</ul>"; }
 function pintarNombres() {
   $("#listaNombres").innerHTML = E.nombres.map((n, i) => {
-    const f = formatoNombre(n.base, MADRES[E.madre].elemento);
+    const f = formatoNombre(n.base, E.elemento);
     return `<p><label><input type="radio" name="nombre" value="${i}" ${E.nombre === n.base ? "checked" : ""}> <strong>${f.html}</strong> · ${esc(n.motivo)}</label></p>`;
   }).join("");
   $("#listaNombres").querySelectorAll("input").forEach(r => r.onchange = () => { E.nombre = E.nombres[r.value].base; $("#nombreMano").value = ""; $("#errNombre").hidden = true; });
@@ -477,7 +487,7 @@ function validar() {
   if (E.paso === 3) {
     const mano = $("#nombreMano").value.trim(); if (mano) E.nombre = mano.replace(/[\[\]<>]/g, "");
     const ok = !!E.nombre; $("#errNombre").hidden = ok;
-    if (ok && MADRES[E.madre].elemento && !marcarElemento(E.nombre)) avisar("Tu nombre no contiene ningún elemento químico: se usará sin corchetes.");
+    if (ok && E.elemento && !marcarElemento(E.nombre)) avisar("Tu nombre no contiene ningún elemento químico: se usará sin corchetes.");
     return ok;
   }
   return true;
