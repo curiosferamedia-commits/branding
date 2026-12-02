@@ -13,7 +13,7 @@ import PasoIconos from './componentes/pasos/PasoIconos.vue'
 import PasoLogotipo from './componentes/pasos/PasoLogotipo.vue'
 import PasoComponentes from './componentes/pasos/PasoComponentes.vue'
 import PasoExportar from './componentes/pasos/PasoExportar.vue'
-import { E, aviso, deshacer, comprobarIA } from './estado'
+import { E, aviso, deshacer, comprobarIA, chat } from './estado'
 import { estadoInicial } from './logica/marca'
 import { cuenta } from './cuenta'
 import PantallaAcceso from './componentes/cuenta/PantallaAcceso.vue'
@@ -29,7 +29,7 @@ const listo = ref(false)
 if (cuenta.email) cuenta.vista = 'app'
 const vista = computed(() => !cuenta.email ? 'acceso' : !cuenta.perfil.completo ? 'bienvenida' : cuenta.vista === 'perfil' ? 'perfil' : 'app')
 // Al cerrar sesión, la marca en curso se descarta.
-watchEffect(() => { if (!cuenta.email) Object.assign(E, estadoInicial()) })
+watchEffect(() => { if (!cuenta.email) { Object.assign(E, estadoInicial()); chat.mensajes = []; chat.origen = null } })
 // Tema elegido en el perfil.
 const tema = useTheme(), oscuroSistema = matchMedia('(prefers-color-scheme: dark)')
 const aplicarTema = () => { const t = cuenta.perfil.tema; tema.global.name.value = (t === 'oscuro' || (t === 'sistema' && oscuroSistema.matches)) ? 'brandisferaOscuro' : 'brandisferaClaro' }

@@ -33,6 +33,21 @@ export function corregirContraste() {
   avisar(malos.length === 1 ? 'Color corregido para que se lea bien' : malos.length + ' colores corregidos para que se lean bien', true)
 }
 
+// Chat compartido por todas las secciones. Con IA, desde cualquier sección se puede pedir un cambio:
+// se abre el chat con el contexto de la sección y, al contestar (o si no escribes nada), vuelve a la sección.
+export const SECCIONES = { 3: 'Nombre', 4: 'Valores', 5: 'Colores', 6: 'Tipografía', 7: 'Iconos', 8: 'Logotipo', 9: 'Componentes', 10: 'Exportar' }
+export const chat = reactive({ mensajes: [], origen: null })
+export function abrirChatDesde() { if (E.paso > 1) { chat.origen = E.paso; E.paso = 1 } }
+export function volverASeccion() { const o = chat.origen; chat.origen = null; if (o) ir(o) }
+/** Contexto que recibe la IA: en qué sección está el usuario, qué hay ahora y qué está bloqueado (no se toca). */
+export function contextoIA(peticion) {
+  const p = chat.origen, sec = SECCIONES[p]
+  const estado = { 3: { nombre: E.nombre, propuestas: E.nombres.map(n => n.base) }, 4: { valores: E.valores.map(v => ({ nombre: v.nombre, satelites: v.satelites, bloqueado: v.bloq })) },
+    5: { colores: E.colores, bloqueados: Object.keys(E.bloqColores).filter(k => E.bloqColores[k]), tonos: E.tonos }, 6: { tipografia: E.tipo === 'propio' ? E.tipoPropio : E.tipo },
+    7: { familia: E.familia, modo: E.modo }, 8: { simbolo: E.simbolo }, 9: { iconosCampos: E.iconosCampos }, 10: {} }[p] || {}
+  return `Idea de la app: ${E.idea}\nSección actual: ${sec} (paso ${p - 1} de 9)\nSección bloqueada entera: ${E.locks[p] ? 'sí' : 'no'}\nEstado de la sección: ${JSON.stringify(estado)}\nPetición del usuario: ${peticion}`
+}
+
 export const errores = reactive({ idea: false, nombre: false })
 export const nombreMano = ref('')
 
@@ -58,7 +73,7 @@ export function ir(paso) {
 export function seguir() { if (validar()) ir(E.paso + 1) }
 export function empezarDeNuevo() {
   if (!confirm('¿Empezar otra marca? Se pierde la actual (no se guarda nada).')) return
-  Object.assign(E, estadoInicial()); nombreMano.value = ''; aviso.visible = false
+  Object.assign(E, estadoInicial()); nombreMano.value = ''; aviso.visible = false; chat.mensajes = []; chat.origen = null
 }
 
 export async function comprobarIA() { ia.disponible = await iaDisponible() }

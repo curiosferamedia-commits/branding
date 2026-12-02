@@ -1,32 +1,51 @@
 <script setup>
-import { ref, nextTick, onMounted, onBeforeUnmount, watch } from 'vue'
+import { ref, nextTick, onMounted, onBeforeUnmount, computed } from 'vue'
 import BurbujaChat from './atomos/BurbujaChat.vue'
 import CampoChat from './atomos/CampoChat.vue'
-import { E, ia, errores, ir, validar, zonaScroll } from '../estado'
+import { E, ia, errores, ir, validar, zonaScroll, chat, SECCIONES, volverASeccion, contextoIA } from '../estado'
+import { pedirTexto } from '../logica/ia'
 import { cuenta } from '../cuenta'
 // Paso 1: la app arranca como un chatbot. La IA ya se eligió en el perfil (bienvenida), así que va directo a la idea.
-const mensajes = ref([]), campo = ref(null), mostrarCampo = ref(false), refsInfo = ref('')
-const bot = t => mensajes.value.push({ quien: 'bot', texto: t })
-const yo = t => mensajes.value.push({ quien: 'yo', texto: t })
+// Desde otra sección (con IA) se vuelve aquí con su contexto; al contestar, o si no escribes, vuelve a esa sección.
+const campo = ref(null), refsInfo = ref(''), pensando = ref(false)
+const bot = t => chat.mensajes.push({ quien: 'bot', texto: t })
+const yo = t => chat.mensajes.push({ quien: 'yo', texto: t })
+const seccion = computed(() => SECCIONES[chat.origen])
+let regreso = null
+const programarRegreso = ms => { clearTimeout(regreso); regreso = setTimeout(volverASeccion, ms) }
+const cancelarRegreso = () => clearTimeout(regreso)
 function iniciar() {
-  mensajes.value = []; E.chatListo = false
   E.usarIA = cuenta.perfil.usarIA; E.iaElegida = true
+  if (chat.mensajes.length) return
+  E.chatListo = false
   const nombre = cuenta.perfil.nombre.trim().split(/\s+/)[0]
   bot(`¡Hola${nombre ? ', ' + nombre : ''}! Te ayudo a crear la marca de tu app, paso a paso.`)
   if (!E.usarIA) bot('Trabajo sin IA, con mis propias reglas. Lo cambias en tu perfil.')
   else if (!ia.disponible) bot('Ahora mismo la IA no está conectada, así que usaré mis reglas. Me acuerdo de tu elección por si se conecta.')
   bot('Cuéntame de qué va tu aplicación, en una o dos frases.')
-  if (E.idea) recibir(E.idea) // al volver del perfil se conserva la idea
-  mostrarCampo.value = true; nextTick(() => campo.value?.enfocar())
 }
-onMounted(iniciar)
-watch(() => E.iaElegida, v => { if (!v) iniciar() })
+onMounted(() => { iniciar(); nextTick(() => campo.value?.enfocar()) })
+onBeforeUnmount(cancelarRegreso)
+async function pedirCambio(txt) {
+  const sec = seccion.value; yo(txt); pensando.value = true
+  try {
+    if (!ia.disponible) throw new Error('sin conexión')
+    bot(await pedirTexto('Eres el asistente de [Br]andisfera, que crea la marca de una app. Responde en español, breve y cercano. Nunca cambies lo que está bloqueado.', contextoIA(txt)))
+  } catch {
+    bot(`Ahora la IA no está conectada, así que no puedo aplicar «${txt}» en ${sec}. Te devuelvo a ${sec}: puedes cambiarlo a mano o pulsar el botón de nueva propuesta.`)
+  }
+  pensando.value = false; programarRegreso(3000)
+}
 function recibir(txt) {
+  cancelarRegreso()
+  if (chat.origen) return pedirCambio(txt)
   yo(txt)
   if (txt.split(/\s+/).length < 4) { bot('Necesito un poco más: al menos cuatro palabras sobre qué hace la app y para quién.'); return }
   E.idea = txt; E.chatListo = true; errores.idea = false
   bot('¡Entendido! Pulsa «Crear mi marca» y te guío en 8 pasos hasta tenerla lista para programar. Si quieres cambiar la idea, escríbela otra vez.')
 }
+// Si vienes de una sección y no escribes nada, vuelves a ella.
+function sinEscribir(vacio) { if (chat.origen && vacio) programarRegreso(1500) }
 function archivos(lista) { E.refs = lista; refsInfo.value = lista.length ? `${lista.length} imagen(es) añadida(s). Sin IA no se analizan; con IA conectada se envían al modelo.` : '' }
 // Con el campo fijo abajo, se baja hasta el final para que el último mensaje (y «Crear mi marca») quede visible encima del campo.
 // Con el campo fijo abajo, el chat se mantiene pegado al final: el último mensaje y «Crear mi marca» quedan siempre encima del campo.
@@ -41,17 +60,23 @@ onBeforeUnmount(() => observador?.disconnect())
   <section class="paso-actual">
     <h1 class="sr">1. Tu idea</h1>
     <div class="chat" role="log" aria-live="polite" aria-label="Conversación con [Br]andisfera">
-      <BurbujaChat v-for="(m, i) in mensajes" :key="i" :quien="m.quien" :texto="m.texto" />
+      <BurbujaChat v-for="(m, i) in chat.mensajes" :key="i" :quien="m.quien" :texto="m.texto" />
+      <v-progress-circular v-if="pensando" indeterminate color="primary" size="24" width="3" class="ml-2" aria-label="Pensando" />
     </div>
     <v-alert v-if="errores.idea" type="error" variant="tonal" density="compact" class="mb-3" role="alert">Contesta en el chat para poder seguir.</v-alert>
-    <div v-if="E.chatListo" class="arrancar d-flex justify-center mt-2 mb-4">
+    <div v-if="chat.origen" class="d-flex justify-center mt-2 mb-4">
+      <v-chip color="secondary" variant="tonal" prepend-icon="lucide:message-circle" class="mr-2">Hablando de {{ seccion }}</v-chip>
+      <v-btn variant="text" color="secondary" prepend-icon="lucide:arrow-left" class="volver-seccion" @click="volverASeccion">Volver</v-btn>
+    </div>
+    <div v-else-if="E.chatListo" class="arrancar d-flex justify-center mt-2 mb-4">
       <v-btn variant="flat" color="primary" size="large" width="232" height="52" prepend-icon="lucide:sparkles" @click="validar() && ir(3)">Crear mi marca</v-btn>
     </div>
     <!-- Campo del chat fijo abajo (v-footer app): v-main reserva su alto, así los mensajes nunca quedan tapados -->
-    <v-footer v-if="mostrarCampo" app color="background" class="pie-chat px-0 pt-2">
+    <v-footer app color="background" class="pie-chat px-0 pt-2">
       <v-container class="contenedor py-0">
         <p v-if="refsInfo" class="refs" aria-live="polite">{{ refsInfo }}</p>
-        <CampoChat ref="campo" :secundario="E.chatListo" @enviar="recibir" @archivos="archivos" />
+        <CampoChat ref="campo" :secundario="E.chatListo && !chat.origen" :placeholder="chat.origen ? 'Pide un cambio en ' + seccion + '…' : 'Cuéntame tu idea…'"
+          @enviar="recibir" @archivos="archivos" @escribiendo="cancelarRegreso" @sin-escribir="sinEscribir" />
       </v-container>
     </v-footer>
   </section>

@@ -1,9 +1,10 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
 // Campo del chat al estilo de las apps de chat: v-textarea que crece solo, con + (imágenes) y enviar redondo.
 const props = defineProps({ secundario: Boolean, placeholder: { type: String, default: 'Cuéntame tu idea…' } })
-const emit = defineEmits(['enviar', 'archivos'])
+const emit = defineEmits(['enviar', 'archivos', 'foco', 'escribiendo', 'sin-escribir'])
 const texto = ref(''), area = ref(null), selector = ref(null)
+watch(texto, v => { if (v) emit('escribiendo') })
 function enviar() { const t = texto.value.trim(); if (!t) return; emit('enviar', t); texto.value = '' }
 function tecla(e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); enviar() } }
 defineExpose({ enfocar: () => area.value?.focus() })
@@ -11,7 +12,7 @@ defineExpose({ enfocar: () => area.value?.focus() })
 <template>
   <v-form class="campo-chat" @submit.prevent="enviar">
     <v-textarea id="idea" ref="area" v-model="texto" :placeholder="props.placeholder" aria-label="Tu respuesta"
-      rows="1" auto-grow max-rows="5" rounded="xl" variant="outlined" bg-color="surface" hide-details @keydown="tecla">
+      rows="1" auto-grow max-rows="5" @focus="emit('foco')" @blur="emit('sin-escribir', !texto.trim())" rounded="xl" variant="outlined" bg-color="surface" hide-details @keydown="tecla">
       <template #prepend-inner>
         <v-btn icon="lucide:plus" variant="tonal" color="on-surface" size="48" aria-label="Añadir imágenes de referencia (opcional)" title="Añadir imágenes de referencia (opcional)" @click="selector?.click()" />
         <!-- Vuetify no tiene botón de solo-icono para elegir archivos: se usa el selector del sistema, oculto, detrás de un v-btn -->
