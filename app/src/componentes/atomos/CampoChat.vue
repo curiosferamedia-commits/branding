@@ -19,7 +19,7 @@ defineExpose({ enfocar: () => area.value?.focus() })
       </template>
       <template #append-inner>
         <v-btn class="enviar" @click="enviar" icon="lucide:arrow-up" size="48" :disabled="!texto.trim()"
-          :variant="secundario ? 'outlined' : 'flat'" :color="secundario ? 'secondary' : 'primary'" aria-label="Enviar" title="Enviar" />
+          :variant="!texto.trim() ? 'tonal' : secundario ? 'outlined' : 'flat'" :color="!texto.trim() ? undefined : secundario ? 'secondary' : 'primary'" aria-label="Enviar" title="Enviar" />
       </template>
     </v-textarea>
   </v-form>

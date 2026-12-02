@@ -19,3 +19,9 @@ p { margin: 0 0 12px; }
 .lista-texto .v-list-item__spacer { width: 12px !important; }
 /* Etiqueta de los grupos de radios alineada con el borde del texto, no sangrada */
 .v-radio-group > .v-input__control > .v-label { margin-inline-start: 0; }
+/* Pantallas de cuenta: columna más estrecha, aplicada al propio contenedor para que todo arranque en su borde */
+.contenedor:has(> .acceso) { max-width: 472px; }
+.contenedor:has(> .bienvenida), .contenedor:has(> .perfil) { max-width: 592px; }
+/* Interlineados enteros (múltiplos de 4) en las clases de texto y mensajes de campos de Vuetify */
+.text-body-1 { line-height: 24px !important; } .text-body-2 { line-height: 20px !important; } .text-caption { line-height: 16px !important; }
+.v-input__details { min-height: 24px; padding-top: 4px; } .v-messages__message { line-height: 16px; }

@@ -1,5 +1,6 @@
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, watchEffect } from 'vue'
+import { useTheme } from 'vuetify'
 import CargaQuantiverso from './componentes/CargaQuantiverso.vue'
 import CabeceraApp from './componentes/CabeceraApp.vue'
 import ChatInicio from './componentes/ChatInicio.vue'
@@ -14,12 +15,26 @@ import PasoLogotipo from './componentes/pasos/PasoLogotipo.vue'
 import PasoComponentes from './componentes/pasos/PasoComponentes.vue'
 import PasoExportar from './componentes/pasos/PasoExportar.vue'
 import { E, aviso, deshacer, comprobarIA } from './estado'
+import { estadoInicial } from './logica/marca'
+import { cuenta } from './cuenta'
+import PantallaAcceso from './componentes/cuenta/PantallaAcceso.vue'
+import PantallaBienvenida from './componentes/cuenta/PantallaBienvenida.vue'
+import PantallaPerfil from './componentes/cuenta/PantallaPerfil.vue'
 import { URL_FUENTES } from './logica/marca'
 
 const PASOS = { 2: PasoMadre, 3: PasoNombre, 4: PasoValores, 5: PasoColores, 6: PasoTipografia, 7: PasoIconos, 8: PasoLogotipo, 9: PasoComponentes, 10: PasoExportar }
 const actual = computed(() => PASOS[E.paso])
 // La carga se cierra cuando la app está lista de verdad: fuentes cargadas y estado de la IA comprobado.
 const listo = ref(false)
+// Qué pantalla toca: sin sesión, acceso; perfil nuevo, bienvenida; si no, la app (o el perfil si se abre desde la cabecera).
+if (cuenta.email) cuenta.vista = 'app'
+const vista = computed(() => !cuenta.email ? 'acceso' : !cuenta.perfil.completo ? 'bienvenida' : cuenta.vista === 'perfil' ? 'perfil' : 'app')
+// Al cerrar sesión, la marca en curso se descarta.
+watchEffect(() => { if (!cuenta.email) Object.assign(E, estadoInicial()) })
+// Tema elegido en el perfil.
+const tema = useTheme(), oscuroSistema = matchMedia('(prefers-color-scheme: dark)')
+const aplicarTema = () => { const t = cuenta.perfil.tema; tema.global.name.value = (t === 'oscuro' || (t === 'sistema' && oscuroSistema.matches)) ? 'brandisferaOscuro' : 'brandisferaClaro' }
+watchEffect(aplicarTema); oscuroSistema.addEventListener?.('change', aplicarTema)
 onMounted(async () => {
   // Fuentes de las propuestas (para ver la letra real); no bloquean la carga.
   const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = URL_FUENTES; document.head.appendChild(l)
@@ -30,7 +45,12 @@ onMounted(async () => {
     <CargaQuantiverso :listo="listo" />
     <CabeceraApp />
     <v-main>
-      <v-container class="contenedor">
+      <v-container v-if="vista !== 'app'" class="contenedor">
+        <PantallaAcceso v-if="vista === 'acceso'" />
+        <PantallaBienvenida v-else-if="vista === 'bienvenida'" />
+        <PantallaPerfil v-else />
+      </v-container>
+      <v-container v-else class="contenedor">
         <template v-if="E.paso > 1">
           <p class="paso-texto" aria-live="polite">Paso {{ E.paso }} de 10</p>
           <v-progress-linear :model-value="E.paso * 10" aria-label="Progreso" />
@@ -38,7 +58,7 @@ onMounted(async () => {
         <ChatInicio v-if="E.paso === 1" />
         <component :is="actual" v-else :key="E.paso" />
       </v-container>
-      <NavPasos v-if="E.paso > 1" />
+      <NavPasos v-if="vista === 'app' && E.paso > 1" />
     </v-main>
     <v-snackbar v-model="aviso.visible">
       {{ aviso.texto }}
