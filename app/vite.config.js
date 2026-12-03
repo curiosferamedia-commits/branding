@@ -2,10 +2,11 @@ import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import vuetify from 'vite-plugin-vuetify'
 
-// base relativa para GitHub Pages; el build se publica en prototipos/fase4
+// base relativa. Por defecto el build va a prototipos/fase4 (GitHub Pages);
+// el CI usa SALIDA=dist para desplegar en Cloudflare Pages.
 export default defineConfig({
   base: './',
   plugins: [vue(), vuetify({ autoImport: true, styles: { configFile: 'src/estilos/ajustes.scss' } })],
-  build: { outDir: '../prototipos/fase4', emptyOutDir: true },
-  test: { environment: 'node' },
+  build: { outDir: process.env.SALIDA || '../prototipos/fase4', emptyOutDir: true },
+  test: { environment: 'node', include: ['test/**/*.test.js'] },
 })

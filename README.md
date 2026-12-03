@@ -16,5 +16,17 @@ Se desarrolla con la skill de I+D, fase a fase:
 | 5. Experiencia de usuario | Pendiente | |
 | 6. Prototipo final | Pendiente | |
 
+## Entornos (skill Desarrollo)
+
+| Rama | Entorno | URL |
+|---|---|---|
+| `desarrollo` | Desarrolladores | `dev.brandisfera.<dominio Art[He]lio>` (pendiente de dominio) |
+| `staging` | QA humano y usuarios reales | `staging.brandisfera.<dominio>` |
+| `main` | Producción | `brandisfera.<dominio>` |
+
+Cada cambio va en una rama corta desde `desarrollo` y entra por PR con los checks `unit` (Vitest) y `e2e` (Playwright) en verde. El despliegue en Cloudflare Pages lo hace `.github/workflows/desplegar.yml` solo si los dos pasan. Versionado SemVer por lotes: ver [CHANGELOG.md](CHANGELOG.md).
+
+Arrancar en local: `cd app && npm ci && npm run dev`. Variables en `app/.env.example`.
+
 ## Probar el prototipo
 Abrir `prototipos/fase2/index.html` en el navegador. No necesita servidor ni instalación. Sin servidor de IA funciona con reglas propias (IA opcional).
