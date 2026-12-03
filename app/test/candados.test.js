@@ -49,3 +49,27 @@ describe('logotipo con IA', () => {
     const E = nuevo(); E.logoIA = { horizontal: 'a', vertical: 'b', icono: 'c' }; generar([8]); expect(E.logoIA).toBeNull()
   })
 })
+
+import { aplicarCambios } from '../src/logica/marca'
+describe('cambios de la IA', () => {
+  it('respeta valores, satélites y colores bloqueados', () => {
+    const E = nuevo(); generar([4, 5]); E.valores[0].bloq.nombre = true; E.valores[1].bloq.sat[0] = true; E.bloqColores.primario = true
+    const v0 = E.valores[0].nombre, s1 = E.valores[1].satelites[0], p = E.colores.primario
+    aplicarCambios(4, { valores: E.valores.map(() => ({ nombre: 'Nuevo', satelites: ['x', 'y', 'z'] })) })
+    aplicarCambios(5, { colores: { primario: '#000000', secundario: '#123456', error: 'rojo' } })
+    expect(E.valores[0].nombre).toBe(v0); expect(E.valores[1].nombre).toBe('Nuevo'); expect(E.valores[1].satelites[0]).toBe(s1); expect(E.valores[1].satelites[1]).toBe('y')
+    expect(E.colores.primario).toBe(p); expect(E.colores.secundario).toBe('#123456'); expect(E.colores.error).not.toBe('rojo')
+  })
+  it('paso bloqueado: no cambia nada', () => {
+    const E = nuevo(); generar([6]); E.locks[6] = true; const t = E.tipo
+    expect(aplicarCambios(6, { tipografia: (t + 1) % 7 })).toBe(0); expect(E.tipo).toBe(t)
+  })
+  it('nombres propuestos, limpios y como mucho 5', () => {
+    const E = nuevo(); generar([3])
+    aplicarCambios(3, { propuestas: ['Uno', '<b>Dos</b>', 'Tres', 'Cuatro', 'Cinco', 'Seis'] })
+    expect(E.nombres.map(n => n.base)).toEqual(['Uno', 'bDos/b', 'Tres', 'Cuatro', 'Cinco'])
+  })
+  it('familia de iconos válida y modo compatible', () => {
+    const E = nuevo(); aplicarCambios(7, { familia: 'lucide', modo: 'relleno' }); expect(E.familia).toBe('lucide'); expect(E.modo).toBe('lineal')
+  })
+})
