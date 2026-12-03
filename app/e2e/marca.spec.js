@@ -49,8 +49,10 @@ test('candado de paso: otra propuesta no cambia un paso bloqueado', async ({ pag
   expect(await page.locator('.paso-actual').last().innerText()).toBe(antes)
 })
 
-test('gestos: deslizar avanza solo si la sección es válida', async ({ page, isMobile }) => {
+test('gestos: deslizar avanza solo si la sección es válida', async ({ page, isMobile, browserName }) => {
   test.skip(!isMobile, 'Los gestos táctiles solo se prueban en móvil')
+  // WebKit no deja crear eventos táctiles sintéticos (new Touch lanza «Illegal constructor»): el gesto se prueba en Android.
+  test.skip(browserName === 'webkit', 'WebKit no permite simular toques')
   const desliza = dx => page.locator('.paso-actual h1').last().evaluate((el, dx) => {
     const y = el.getBoundingClientRect().top + 20, t = x => new Touch({ identifier: 1, target: el, clientX: x, clientY: y })
     el.dispatchEvent(new TouchEvent('touchstart', { changedTouches: [t(250)], touches: [t(250)], bubbles: true }))

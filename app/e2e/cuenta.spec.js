@@ -31,9 +31,10 @@ test('contraseña incorrecta y correo no válido muestran error', async ({ page 
   await expect(page.locator('#idea')).toHaveCount(0)
 })
 
-test('perfil: desactivar la IA quita el chat de las secciones', async ({ page }) => {
+test('perfil: se abre desde el menú de la cuenta', async ({ page }) => {
   await abrir(page); await alta(page, { ia: true })
   await page.getByRole('button', { name: 'Tu cuenta' }).click(); await page.getByText('Mi perfil').click()
   await expect(page.getByRole('heading', { name: 'Mi perfil' })).toBeVisible()
+  await expect(page.getByRole('menu')).toHaveCount(0)
   await sinFallosGraves(page)
 })
