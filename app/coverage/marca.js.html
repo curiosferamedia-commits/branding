@@ -1,0 +1,721 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Code coverage report for marca.js</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="prettify.css" />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style type='text/css'>
+        .coverage-summary .sorter {
+            background-image: url(sort-arrow-sprite.png);
+        }
+    </style>
+</head>
+    
+<body>
+<div class='wrapper'>
+    <div class='pad1'>
+        <h1><a href="index.html">All files</a> marca.js</h1>
+        <div class='clearfix'>
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">99% </span>
+                <span class="quiet">Statements</span>
+                <span class='fraction'>200/202</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">83.8% </span>
+                <span class="quiet">Branches</span>
+                <span class='fraction'>119/142</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Functions</span>
+                <span class='fraction'>34/34</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">99% </span>
+                <span class="quiet">Lines</span>
+                <span class='fraction'>200/202</span>
+            </div>
+        
+            
+        </div>
+        <p class="quiet">
+            Press <em>n</em> or <em>j</em> to go to the next uncovered block, <em>b</em>, <em>p</em> or <em>k</em> for the previous block.
+        </p>
+        <template id="filterTemplate">
+            <div class="quiet">
+                Filter:
+                <input type="search" id="fileSearch">
+            </div>
+        </template>
+    </div>
+    <div class='status-line high'></div>
+    <pre><table class="coverage">
+<tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
+<a name='L2'></a><a href='#L2'>2</a>
+<a name='L3'></a><a href='#L3'>3</a>
+<a name='L4'></a><a href='#L4'>4</a>
+<a name='L5'></a><a href='#L5'>5</a>
+<a name='L6'></a><a href='#L6'>6</a>
+<a name='L7'></a><a href='#L7'>7</a>
+<a name='L8'></a><a href='#L8'>8</a>
+<a name='L9'></a><a href='#L9'>9</a>
+<a name='L10'></a><a href='#L10'>10</a>
+<a name='L11'></a><a href='#L11'>11</a>
+<a name='L12'></a><a href='#L12'>12</a>
+<a name='L13'></a><a href='#L13'>13</a>
+<a name='L14'></a><a href='#L14'>14</a>
+<a name='L15'></a><a href='#L15'>15</a>
+<a name='L16'></a><a href='#L16'>16</a>
+<a name='L17'></a><a href='#L17'>17</a>
+<a name='L18'></a><a href='#L18'>18</a>
+<a name='L19'></a><a href='#L19'>19</a>
+<a name='L20'></a><a href='#L20'>20</a>
+<a name='L21'></a><a href='#L21'>21</a>
+<a name='L22'></a><a href='#L22'>22</a>
+<a name='L23'></a><a href='#L23'>23</a>
+<a name='L24'></a><a href='#L24'>24</a>
+<a name='L25'></a><a href='#L25'>25</a>
+<a name='L26'></a><a href='#L26'>26</a>
+<a name='L27'></a><a href='#L27'>27</a>
+<a name='L28'></a><a href='#L28'>28</a>
+<a name='L29'></a><a href='#L29'>29</a>
+<a name='L30'></a><a href='#L30'>30</a>
+<a name='L31'></a><a href='#L31'>31</a>
+<a name='L32'></a><a href='#L32'>32</a>
+<a name='L33'></a><a href='#L33'>33</a>
+<a name='L34'></a><a href='#L34'>34</a>
+<a name='L35'></a><a href='#L35'>35</a>
+<a name='L36'></a><a href='#L36'>36</a>
+<a name='L37'></a><a href='#L37'>37</a>
+<a name='L38'></a><a href='#L38'>38</a>
+<a name='L39'></a><a href='#L39'>39</a>
+<a name='L40'></a><a href='#L40'>40</a>
+<a name='L41'></a><a href='#L41'>41</a>
+<a name='L42'></a><a href='#L42'>42</a>
+<a name='L43'></a><a href='#L43'>43</a>
+<a name='L44'></a><a href='#L44'>44</a>
+<a name='L45'></a><a href='#L45'>45</a>
+<a name='L46'></a><a href='#L46'>46</a>
+<a name='L47'></a><a href='#L47'>47</a>
+<a name='L48'></a><a href='#L48'>48</a>
+<a name='L49'></a><a href='#L49'>49</a>
+<a name='L50'></a><a href='#L50'>50</a>
+<a name='L51'></a><a href='#L51'>51</a>
+<a name='L52'></a><a href='#L52'>52</a>
+<a name='L53'></a><a href='#L53'>53</a>
+<a name='L54'></a><a href='#L54'>54</a>
+<a name='L55'></a><a href='#L55'>55</a>
+<a name='L56'></a><a href='#L56'>56</a>
+<a name='L57'></a><a href='#L57'>57</a>
+<a name='L58'></a><a href='#L58'>58</a>
+<a name='L59'></a><a href='#L59'>59</a>
+<a name='L60'></a><a href='#L60'>60</a>
+<a name='L61'></a><a href='#L61'>61</a>
+<a name='L62'></a><a href='#L62'>62</a>
+<a name='L63'></a><a href='#L63'>63</a>
+<a name='L64'></a><a href='#L64'>64</a>
+<a name='L65'></a><a href='#L65'>65</a>
+<a name='L66'></a><a href='#L66'>66</a>
+<a name='L67'></a><a href='#L67'>67</a>
+<a name='L68'></a><a href='#L68'>68</a>
+<a name='L69'></a><a href='#L69'>69</a>
+<a name='L70'></a><a href='#L70'>70</a>
+<a name='L71'></a><a href='#L71'>71</a>
+<a name='L72'></a><a href='#L72'>72</a>
+<a name='L73'></a><a href='#L73'>73</a>
+<a name='L74'></a><a href='#L74'>74</a>
+<a name='L75'></a><a href='#L75'>75</a>
+<a name='L76'></a><a href='#L76'>76</a>
+<a name='L77'></a><a href='#L77'>77</a>
+<a name='L78'></a><a href='#L78'>78</a>
+<a name='L79'></a><a href='#L79'>79</a>
+<a name='L80'></a><a href='#L80'>80</a>
+<a name='L81'></a><a href='#L81'>81</a>
+<a name='L82'></a><a href='#L82'>82</a>
+<a name='L83'></a><a href='#L83'>83</a>
+<a name='L84'></a><a href='#L84'>84</a>
+<a name='L85'></a><a href='#L85'>85</a>
+<a name='L86'></a><a href='#L86'>86</a>
+<a name='L87'></a><a href='#L87'>87</a>
+<a name='L88'></a><a href='#L88'>88</a>
+<a name='L89'></a><a href='#L89'>89</a>
+<a name='L90'></a><a href='#L90'>90</a>
+<a name='L91'></a><a href='#L91'>91</a>
+<a name='L92'></a><a href='#L92'>92</a>
+<a name='L93'></a><a href='#L93'>93</a>
+<a name='L94'></a><a href='#L94'>94</a>
+<a name='L95'></a><a href='#L95'>95</a>
+<a name='L96'></a><a href='#L96'>96</a>
+<a name='L97'></a><a href='#L97'>97</a>
+<a name='L98'></a><a href='#L98'>98</a>
+<a name='L99'></a><a href='#L99'>99</a>
+<a name='L100'></a><a href='#L100'>100</a>
+<a name='L101'></a><a href='#L101'>101</a>
+<a name='L102'></a><a href='#L102'>102</a>
+<a name='L103'></a><a href='#L103'>103</a>
+<a name='L104'></a><a href='#L104'>104</a>
+<a name='L105'></a><a href='#L105'>105</a>
+<a name='L106'></a><a href='#L106'>106</a>
+<a name='L107'></a><a href='#L107'>107</a>
+<a name='L108'></a><a href='#L108'>108</a>
+<a name='L109'></a><a href='#L109'>109</a>
+<a name='L110'></a><a href='#L110'>110</a>
+<a name='L111'></a><a href='#L111'>111</a>
+<a name='L112'></a><a href='#L112'>112</a>
+<a name='L113'></a><a href='#L113'>113</a>
+<a name='L114'></a><a href='#L114'>114</a>
+<a name='L115'></a><a href='#L115'>115</a>
+<a name='L116'></a><a href='#L116'>116</a>
+<a name='L117'></a><a href='#L117'>117</a>
+<a name='L118'></a><a href='#L118'>118</a>
+<a name='L119'></a><a href='#L119'>119</a>
+<a name='L120'></a><a href='#L120'>120</a>
+<a name='L121'></a><a href='#L121'>121</a>
+<a name='L122'></a><a href='#L122'>122</a>
+<a name='L123'></a><a href='#L123'>123</a>
+<a name='L124'></a><a href='#L124'>124</a>
+<a name='L125'></a><a href='#L125'>125</a>
+<a name='L126'></a><a href='#L126'>126</a>
+<a name='L127'></a><a href='#L127'>127</a>
+<a name='L128'></a><a href='#L128'>128</a>
+<a name='L129'></a><a href='#L129'>129</a>
+<a name='L130'></a><a href='#L130'>130</a>
+<a name='L131'></a><a href='#L131'>131</a>
+<a name='L132'></a><a href='#L132'>132</a>
+<a name='L133'></a><a href='#L133'>133</a>
+<a name='L134'></a><a href='#L134'>134</a>
+<a name='L135'></a><a href='#L135'>135</a>
+<a name='L136'></a><a href='#L136'>136</a>
+<a name='L137'></a><a href='#L137'>137</a>
+<a name='L138'></a><a href='#L138'>138</a>
+<a name='L139'></a><a href='#L139'>139</a>
+<a name='L140'></a><a href='#L140'>140</a>
+<a name='L141'></a><a href='#L141'>141</a>
+<a name='L142'></a><a href='#L142'>142</a>
+<a name='L143'></a><a href='#L143'>143</a>
+<a name='L144'></a><a href='#L144'>144</a>
+<a name='L145'></a><a href='#L145'>145</a>
+<a name='L146'></a><a href='#L146'>146</a>
+<a name='L147'></a><a href='#L147'>147</a>
+<a name='L148'></a><a href='#L148'>148</a>
+<a name='L149'></a><a href='#L149'>149</a>
+<a name='L150'></a><a href='#L150'>150</a>
+<a name='L151'></a><a href='#L151'>151</a>
+<a name='L152'></a><a href='#L152'>152</a>
+<a name='L153'></a><a href='#L153'>153</a>
+<a name='L154'></a><a href='#L154'>154</a>
+<a name='L155'></a><a href='#L155'>155</a>
+<a name='L156'></a><a href='#L156'>156</a>
+<a name='L157'></a><a href='#L157'>157</a>
+<a name='L158'></a><a href='#L158'>158</a>
+<a name='L159'></a><a href='#L159'>159</a>
+<a name='L160'></a><a href='#L160'>160</a>
+<a name='L161'></a><a href='#L161'>161</a>
+<a name='L162'></a><a href='#L162'>162</a>
+<a name='L163'></a><a href='#L163'>163</a>
+<a name='L164'></a><a href='#L164'>164</a>
+<a name='L165'></a><a href='#L165'>165</a>
+<a name='L166'></a><a href='#L166'>166</a>
+<a name='L167'></a><a href='#L167'>167</a>
+<a name='L168'></a><a href='#L168'>168</a>
+<a name='L169'></a><a href='#L169'>169</a>
+<a name='L170'></a><a href='#L170'>170</a>
+<a name='L171'></a><a href='#L171'>171</a>
+<a name='L172'></a><a href='#L172'>172</a>
+<a name='L173'></a><a href='#L173'>173</a>
+<a name='L174'></a><a href='#L174'>174</a>
+<a name='L175'></a><a href='#L175'>175</a>
+<a name='L176'></a><a href='#L176'>176</a>
+<a name='L177'></a><a href='#L177'>177</a>
+<a name='L178'></a><a href='#L178'>178</a>
+<a name='L179'></a><a href='#L179'>179</a>
+<a name='L180'></a><a href='#L180'>180</a>
+<a name='L181'></a><a href='#L181'>181</a>
+<a name='L182'></a><a href='#L182'>182</a>
+<a name='L183'></a><a href='#L183'>183</a>
+<a name='L184'></a><a href='#L184'>184</a>
+<a name='L185'></a><a href='#L185'>185</a>
+<a name='L186'></a><a href='#L186'>186</a>
+<a name='L187'></a><a href='#L187'>187</a>
+<a name='L188'></a><a href='#L188'>188</a>
+<a name='L189'></a><a href='#L189'>189</a>
+<a name='L190'></a><a href='#L190'>190</a>
+<a name='L191'></a><a href='#L191'>191</a>
+<a name='L192'></a><a href='#L192'>192</a>
+<a name='L193'></a><a href='#L193'>193</a>
+<a name='L194'></a><a href='#L194'>194</a>
+<a name='L195'></a><a href='#L195'>195</a>
+<a name='L196'></a><a href='#L196'>196</a>
+<a name='L197'></a><a href='#L197'>197</a>
+<a name='L198'></a><a href='#L198'>198</a>
+<a name='L199'></a><a href='#L199'>199</a>
+<a name='L200'></a><a href='#L200'>200</a>
+<a name='L201'></a><a href='#L201'>201</a>
+<a name='L202'></a><a href='#L202'>202</a>
+<a name='L203'></a><a href='#L203'>203</a>
+<a name='L204'></a><a href='#L204'>204</a>
+<a name='L205'></a><a href='#L205'>205</a>
+<a name='L206'></a><a href='#L206'>206</a>
+<a name='L207'></a><a href='#L207'>207</a>
+<a name='L208'></a><a href='#L208'>208</a>
+<a name='L209'></a><a href='#L209'>209</a>
+<a name='L210'></a><a href='#L210'>210</a>
+<a name='L211'></a><a href='#L211'>211</a>
+<a name='L212'></a><a href='#L212'>212</a>
+<a name='L213'></a><a href='#L213'>213</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">326x</span>
+<span class="cline-any cline-yes">326x</span>
+<span class="cline-any cline-yes">326x</span>
+<span class="cline-any cline-yes">326x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">57x</span>
+<span class="cline-any cline-yes">57x</span>
+<span class="cline-any cline-yes">57x</span>
+<span class="cline-any cline-yes">57x</span>
+<span class="cline-any cline-yes">57x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">57x</span>
+<span class="cline-any cline-yes">57x</span>
+<span class="cline-any cline-yes">57x</span>
+<span class="cline-any cline-yes">57x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">119x</span>
+<span class="cline-any cline-yes">119x</span>
+<span class="cline-any cline-yes">119x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">57x</span>
+<span class="cline-any cline-yes">57x</span>
+<span class="cline-any cline-yes">57x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">13x</span>
+<span class="cline-any cline-yes">13x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">11x</span>
+<span class="cline-any cline-yes">11x</span>
+<span class="cline-any cline-yes">11x</span>
+<span class="cline-any cline-yes">11x</span>
+<span class="cline-any cline-yes">11x</span>
+<span class="cline-any cline-yes">25x</span>
+<span class="cline-any cline-yes">25x</span>
+<span class="cline-any cline-yes">25x</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">14x</span>
+<span class="cline-any cline-yes">14x</span>
+<span class="cline-any cline-yes">14x</span>
+<span class="cline-any cline-yes">14x</span>
+<span class="cline-any cline-yes">14x</span>
+<span class="cline-any cline-yes">14x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">11x</span>
+<span class="cline-any cline-yes">11x</span>
+<span class="cline-any cline-yes">11x</span>
+<span class="cline-any cline-yes">11x</span>
+<span class="cline-any cline-yes">11x</span>
+<span class="cline-any cline-yes">11x</span>
+<span class="cline-any cline-yes">11x</span>
+<span class="cline-any cline-yes">11x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">37x</span>
+<span class="cline-any cline-yes">40x</span>
+<span class="cline-any cline-yes">40x</span>
+<span class="cline-any cline-yes">40x</span>
+<span class="cline-any cline-yes">14x</span>
+<span class="cline-any cline-yes">14x</span>
+<span class="cline-any cline-yes">14x</span>
+<span class="cline-any cline-yes">11x</span>
+<span class="cline-any cline-yes">11x</span>
+<span class="cline-any cline-yes">11x</span>
+<span class="cline-any cline-yes">55x</span>
+<span class="cline-any cline-yes">55x</span>
+<span class="cline-any cline-yes">55x</span>
+<span class="cline-any cline-yes">11x</span>
+<span class="cline-any cline-yes">11x</span>
+<span class="cline-any cline-yes">40x</span>
+<span class="cline-any cline-yes">40x</span>
+<span class="cline-any cline-yes">40x</span>
+<span class="cline-any cline-yes">40x</span>
+<span class="cline-any cline-yes">40x</span>
+<span class="cline-any cline-yes">37x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">// Lógica de [Br]andisfera portada de la fase 3. Funciones puras sobre el estado E.
+&nbsp;
+/* ===== Datos ===== */
+export const ELEMENTOS = "H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr".split(" ");
+export const SATELITES = {
+  Universal: ["para todos", "sin barreras", "en cualquier idioma"], Humor: ["cercano", "ingenioso", "sin solemnidad"],
+  Gratuito: ["sin muros de pago", "sin anuncios", "sin letra pequeña"], Libertad: ["sin cuenta", "tus datos son tuyos", "exporta cuando quieras"],
+  Confianza: ["probado antes de prometer", "transparente", "accesible"],
+  Precisión: ["rigor", "detalle", "medida"], Oficio: ["artesano", "hecho a mano", "experiencia"], Claridad: ["simple", "directo", "legible"],
+  Cuidado: ["empatía", "paciencia", "atención"], Agilidad: ["rápido", "ligero", "sin esperas"], Creatividad: ["ideas", "juego", "sorpresa"],
+  Calma: ["sin ruido", "pausa", "foco"], Comunidad: ["compartir", "gremio", "ayuda mutua"]
+};
+export const VALORES_EXTRA = ["Precisión", "Oficio", "Claridad", "Cuidado", "Agilidad", "Creatividad", "Calma", "Comunidad"];
+export const TIPOS = [
+  { t: "Outfit", x: "Work Sans", p: "geométrica y amable" }, { t: "Fraunces", x: "Inter", p: "artesana con carácter" },
+  { t: "Sora", x: "Source Sans 3", p: "técnica y clara" }, { t: "Bricolage Grotesque", x: "Atkinson Hyperlegible", p: "expresiva y muy legible" },
+  { t: "DM Serif Display", x: "DM Sans", p: "elegante y profesional" }, { t: "Space Grotesk", x: "IBM Plex Sans", p: "precisa y moderna" },
+  { t: "Nunito", x: "Nunito Sans", p: "redonda y cercana" }
+];
+export const FAMILIAS = [
+  { id: "material", n: "Material Symbols (Google)", modos: ["lineal", "relleno", "dos colores"], url: "https://fonts.google.com/icons" },
+  { id: "fontawesome", n: "Font Awesome", modos: ["lineal", "relleno"], url: "https://fontawesome.com/icons" },
+  { id: "lucide", n: "Lucide", modos: ["lineal"], url: "https://lucide.dev" },
+  { id: "phosphor", n: "Phosphor", modos: ["lineal", "relleno", "dos colores"], url: "https://phosphoricons.com" },
+  { id: "tabler", n: "Tabler", modos: ["lineal", "relleno"], url: "https://tabler.io/icons" },
+  { id: "remix", n: "Remix Icon", modos: ["lineal", "relleno"], url: "https://remixicon.com" },
+  { id: "heroicons", n: "Heroicons", modos: ["lineal", "relleno"], url: "https://heroicons.com" },
+  { id: "bootstrap", n: "Bootstrap Icons", modos: ["lineal", "relleno"], url: "https://icons.getbootstrap.com" }
+];
+export const SIMBOLOS = ["círculo", "sol", "hexágono", "monograma"];
+export const PALABRAS_VACIAS = new Set("una uno unos unas el la los las de del para que con por en y o a al su sus sin mi tu app aplicación aplicacion herramienta web mis tus como hacer puedan pueda".split(" "));
+&nbsp;
+/* ===== Utilidades de color ===== */
+export const clamp = (v, a, b) =&gt; Math.min(b, Math.max(a, v));
+export function hslHex(h, s, l) {
+  s /= 100; l /= 100; const k = n =&gt; (n + h / 30) % 12, a = s * Math.min(l, 1 - l);
+  const f = n =&gt; l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+  return "#" + [f(0), f(8), f(4)].map(x =&gt; Math.round(x * 255).toString(16).padStart(2, "0")).join("").toUpperCase();
+}
+export function hexRgb(h) { h = h.replace("#", ""); return [0, 2, 4].map(i =&gt; parseInt(h.substr(i, 2), 16)); }
+export function hexHsl(hex) {
+  let [r, g, b] = hexRgb(hex).map(v =&gt; v / 255); const mx = Math.max(r, g, b), mn = Math.min(r, g, b); let h = 0, s = 0; const l = (mx + mn) / 2;
+  if (mx !== mn) { const d = mx - mn; s = l &gt; .5 ? d / (2 - mx - mn) : d / (mx + mn);
+    h = mx === r ? (g - b) / d + (g &lt; b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; }
+  return [h, s * 100, l * 100];
+}
+export function lum(hex) { return hexRgb(hex).map(v =&gt; { v /= 255; return v &lt;= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }).reduce((a, v, i) =&gt; a + v * [.2126, .7152, .0722][i], 0); }
+export function contraste(a, b) { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); }
+export const FONDO_CLARO = "#FFFFFF", FONDO_OSCURO = "#121212";
+/* Ajusta la luminosidad hasta llegar a 4,5:1 sobre el fondo dado */
+export function variante(hex, fondo, objetivo = 4.5) {
+  let [h, s, l] = hexHsl(hex); const oscurecer = lum(fondo) &gt; .5; let out = hex, n = 0;
+  while (contraste(out, fondo) &lt; objetivo &amp;&amp; n &lt; 100) { l = clamp(l + (oscurecer ? -1 : 1), 0, 100); out = hslHex(h, s, l); n++; }
+  return out;
+}
+/** Mezcla un color con otro (blanco o negro) en un porcentaje: 0 = igual, 100 = el otro color. */
+export function mezcla(hex, con, pct) {
+  const a = hex.match(/\w\w/g).map(x =&gt; parseInt(x, 16)), b = con.match(/\w\w/g).map(x =&gt; parseInt(x, 16)), t = pct / 100;
+  return "#" + a.map((v, i) =&gt; Math.round(v + (b[i] - v) * t).toString(16).padStart(2, "0")).join("").toUpperCase();
+}
+/** Tonos más claro y más oscuro de un color de la marca, con el porcentaje que elige el usuario (30 % por defecto). */
+export function tonosDe(k) {
+  const t = E.tonos[k] || { claro: 30, oscuro: 30 }, c = E.colores[k];
+  return { pctClaro: t.claro, pctOscuro: t.oscuro, claro: mezcla(c, "#FFFFFF", t.claro), oscuro: mezcla(c, "#000000", t.oscuro) };
+}
+export function texto(hexFondo) { return contraste(hexFondo, "#FFFFFF") &gt;= contraste(hexFondo, "#111111") ? "#FFFFFF" : "#111111"; }
+&nbsp;
+&nbsp;
+export const NOMBRES_COLOR = { primario: "Primario", secundario: "Secundario", terciario: "Terciario", exito: "Éxito", error: "Error", aviso: "Aviso", info: "Información" };
+export function esc(s) { return String(s).replace(/[&amp;&lt;&gt;"']/g, ch =&gt; ({ "&amp;": "&amp;amp;", "&lt;": "&amp;lt;", "&gt;": "&amp;gt;", '"': "&amp;quot;", "'": "&amp;#39;" }[ch])); }
+&nbsp;
+export const estadoInicial = () =&gt; ({
+  paso: 1, usarIA: true, iaElegida: false, chatListo: false, elemento: false, gato: false, idea: "", refs: [], nombres: [], nombre: "", valores: [],
+  colores: {}, bloqColores: {}, tonos: {}, tipo: 0, tipoPropio: { t: "Nunito", x: "Atkinson Hyperlegible" }, iconosCampos: { f1: "dentro-izquierda", f2: "dentro-izquierda", f3: "dentro-izquierda" }, familia: "material", modo: "lineal", simbolo: "círculo", logoIA: null, locks: {}, semilla: Math.floor(Math.random() * 1e6)
+});
+let E = estadoInicial();
+/** Conecta la lógica con el estado reactivo de Vue. */
+export function usarEstado(estado) { E = estado; }
+/** Pareja tipográfica activa: una de las propuestas o la que el usuario elige en «Personalizar». */
+export function tipoActual() { return E.tipo === "propio" <span class="branch-0 cbranch-no" title="branch not covered" >? { ...E.tipoPropio, p: "elegida por ti" } </span>: TIPOS[E.tipo]; }
+/** Catálogo para «Personalizar»: Google Fonts gratuitas. */
+export const CATALOGO_FUENTES = [...new Set([...TIPOS.flatMap(t =&gt; [t.t, t.x]), "Poppins", "Montserrat", "Manrope", "Plus Jakarta Sans", "Raleway", "Playfair Display", "Lora", "Merriweather", "Roboto", "Open Sans", "Lato", "Rubik", "Quicksand", "Josefin Sans"])].sort((a, b) =&gt; a.localeCompare(b, "es"));
+/** URL de Google Fonts con todo el catálogo, para que las vistas previas usen la letra real. */
+export const URL_FUENTES = "https://fonts.googleapis.com/css2?" + CATALOGO_FUENTES.map(f =&gt; "family=" + f.replace(/ /g, "+") + ":wght@400;700").join("&amp;") + "&amp;display=swap";
+const rnd = () =&gt; { E.semilla = (E.semilla * 9301 + 49297) % 233280; return E.semilla / 233280; };
+const pick = arr =&gt; arr[Math.floor(rnd() * arr.length)];
+&nbsp;
+export function palabrasClave(idea) {
+  return idea.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-zñ ]/g, " ").split(/\s+/).filter(w =&gt; w.length &gt; 3 &amp;&amp; !PALABRAS_VACIAS.has(w));
+}
+export function marcarElemento(nombre) {
+  // Busca un símbolo real dentro del nombre: primero dos letras, luego una. Devuelve {texto, ini, fin} o null.
+  const low = nombre.toLowerCase();
+  // Orden de preferencia: dos letras al inicio, una al inicio, dos letras en cualquier sitio, una en cualquier sitio.
+  const orden = [[2, true], [1, true], [2, false], [1, false]];
+  for (const [largo, soloInicio] of orden) for (let i = 0; i + largo &lt;= low.length &amp;&amp; (!soloInicio || i === 0); i++) {
+    const trozo = low.substr(i, largo); const sim = ELEMENTOS.find(e =&gt; e.toLowerCase() === trozo);
+    if (sim) return { sim, ini: i, fin: i + largo };
+<span class="branch-0 cbranch-no" title="branch not covered" >  }</span>
+<span class="cstat-no" title="statement not covered" >  return null;</span>
+<span class="cstat-no" title="statement not covered" >}</span>
+export function formatoNombre(nombre, conElemento) {
+  const cap = nombre.charAt(0).toUpperCase() + nombre.slice(1).toLowerCase();
+  if (!conElemento) return { plano: cap, html: esc(cap) };
+  const m = marcarElemento(cap); if (!m) <span class="branch-0 cbranch-no" title="branch not covered" >return { plano: cap, html: esc(cap) };</span>
+  const antes = cap.slice(0, m.ini), despues = cap.slice(m.fin);
+  return { plano: antes + "[" + m.sim + "]" + despues, html: esc(antes) + '&lt;span class="elem"&gt;[' + m.sim + "]&lt;/span&gt;" + esc(despues), sim: m.sim };
+}
+export function genNombres() {
+  const claves = palabrasClave(E.idea); const base = claves.length ? claves <span class="branch-0 cbranch-no" title="branch not covered" >: ["marca"];</span>
+  const suf = ["ito", "ia", "ora", "ario", "ex", "on", "ika", "ando", "ea"];
+  const set = new Set();
+  let intentos = 0;
+  while (set.size &lt; 5 &amp;&amp; intentos &lt; 200) {
+    intentos++;
+    const w = pick(base); const corte = Math.max(3, Math.min(w.length - 1, 4 + Math.floor(rnd() * 3)));
+    let n = w.slice(0, corte).replace(/[aeiou]+$/, "") + pick(suf);
+    n = n.replace(/(.)\1\1/g, "$1$1");
+    if (n.length &gt;= 4 &amp;&amp; n.length &lt;= 11 &amp;&amp; (!E.elemento || marcarElemento(n))) set.add(n);
+  }
+  return [...set].map(n =&gt; ({ base: n, motivo: "Sale de «" + base.find(b =&gt; n.toLowerCase().includes(b.slice(0, 3))) + "»" }));
+}
+export function genValores() {
+  const madre = null; // sin herencia: las marcas del usuario parten de cero
+  const pool = madre <span class="branch-0 cbranch-no" title="branch not covered" >? [...madre.slice(0, 3), ...VALORES_EXTRA] </span>: [...VALORES_EXTRA, "Confianza", "Libertad"];
+  const out = madre <span class="branch-0 cbranch-no" title="branch not covered" >? madre.slice(0, 3) </span>: [];
+  while (out.length &lt; 5) { const v = pick(pool); if (!out.includes(v)) out.push(v); }
+  return out.map(n =&gt; ({ nombre: n, satelites: [...SATELITES[n]], bloq: { nombre: false, sat: [false, false, false] } }));
+}
+export function genColores() {
+  const tonoMadre = null;
+  const h = tonoMadre !== null <span class="branch-0 cbranch-no" title="branch not covered" >? (tonoMadre + (rnd() * 60 - 30) + 360) % 360 </span>: rnd() * 360;
+  const s = 55 + rnd() * 25, l = 42 + rnd() * 12;
+  return {
+    primario: hslHex(h, s, l), secundario: hslHex((h + 150 + rnd() * 30) % 360, s - 10, l + 4), terciario: hslHex((h + 210 + rnd() * 30) % 360, s - 15, l + 8),
+    exito: hslHex(140, 55, 38), error: hslHex(4, 70, 48), aviso: hslHex(38, 90, 50), info: hslHex(210, 70, 48)
+  };
+}
+export function generar(pasos) {
+  for (const p of pasos) {
+    if (E.locks[p]) continue;
+    if (p === 3) { E.nombres = genNombres(); if (!E.nombres.some(n =&gt; n.base === E.nombre)) E.nombre = ""; }
+    if (p === 4) {
+      // Candados por campo: lo bloqueado se queda; lo demás se renueva sin repetir valores bloqueados.
+      const viejos = E.valores, nuevos = genValores();
+      if (!viejos.length) { E.valores = nuevos; continue; }
+      const fijos = viejos.filter(v =&gt; v.bloq?.nombre).map(v =&gt; v.nombre);
+      const libres = nuevos.filter(n =&gt; !fijos.includes(n.nombre));
+      E.valores = viejos.map(v =&gt; {
+        const b = v.bloq <span class="branch-0 cbranch-no" title="branch not covered" >|| { nombre: false, sat: [false, false, false] };</span>
+        const n = b.nombre ? { nombre: v.nombre, satelites: SATELITES[v.nombre] ? [...SATELITES[v.nombre]] <span class="branch-0 cbranch-no" title="branch not covered" >: v.satelites </span>} : libres.shift() <span class="branch-0 cbranch-no" title="branch not covered" >|| nuevos[0];</span>
+        return { nombre: n.nombre, satelites: v.satelites.map((s, j) =&gt; b.sat?.[j] ? s : n.satelites[j]), bloq: { nombre: !!b.nombre, sat: [...(b.sat <span class="branch-0 cbranch-no" title="branch not covered" >|| [false, false, false])</span>] } };
+      });
+    }
+    if (p === 5) { const n = genColores(); for (const k of Object.keys(n)) if (!E.bloqColores[k] || !E.colores[k]) E.colores[k] = n[k]; }
+    if (p === 6) E.tipo = Math.floor(rnd() * TIPOS.length);
+    if (p === 7) { const f = pick(FAMILIAS); E.familia = f.id; E.modo = pick(f.modos); }
+    if (p === 8) { E.simbolo = pick(SIMBOLOS); E.logoIA = null; }
+  }
+}
+&nbsp;
+&nbsp;
+/** Peticion para el servicio de logotipos (Gemini): solo conceptos de la marca del usuario, sin herencias. */
+export function peticionLogo(cambio = "") {
+  return { nombre: nombreFinal().plano, idea: E.idea, valores: E.valores.map(v =&gt; v.nombre), colores: E.colores, tipografia: tipoActual().t, cambio,
+    variantes: ["horizontal", "vertical", "icono"], formato: "imagen con fondo transparente" };
+}
+export function nombreFinal() { return formatoNombre(E.nombre <span class="branch-0 cbranch-no" title="branch not covered" >|| "Marca",</span> E.elemento); }
+export function simboloSVG(c, fondo) {
+  const p = c.primario, conGato = E.gato;
+  const sim = nombreFinal().sim || (E.nombre <span class="branch-0 cbranch-no" title="branch not covered" >|| "M")</span>.slice(0, 2);
+  // Gato escondido: dos orejas triangulares integradas en el borde superior del símbolo.
+  const orejas = conGato <span class="branch-0 cbranch-no" title="branch not covered" >? `&lt;path d="M30 14 L36 2 L42 14 Z M58 14 L64 2 L70 14 Z" fill="${p}"/&gt;` </span>: "";
+  let forma;
+  if (E.simbolo === "sol") <span class="branch-0 cbranch-no" title="branch not covered" >forma = `&lt;circle cx="50" cy="54" r="34" fill="${p}"/&gt;` + Array.from({ length: 10 }, (_, i) =&gt; { const a = i * 36 * Math.PI / 180; return `&lt;line x1="${50 + 40 * Math.cos(a)}" y1="${54 + 40 * Math.sin(a)}" x2="${50 + 46 * Math.cos(a)}" y2="${54 + 46 * Math.sin(a)}" stroke="${p}" stroke-width="4" stroke-linecap="round"/&gt;`; }).join("");</span>
+  else if (E.simbolo === "hexágono") <span class="branch-0 cbranch-no" title="branch not covered" >forma = `&lt;polygon points="50,14 86,34 86,74 50,94 14,74 14,34" fill="${p}"/&gt;`;</span>
+  else if (E.simbolo === "monograma") <span class="branch-0 cbranch-no" title="branch not covered" >forma = `&lt;rect x="12" y="14" width="76" height="80" rx="18" fill="${p}"/&gt;`;</span>
+  else forma = `&lt;circle cx="50" cy="54" r="40" fill="${p}"/&gt;`;
+  return `${orejas}${forma}&lt;text x="50" y="66" text-anchor="middle" font-family="${tipoActual().t}, sans-serif" font-size="32" font-weight="700" fill="${texto(p)}"&gt;${esc(sim)}&lt;/text&gt;`;
+}
+export function logoSVG(variante, modo) {
+  const c = E.colores, fondo = modo === "oscuro" <span class="branch-0 cbranch-no" title="branch not covered" >? FONDO_OSCURO </span>: FONDO_CLARO, col = modo === "oscuro" <span class="branch-0 cbranch-no" title="branch not covered" >? "#F5F5F5" </span>: "#111111";
+  const n = nombreFinal(); const acento = modo === "oscuro" <span class="branch-0 cbranch-no" title="branch not covered" >? variante_(c.primario, FONDO_OSCURO) </span>: variante_(c.primario, FONDO_CLARO);
+  const textoNombre = n.sim <span class="branch-0 cbranch-no" title="branch not covered" >? n.plano.split("[" + n.sim + "]").map(esc).join(`&lt;/tspan&gt;&lt;tspan fill="${acento}"&gt;[${n.sim}]&lt;/tspan&gt;&lt;tspan&gt;`) </span>: esc(n.plano);
+  const fuente = `font-family="${tipoActual().t}, sans-serif" font-weight="700"`;
+  const anchoTxt = Math.max(120, n.plano.length * 22);
+  if (variante === "icono") <span class="branch-0 cbranch-no" title="branch not covered" >return `&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="96" height="96" role="img" aria-label="Icono de ${esc(n.plano)}"&gt;&lt;rect width="100" height="100" fill="${fondo}"/&gt;${simboloSVG(c, fondo)}&lt;/svg&gt;`;</span>
+  if (variante === "vertical") <span class="branch-0 cbranch-no" title="branch not covered" >return `&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${Math.max(100, anchoTxt)} 150" height="150" role="img" aria-label="Logotipo vertical de ${esc(n.plano)}"&gt;&lt;rect width="100%" height="100%" fill="${fondo}"/&gt;&lt;g transform="translate(${(Math.max(100, anchoTxt) - 100) / 2},0)"&gt;${simboloSVG(c, fondo)}&lt;/g&gt;&lt;text x="50%" y="135" text-anchor="middle" ${fuente} font-size="30" fill="${col}"&gt;&lt;tspan&gt;${textoNombre}&lt;/tspan&gt;&lt;/text&gt;&lt;/svg&gt;`;</span>
+  return `&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${110 + anchoTxt} 100" height="80" role="img" aria-label="Logotipo horizontal de ${esc(n.plano)}"&gt;&lt;rect width="100%" height="100%" fill="${fondo}"/&gt;${simboloSVG(c, fondo)}&lt;text x="108" y="64" ${fuente} font-size="34" fill="${col}"&gt;&lt;tspan&gt;${textoNombre}&lt;/tspan&gt;&lt;/text&gt;&lt;/svg&gt;`;
+}
+const variante_ = variante;
+&nbsp;
+&nbsp;
+export function tokens() {
+  const col = {}; for (const k of Object.keys(NOMBRES_COLOR)) col[k] = { $type: "color", $value: E.colores[k], claro: { $type: "color", $value: variante(E.colores[k], FONDO_CLARO) }, oscuro: { $type: "color", $value: variante(E.colores[k], FONDO_OSCURO) }, "tono-claro": { $type: "color", $value: tonosDe(k).claro }, "tono-oscuro": { $type: "color", $value: tonosDe(k).oscuro } };
+  return { marca: { nombre: { $type: "string", $value: nombreFinal().plano } }, color: col,
+    fuente: { titulos: { $type: "fontFamily", $value: tipoActual().t }, texto: { $type: "fontFamily", $value: tipoActual().x } },
+    iconos: { familia: { $type: "string", $value: FAMILIAS.find(f =&gt; f.id === E.familia).n }, modo: { $type: "string", $value: E.modo } },
+    valores: E.valores.map(v =&gt; ({ nombre: v.nombre, satelites: v.satelites })),
+    formularios: { iconos: Object.fromEntries(Object.entries(E.iconosCampos).map(([k, v]) =&gt; [{ f1: "nombre", f2: "correo", f3: "tipo" }[k], { $type: "string", $value: v }])) } };
+}
+export function css() {
+  const l = Object.keys(NOMBRES_COLOR).map(k =&gt; `  --color-${k}: ${variante(E.colores[k], FONDO_CLARO)};\n  --color-${k}-tono-claro: ${tonosDe(k).claro};\n  --color-${k}-tono-oscuro: ${tonosDe(k).oscuro};`).join("\n");
+  const o = Object.keys(NOMBRES_COLOR).map(k =&gt; `  --color-${k}: ${variante(E.colores[k], FONDO_OSCURO)};`).join("\n");
+  return `/* ${nombreFinal().plano} · generado con [Br]andisfera */\n:root {\n${l}\n  --fuente-titulos: "${tipoActual().t}", sans-serif;\n  --fuente-texto: "${tipoActual().x}", sans-serif;\n}\n@media (prefers-color-scheme: dark) {\n  :root {\n${o.replace(/^/gm, "  ")}\n  }\n}\n`;
+}
+export function vuetify() {
+  const map = { primario: "primary", secundario: "secondary", terciario: "accent", exito: "success", error: "error", aviso: "warning", info: "info" };
+  const tema = fondo =&gt; Object.keys(map).map(k =&gt; `        ${map[k]}: '${variante(E.colores[k], fondo)}',\n        '${map[k]}-lighten-1': '${tonosDe(k).claro}',\n        '${map[k]}-darken-1': '${tonosDe(k).oscuro}',`).join("\n");
+  return `// ${nombreFinal().plano} · tema de Vuetify 3 generado con [Br]andisfera\nimport { createVuetify } from 'vuetify'\n\nexport default createVuetify({\n  theme: {\n    defaultTheme: 'claro',\n    themes: {\n      claro: { dark: false, colors: {\n        background: '#FFFFFF', surface: '#FFFFFF',\n${tema(FONDO_CLARO)}\n      } },\n      oscuro: { dark: true, colors: {\n        background: '${FONDO_OSCURO}', surface: '#1E1E1E',\n${tema(FONDO_OSCURO)}\n      } },\n    },\n  },\n  defaults: { global: { ripple: true }, VBtn: { rounded: 'lg' } },\n})\n\n// Fuentes: ${tipoActual().t} (títulos) y ${tipoActual().x} (texto), de Google Fonts.\n// Iconos: ${FAMILIAS.find(f =&gt; f.id === E.familia).n} (${E.modo}).\n`;
+}
+export function slug() { return nombreFinal().plano.toLowerCase().replace(/[\[\]]/g, "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-"); }
+&nbsp;</pre></td></tr></table></pre>
+
+                <div class='push'></div><!-- for sticky footer -->
+            </div><!-- /wrapper -->
+            <div class='footer quiet pad2 space-top1 center small'>
+                Code coverage generated by
+                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
+                at 2026-12-03T07:29:24.039Z
+            </div>
+        <script src="prettify.js"></script>
+        <script>
+            window.onload = function () {
+                prettyPrint();
+            };
+        </script>
+        <script src="sorter.js"></script>
+        <script src="block-navigation.js"></script>
+    </body>
+</html>
+    

@@ -37,3 +37,7 @@ html, body { overflow: hidden !important; height: 100%; }
   .secciones .v-window-x-transition-enter-from, .secciones .v-window-x-transition-leave-to,
   .secciones .v-window-x-reverse-transition-enter-from, .secciones .v-window-x-reverse-transition-leave-to { transform: none; opacity: 0; }
 }
+
+/* Accesibilidad: con el campo relleno, Vuetify oculta con visibility la etiqueta real (la flotante es aria-hidden)
+   y el campo se queda sin nombre accesible. Se oculta solo a la vista, para que el lector de pantalla la siga leyendo. */
+.v-field--active .v-field-label:not(.v-field-label--floating) { visibility: visible !important; opacity: 0 !important; }

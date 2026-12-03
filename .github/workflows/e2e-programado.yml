@@ -1,0 +1,45 @@
+# E2E contra los entornos desplegados: cada día a las 6:00 de Madrid y tras cada despliegue.
+# Cron en UTC: 5:00 UTC = 6:00 en invierno (CET). En verano (CEST) cambiar a 4:00 UTC.
+name: E2E programado
+on:
+  schedule: [{ cron: '0 5 * * *' }]
+  workflow_run:
+    workflows: [Desplegar]
+    types: [completed]
+  workflow_dispatch:
+permissions: { contents: read, issues: write }
+jobs:
+  e2e:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { entorno: desarrollo, url: 'https://desarrollo.brandisfera.pages.dev', filtro: '' }
+          - { entorno: staging, url: 'https://staging.brandisfera.pages.dev', filtro: '' }
+          - { entorno: produccion, url: 'https://brandisfera.pages.dev', filtro: '--grep @smoke' }
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: app } }
+    steps:
+      - uses: actions/checkout@v4
+      - name: ¿Está desplegado?
+        id: vivo
+        run: echo "ok=$(curl -s -o /dev/null -w '%{http_code}' ${{ matrix.url }} | grep -q '^200$' && echo si || echo no)" >> "$GITHUB_OUTPUT"
+      - if: steps.vivo.outputs.ok == 'si'
+        uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: app/package-lock.json }
+      - if: steps.vivo.outputs.ok == 'si'
+        run: npm ci && npx playwright install --with-deps
+      - if: steps.vivo.outputs.ok == 'si'
+        run: npx playwright test ${{ matrix.filtro }}
+        env: { E2E_URL: '${{ matrix.url }}' }
+      - if: steps.vivo.outputs.ok == 'no'
+        run: echo "::notice::${{ matrix.entorno }} aún no está desplegado; no se prueba"
+      - name: Avisar con un issue e2e-roto
+        if: failure()
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          titulo="E2E roto en ${{ matrix.entorno }}"
+          cuerpo="Entorno: ${{ matrix.entorno }} (${{ matrix.url }}). Ejecución y trazas: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          gh label create e2e-roto --color B60205 2>/dev/null || true
+          n=$(gh issue list --label e2e-roto --state open --search "$titulo in:title" --json number --jq '.[0].number')
+          if [ -n "$n" ]; then gh issue comment "$n" --body "$cuerpo"; else gh issue create --title "$titulo" --label e2e-roto --body "$cuerpo"; fi

@@ -43,12 +43,12 @@ const botones = [['tokens', 'Tokens (JSON)', 'lucide:braces'], ['css', 'Variable
       <h2 class="mt-0" v-html="n.html" />
       <p>{{ E.idea }}</p>
       <h3>Valores</h3>
-      <v-list density="compact" class="pa-0 lista-texto" bg-color="transparent">
-        <v-list-item v-for="v in E.valores" :key="v.nombre" class="px-0" :title="v.nombre" :subtitle="v.satelites.join(', ')" />
+      <v-list density="compact" class="pa-0 lista-texto" bg-color="transparent" role="list" tabindex="-1">
+        <v-list-item v-for="v in E.valores" :key="v.nombre" role="listitem" class="px-0" :title="v.nombre" :subtitle="v.satelites.join(', ')" />
       </v-list>
       <h3>Colores</h3>
-      <v-list density="compact" class="pa-0 lista-texto" bg-color="transparent">
-        <v-list-item v-for="(nom, k) in NOMBRES_COLOR" :key="k" class="px-0" :title="nom + ': ' + E.colores[k]"
+      <v-list density="compact" class="pa-0 lista-texto" bg-color="transparent" role="list" tabindex="-1">
+        <v-list-item v-for="(nom, k) in NOMBRES_COLOR" :key="k" role="listitem" class="px-0" :title="nom + ': ' + E.colores[k]"
           :subtitle="'Claro ' + variante(E.colores[k], FONDO_CLARO) + ', oscuro ' + variante(E.colores[k], FONDO_OSCURO)">
           <template #prepend><MuestraColor :color="E.colores[k]" :tamano="24" /></template>
         </v-list-item>

@@ -21,7 +21,10 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm, cache-dependency-path: app/package-lock.json }
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium webkit
       - run: npm run build
         env: { SALIDA: dist }
       - run: npm run e2e
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with: { name: trazas-e2e, path: app/test-results, retention-days: 7 }
