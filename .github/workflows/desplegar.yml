@@ -1,5 +1,5 @@
 # Despliega en Cloudflare Pages solo si unit y e2e pasan.
-# Necesita en cada GitHub Environment (desarrollo, staging, produccion):
+# Necesita como secretos del repositorio (o de cada GitHub Environment: desarrollo, staging, produccion):
 #   CLOUDFLARE_API_TOKEN (solo permiso de Pages) y CLOUDFLARE_ACCOUNT_ID.
 # Sin esos secretos, el despliegue se salta y lo dice.
 name: Desplegar
@@ -36,4 +36,6 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "::warning::Sin CLOUDFLARE_API_TOKEN: no se despliega"; exit 0; fi
+          # Crea el proyecto la primera vez (si ya existe, sigue)
+          npx wrangler@3 pages project create brandisfera --production-branch main || true
           npx wrangler@3 pages deploy dist --project-name brandisfera --branch ${{ github.event.workflow_run.head_branch }}
