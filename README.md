@@ -20,9 +20,9 @@ Se desarrolla con la skill de I+D, fase a fase:
 
 | Rama | Entorno | URL |
 |---|---|---|
-| `desarrollo` | Desarrolladores | `dev.brandisfera.<dominio Art[He]lio>` (pendiente de dominio) |
-| `staging` | QA humano y usuarios reales | `staging.brandisfera.<dominio>` |
-| `main` | Producción | `brandisfera.<dominio>` |
+| `desarrollo` | Desarrolladores | `desarrollo.brandisfera.pages.dev` |
+| `staging` | QA humano y usuarios reales | `staging.brandisfera.pages.dev` |
+| `main` | Producción | `brandisfera.pages.dev` (sin dominio propio de momento, decisión de Moli 2026-12-03) |
 
 Cada cambio va en una rama corta desde `desarrollo` y entra por PR con los checks `unit` (Vitest) y `e2e` (Playwright) en verde. El despliegue en Cloudflare Pages lo hace `.github/workflows/desplegar.yml` solo si los dos pasan. Versionado SemVer por lotes: ver [CHANGELOG.md](CHANGELOG.md).
 
