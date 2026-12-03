@@ -1,0 +1,39 @@
+# Despliega en Cloudflare Pages solo si unit y e2e pasan.
+# Necesita en cada GitHub Environment (desarrollo, staging, produccion):
+#   CLOUDFLARE_API_TOKEN (solo permiso de Pages) y CLOUDFLARE_ACCOUNT_ID.
+# Sin esos secretos, el despliegue se salta y lo dice.
+name: Desplegar
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [desarrollo, staging, main]
+permissions: { contents: read }
+jobs:
+  desplegar:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+    environment: ${{ github.event.workflow_run.head_branch == 'main' && 'produccion' || github.event.workflow_run.head_branch }}
+    defaults: { run: { working-directory: app } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ github.event.workflow_run.head_sha }}' }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: app/package-lock.json }
+      - run: npm ci
+      - run: npm run build
+        env:
+          SALIDA: dist
+          VITE_ENTORNO: ${{ github.event.workflow_run.head_branch }}
+      - name: Fuera de buscadores en desarrollo y staging
+        if: github.event.workflow_run.head_branch != 'main'
+        run: |
+          printf '/*\n  X-Robots-Tag: noindex\n' > dist/_headers
+          printf 'User-agent: *\nDisallow: /\n' > dist/robots.txt
+      - name: Publicar
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "::warning::Sin CLOUDFLARE_API_TOKEN: no se despliega"; exit 0; fi
+          npx wrangler@3 pages deploy dist --project-name brandisfera --branch ${{ github.event.workflow_run.head_branch }}

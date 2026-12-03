@@ -1,0 +1,47 @@
+<title>Tipografía de la app</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Atkinson+Hyperlegible:wght@400;700&family=Sora:wght@600;700&family=Inter:wght@400;600&family=Fredoka:wght@500;600&family=Work+Sans:wght@400;600&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffbf6,#1a1714);--ink:light-dark(#191512,#efeae6);--soft:light-dark(#504c49,#bdb5a6);--line:light-dark(#e2dcd5,#3a352c);--panel:light-dark(#ffffff,#221e1a);--p:light-dark(#c34e00,#ca672c);--onp:light-dark(#fff,#1a1714);--s:light-dark(#008081,#229090);--t:light-dark(#6f69be,#7e7ac4);--bub:light-dark(#efeae6,#2a2521)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Work Sans",system-ui,sans-serif}
+.band{max-width:1100px;margin:auto;padding:24px 16px 48px}
+h1{font:600 clamp(28px,6vw,40px)/1.1 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0 0 8px}
+p{margin:0 0 12px;max-width:64ch}.soft{color:var(--soft)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-top:16px}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}.card.rec{border-color:var(--p)}
+.lab{font:600 14px "Work Sans",sans-serif;color:var(--soft)}.lab em{color:var(--p);font-style:normal;margin-left:6px}
+.logo{font-size:34px;line-height:1;letter-spacing:-.01em}.logo b{color:var(--p)}
+.h{font-size:24px;line-height:1.15}
+.txt{font-size:16px;line-height:1.55}
+.chat{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:14px;border:1px solid var(--line)}
+.b1{background:var(--bub);padding:8px 10px;border-radius:14px 14px 14px 4px;max-width:90%}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips span{padding:8px 12px;border-radius:14px;font-weight:600;font-size:15px}
+.c1{background:var(--p);color:var(--onp)}.c2{border:1.5px solid var(--s)}
+.small{font-size:13px;color:var(--soft)}
+dl{margin:0;font-size:14px;display:grid;grid-template-columns:auto 1fr;gap:4px 10px}dt{font-weight:600}dd{margin:0}
+.code{font:13px ui-monospace,monospace;color:var(--t)}
+</style>
+<div class="band">
+<h1>Tipografía de la app</h1>
+<p class="soft">Tres parejas gratuitas de Google Fonts para «Sol de taller»: títulos geométricos redondeados con carácter y texto muy legible. Cada tarjeta usa la paleta elegida.</p>
+<div class="grid">
+<section class="card rec"><div class="lab">Taller amable<em>Recomendada</em></div>
+<div class="logo" style="font-family:'Nunito';font-weight:800"><b>[Br]</b>andisfera</div>
+<div class="h" style="font-family:'Nunito';font-weight:800">Tu marca lista para programar</div>
+<div class="txt" style="font-family:'Atkinson Hyperlegible'">Cuéntame de qué va tu aplicación y te preparo colores, letras, iconos y logotipo, con el código listo para Vuetify.</div>
+<div class="chat" style="font-family:'Atkinson Hyperlegible'"><div class="b1">¿Quieres que use inteligencia artificial?</div><div class="chips"><span class="c1">Sí, con IA</span><span class="c2">No, sin IA</span></div><span class="small">0 1 2 3 4 5 6 7 8 9 · Il1 O0</span></div>
+<dl><dt>Títulos</dt><dd>Nunito</dd><dt>Texto</dt><dd>Atkinson Hyperlegible</dd><dt>Transmite</dt><dd>Cercana y profesional</dd><dt>Por qué</dt><dd>Redondeada con carácter en títulos; el texto lo diseñó el Braille Institute para leerse muy bien, también con baja visión.</dd></dl></section>
+<section class="card"><div class="lab">Taller técnico</div>
+<div class="logo" style="font-family:'Sora';font-weight:700"><b>[Br]</b>andisfera</div>
+<div class="h" style="font-family:'Sora';font-weight:700">Tu marca lista para programar</div>
+<div class="txt" style="font-family:'Inter'">Cuéntame de qué va tu aplicación y te preparo colores, letras, iconos y logotipo, con el código listo para Vuetify.</div>
+<div class="chat" style="font-family:'Inter'"><div class="b1">¿Quieres que use inteligencia artificial?</div><div class="chips"><span class="c1">Sí, con IA</span><span class="c2">No, sin IA</span></div><span class="small">0 1 2 3 4 5 6 7 8 9 · Il1 O0</span></div>
+<dl><dt>Títulos</dt><dd>Sora</dd><dt>Texto</dt><dd>Inter</dd><dt>Transmite</dt><dd>Seria y tecnológica</dd><dt>Por qué</dt><dd>Geométrica moderna en títulos y la letra de interfaz más usada en texto. Muy precisa, menos calidez.</dd></dl></section>
+<section class="card"><div class="lab">Taller juguetón</div>
+<div class="logo" style="font-family:'Fredoka';font-weight:600"><b>[Br]</b>andisfera</div>
+<div class="h" style="font-family:'Fredoka';font-weight:600">Tu marca lista para programar</div>
+<div class="txt" style="font-family:'Work Sans'">Cuéntame de qué va tu aplicación y te preparo colores, letras, iconos y logotipo, con el código listo para Vuetify.</div>
+<div class="chat" style="font-family:'Work Sans'"><div class="b1">¿Quieres que use inteligencia artificial?</div><div class="chips"><span class="c1">Sí, con IA</span><span class="c2">No, sin IA</span></div><span class="small">0 1 2 3 4 5 6 7 8 9 · Il1 O0</span></div>
+<dl><dt>Títulos</dt><dd>Fredoka</dd><dt>Texto</dt><dd>Work Sans</dd><dt>Transmite</dt><dd>Divertida</dd><dt>Por qué</dt><dd>Títulos muy redondos y blandos; texto neutro. Más simpática, puede parecer infantil a un profesional.</dd></dl></section>
+</div></div>

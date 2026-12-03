@@ -25,3 +25,20 @@ Probado con Playwright (Chromium) a 390 px en claro y 1440 px en oscuro: el fluj
 - Las imágenes de referencia solo se cuentan; se analizan cuando haya IA conectada.
 - El gato escondido es provisional (orejas sobre el símbolo): se diseña en la fase 3.
 - La capa de IA (`api/ia/*`) existe pero no hay servidor en GitHub Pages.
+
+## Revisión 2 (2026-12-02): inicio como chatbot y pregunta de IA
+Cambios pedidos por Moli: la app se presenta al principio como un chatbot, y lo primero que pregunta es si quieres usar IA.
+- Paso 1 es ahora una conversación: el bot saluda, pregunta «¿Quieres usar IA?» (Sí / No) y luego pide la idea. Enter envía; «Seguir» se activa solo con una idea válida.
+- Si eliges IA y no hay modelo conectado, el bot lo dice y sigue con reglas; la etiqueta de la cabecera refleja la elección.
+- QA repetido (390 px claro, 1440 px oscuro): flujo completo, idea demasiado corta (el bot pide más), «Sin IA» elegido, «Empezar otra marca» reinicia el chat. Sin errores ni scroll horizontal. **Veredicto: aprobado.**
+
+## Revisión 3 (2026-12-02): estilo Quantiverso opcional
+- El elemento químico entre corchetes y el gato escondido son de la marca de la propia app, no del branding del usuario.
+- **Sin IA** (reglas propias): el elemento entre corchetes va activado por defecto y se puede quitar en el paso 3. **Con IA**: desactivado, se puede activar.
+- El gato escondido es una casilla opcional en el paso 8, desactivada por defecto.
+- QA: con y sin elemento, con y sin gato, flujo completo a 390 y 1440 px sin errores. **Veredicto: aprobado.**
+
+## Revisión 4 (2026-12-02): el chat es lo primero
+- Moli no veía la pregunta de IA al principio. Ahora el paso 1 es solo el chat: sin título, barra de pasos ni botones de navegación. Lo primero en pantalla es el saludo y «¿Quieres que use inteligencia artificial?» con dos botones. La etiqueta de IA de la cabecera no aparece hasta elegir.
+- Tras la idea aparece «Crear mi marca» dentro del chat; desde ahí empiezan los pasos con su barra.
+- QA (390 y 1440 px): primera pantalla comprobada con captura, flujo completo, volver atrás al chat, reinicio. Sin errores. **Veredicto: liberada**, pendiente del visto bueno de Moli.

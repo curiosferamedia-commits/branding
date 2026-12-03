@@ -1,0 +1,109 @@
+<title>Brainstorming Branding · ronda 3</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: ronda 3, tres direcciones
+   IDEA una carta de muestras de taller: cada referencia es una ficha de muestrario
+   PICTURE las 5 fichas dibujadas con el estilo de cada referencia (sin logos)
+   COLOUR fondo papel blanco, tinta casi negra, ocre helio #B8640F, verde visto bueno
+   TYPE Fraunces (títulos) + Work Sans (texto)
+   LAYOUT una pregunta por pantalla; fichas en rejilla de 2 columnas en escritorio, 1 en móvil */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15130f);--ink:light-dark(#1c1a16,#f3efe6);--soft:light-dark(#5d574c,#bdb5a6);--line:light-dark(#d9d2c4,#3a352c);--panel:light-dark(#f7f3ea,#1f1c16);--acc:light-dark(#9a510a,#f0a24a);--accInk:light-dark(#ffffff,#1c1a16);--ok:light-dark(#1f6b3a,#6fd394)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Work Sans",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(20px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:980px;margin:auto}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.02em;margin:0 0 8px}
+h1{font-size:clamp(30px,6vw,44px)}h2{font-size:clamp(22px,4.5vw,30px)}
+p{margin:0 0 12px;max-width:64ch}.soft{color:var(--soft)}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:12px 0 4px}.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.prog{font-size:14px;color:var(--soft)}
+.refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:16px}
+.ref{border:2px solid var(--line);border-radius:14px;padding:0;background:var(--panel);text-align:left;color:inherit;font:inherit;cursor:pointer;overflow:hidden;display:flex;flex-direction:column}
+.ref[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.ref[disabled]{opacity:.5;cursor:not-allowed}
+.ref .mock{height:120px;position:relative}
+.ref .txt{padding:12px 14px 14px}
+.ref h3{margin:0 0 4px;font-size:18px;display:flex;justify-content:space-between;gap:8px}
+.ref ul{margin:6px 0 8px;padding-left:18px;font-size:14px}
+.ref .aporta{font-size:14px}
+.tick{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:15px}
+.ref[aria-pressed=true] .tick{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+.opts{display:grid;gap:10px;margin:16px 0}
+.opt{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);border-radius:12px;padding:12px 14px;min-height:56px;cursor:pointer;background:var(--panel)}
+.opt:has(input:checked){border-color:var(--acc)}
+.opt input{width:20px;height:20px;margin-top:3px;accent-color:var(--acc);flex:none}
+.rec{display:inline-block;font-size:13px;font-weight:600;color:var(--ok);margin-left:6px;white-space:nowrap}
+.why{display:block;font-size:14px;color:var(--soft)}
+label.libre{display:block;margin-top:4px;font-weight:500}
+textarea{width:100%;font:inherit;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:64px}
+.nav{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;justify-content:space-between;align-items:center}
+button.b{font:inherit;font-weight:600;min-height:48px;padding:0 20px;border-radius:24px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button.p{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+button.b:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,.opt:focus-within,.ref:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.msg{font-size:14px;color:var(--soft);flex:1;text-align:center}
+.res dt{font-weight:600;margin-top:10px}.res dd{margin:0}
+.saved{color:var(--ok);font-weight:600}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+.dirs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px;margin-top:16px}
+.dir{border:2px solid var(--line);border-radius:16px;padding:14px;background:var(--panel);display:flex;flex-direction:column;gap:10px;cursor:pointer}
+.dir:has(input:checked){border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.dir header{display:flex;gap:10px;align-items:flex-start}
+.dir header input{width:22px;height:22px;accent-color:var(--acc);margin-top:4px;flex:none}
+.dir h3{margin:0;font:600 20px/1.15 Fraunces,Georgia,serif}
+.dir .lema{margin:2px 0 0;font-size:15px}
+.dir dl{margin:0;font-size:14px;display:grid;grid-template-columns:auto 1fr;gap:4px 10px}.dir dt{font-weight:600}.dir dd{margin:0}
+.phone{border-radius:22px;padding:12px;height:300px;display:flex;flex-direction:column;gap:8px;overflow:hidden;border:6px solid #1c1a16}
+.phone .top{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.phone .b1,.phone .b2{max-width:82%;padding:8px 10px;font-size:12.5px;line-height:1.35}
+.phone .b2{align-self:flex-end}
+.phone .chips{display:flex;gap:6px;flex-wrap:wrap}.phone .chip{padding:7px 10px;font-size:12px;font-weight:600}
+.phone .input{margin-top:auto;padding:9px 12px;font-size:12px}
+</style>
+<div class="band">
+  <h1>Tres direcciones para Branding</h1>
+  <p class="soft">De la más sobria a la más expresiva. Cada una muestra el chat inicial del prototipo con ese concepto. Colores orientativos: la paleta final sale de la fase 3.</p>
+  <p class="soft"><strong>Recomiendo «Sol de taller»</strong>: es la única que cumple a la vez «sobria con detalles que sorprenden», «color vivo solo en los acentos» y «un rasgo común de Art[He]lio».</p>
+  <div class="dirs" role="radiogroup" aria-label="Direcciones"><label class="dir"><header><input type="radio" name="op" value="a"><div><h3>Taller sobrio</h3><p class="lema">Una herramienta limpia donde solo brilla lo importante.</p></div></header><div class="phone" style="background:#FFFFFF;color:#17150F;font-family:'Work Sans',sans-serif" aria-hidden="true">
+<div class="top"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="none" stroke="#C2410C" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" stroke="#C2410C" stroke-width="2" stroke-linecap="round"/></svg><span>[Br]anding</span></div>
+<div class="b1" style="background:#F2F1EE;border-radius:10px 10px 10px 4px">¡Hola! Te ayudo a crear la marca de tu app.</div>
+<div class="b1" style="background:#F2F1EE;border-radius:10px 10px 10px 4px">¿Quieres que use inteligencia artificial?</div>
+<div class="chips"><span class="chip" style="background:#C2410C;color:#fff;border-radius:10px">Sí, con IA</span><span class="chip" style="border:1.5px solid #17150F;border-radius:10px">No, sin IA</span></div>
+<div class="b2" style="background:#FCE9DE;border-radius:10px 10px 4px 10px">Sí, con IA</div>
+
+<div class="input" style="border:1.5px solid #8a857a;border-radius:16px;opacity:.85">Cuéntame de qué va tu app…</div></div><dl><dt>Color</dt><dd>Blanco y casi negro, un único acento vivo (naranja óxido).</dd><dt>Letra</dt><dd>Sans neutra y clara para todo; títulos en negrita.</dd><dt>Iconos</dt><dd>Lineales finos con un trazo apenas irregular, hecho a mano.</dd><dt>Tono</dt><dd>Seria y precisa. Habla de tú, sin adornos.</dd><dt>Responde a</dt><dd>Confianza profesional, sobria, color solo en acentos, AA.</dd></dl></label><label class="dir"><header><input type="radio" name="op" value="b"><div><h3>Sol de taller<span class="rec" style="font:600 13px Work Sans,sans-serif">Recomendada</span></h3><p class="lema">Un taller cálido con la luz de Art[He]lio: profesional y cercano.</p></div></header><div class="phone" style="background:#FFFBF5;color:#1F1A14;font-family:'Work Sans',sans-serif" aria-hidden="true">
+<div class="top"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5" fill="#E8590C"/><path d="M12 1.5v2.8M12 19.7v2.8M1.5 12h2.8M19.7 12h2.8M4.6 4.6l2 2M17.4 17.4l2 2M4.6 19.4l2-2M17.4 6.6l2-2" stroke="#E8590C" stroke-width="2.2" stroke-linecap="round"/></svg><span>[Br]anding</span></div>
+<div class="b1" style="background:#FFF1E3;border-radius:16px 16px 16px 4px">¡Hola! Te ayudo a crear la marca de tu app.</div>
+<div class="b1" style="background:#FFF1E3;border-radius:16px 16px 16px 4px">¿Quieres que use inteligencia artificial?</div>
+<div class="chips"><span class="chip" style="background:#E8590C;color:#fff;border-radius:16px">Sí, con IA</span><span class="chip" style="border:1.5px solid #1F1A14;border-radius:16px">No, sin IA</span></div>
+<div class="b2" style="background:#DDF4F1;border-radius:16px 16px 4px 16px">Sí, con IA</div>
+<div class="b1" style="background:#FFF1E3;border-radius:16px 16px 16px 4px;border:1.5px dashed #E8590C">✦ Generando tu marca…</div>
+<div class="input" style="border:1.5px solid #0E9488;border-radius:22px;opacity:.85">Cuéntame de qué va tu app…</div></div><dl><dt>Color</dt><dd>Base blanca cálida; acento solar naranja y un turquesa de apoyo.</dd><dt>Letra</dt><dd>Títulos geométricos redondeados con carácter; texto muy legible.</dd><dt>Iconos</dt><dd>Lineales con trazo hecho a mano y el sol de Art[He]lio como símbolo.</dd><dt>Tono</dt><dd>Artesano meticuloso y cercano; las animaciones aparecen al generar.</dd><dt>Responde a</dt><dd>Sobria con detalles que sorprenden, cálida frente a la plantilla, color vivo en acentos (de Canva), rasgo común de Art[He]lio, lo técnico al final.</dd></dl></label><label class="dir"><header><input type="radio" name="op" value="c"><div><h3>Feria de color</h3><p class="lema">Creatividad alegre, más cerca del espíritu de Canva.</p></div></header><div class="phone" style="background:#FFF6D6;color:#1B1530;font-family:'Work Sans',sans-serif" aria-hidden="true">
+<div class="top"><svg width="26" height="26" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="#FFB703"/><circle cx="12" cy="12" r="3.5" fill="#FB5607"/></svg><span>[Br]anding</span></div>
+<div class="b1" style="background:#FFFFFF;border-radius:22px 22px 22px 4px">¡Hola! Te ayudo a crear la marca de tu app.</div>
+<div class="b1" style="background:#FFFFFF;border-radius:22px 22px 22px 4px">¿Quieres que use inteligencia artificial?</div>
+<div class="chips"><span class="chip" style="background:#FB5607;color:#fff;border-radius:22px">Sí, con IA</span><span class="chip" style="border:1.5px solid #1B1530;border-radius:22px">No, sin IA</span></div>
+<div class="b2" style="background:#C9F2E6;border-radius:22px 22px 4px 22px">Sí, con IA</div>
+<div class="chips"><span class="chip" style="background:#8338EC;color:#fff;border-radius:22px">✦ ¡Tu marca!</span><span class="chip" style="background:#06D6A0;border-radius:22px">Colores</span></div>
+<div class="input" style="border:1.5px solid #8338EC;border-radius:28px;opacity:.85">Cuéntame de qué va tu app…</div></div><dl><dt>Color</dt><dd>Fondo amarillo suave y varios acentos vivos (naranja, violeta, verde).</dd><dt>Letra</dt><dd>Redondeada y amistosa en títulos y texto.</dd><dt>Iconos</dt><dd>Rellenos y de dos colores, con ilustraciones a mano muy presentes.</dd><dt>Tono</dt><dd>Divertida y animada; más movimiento en toda la app.</dd><dt>Responde a</dt><dd>Referencia Canva, cálida, animaciones; se aleja de la sobriedad pedida.</dd></dl></label></div>
+  <p style="margin-top:16px"><label class="libre" for="libre">¿Combinar partes de varias o algún matiz? (opcional)</label></p>
+  <textarea id="libre" placeholder="Ej.: la B, pero con el fondo blanco puro de la A"></textarea>
+</div>
+<div class="nav"><span class="msg" id="msg" role="status"></span><button class="b p" id="sig" type="button">Guardar elección</button></div>
+<script>
+{
+const $=s=>document.querySelector(s);let doc=null;
+$("#sig").onclick=async()=>{
+  const op=document.querySelector("input[name=op]:checked");const libre=$("#libre").value.trim();
+  if(!op&&!libre){$("#msg").textContent="Elige una dirección o escribe una combinación.";return}
+  if(!doc){$("#msg").textContent="Aquí no se puede guardar: dime en el chat cuál eliges.";return}
+  $("#sig").disabled=true;
+  try{await doc.set({opcion:op?op.value:null,nombre:op?op.closest(".dir").querySelector("h3").firstChild.textContent:null,libre,guardado:new Date().toISOString()});$("#msg").innerHTML='<span class="saved">✓ Guardado. Ya puedes volver al chat.</span>'}
+  catch(e){$("#msg").textContent="No se pudo guardar. Dímelo en el chat."}
+  $("#sig").disabled=false;
+};
+(async()=>{try{const db=await window.claude?.use?.("db");if(!db)return;doc=db.doc("brainstorming/ronda3");const s=await doc.get();const d=s&&s.exists?s.data():null;if(d){if(d.opcion){const r=document.querySelector('input[name=op][value="'+d.opcion+'"]');if(r)r.checked=true}$("#libre").value=d.libre||""}}catch(e){}})();
+}
+</script>

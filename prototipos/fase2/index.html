@@ -19,10 +19,15 @@
   .muestra { width: 44px; height: 44px; border: 1px solid GrayText; border-radius: 50%; flex: none; }
   .aviso { border: 1px solid GrayText; padding: 8px; }
   .elem { text-decoration: underline; }
+  #chat { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+  .msg { max-width: 85%; padding: 8px 12px; border: 1px solid GrayText; border-radius: 12px; }
+  .msg.bot { align-self: flex-start; } .msg.yo { align-self: flex-end; background: color-mix(in srgb, CanvasText 8%, Canvas); }
+  .msg b { display: block; font-size: 13px; }
   .logo-box { border: 1px dashed GrayText; padding: 8px; display: inline-block; margin: 4px; }
   .logo-box svg { display: block; }
   progress { width: 100%; height: 12px; }
   [hidden] { display: none !important; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   #toast { flex-basis: 100%; background: CanvasText; color: Canvas; padding: 8px 12px; display: flex; gap: 12px; align-items: center; }
   #toast button { margin-left: auto; }
   table { border-collapse: collapse; } td, th { border: 1px solid GrayText; padding: 4px 8px; text-align: left; }
@@ -32,7 +37,7 @@
 <body>
 <header>
   <strong>Branding</strong>
-  <span id="estadoIA">Sin IA · reglas propias</span>
+  <span id="estadoIA"></span>
 </header>
 <p id="pasoTexto" aria-live="polite"></p>
 <progress id="progreso" max="10" value="1"></progress>
@@ -40,13 +45,21 @@
 <main id="app">
 
 <section data-paso="1">
-  <h1>1. Tu idea</h1>
-  <label for="idea">¿De qué va tu aplicación? (una o dos frases)</label>
-  <textarea id="idea" rows="3" placeholder="Ej.: una app para que los fisioterapeutas preparen planes de ejercicios para sus pacientes"></textarea>
-  <p><label for="refs">Imágenes de referencia (opcional)</label><br>
-  <input id="refs" type="file" accept="image/*" multiple></p>
-  <p id="refsInfo"></p>
-  <p class="aviso" id="errIdea" role="alert" hidden>Escribe al menos cuatro palabras para poder proponerte algo.</p>
+  <h1 class="sr">1. Tu idea</h1>
+  <div id="chat" role="log" aria-live="polite" aria-label="Conversación con Branding"></div>
+  <div id="respIA" class="fila" hidden>
+    <button type="button" data-ia="si">Sí, con IA (recomendado)</button>
+    <button type="button" data-ia="no">No, sin IA</button>
+  </div>
+  <form id="composer" hidden>
+    <label for="idea">Tu respuesta</label>
+    <div class="fila"><textarea id="idea" rows="2" placeholder="Ej.: una app para que los fisioterapeutas preparen planes de ejercicios" style="flex:1"></textarea>
+    <button type="submit">Enviar</button></div>
+    <p><label for="refs">Añadir imágenes de referencia (opcional)</label><br><input id="refs" type="file" accept="image/*" multiple></p>
+    <p id="refsInfo"></p>
+  </form>
+  <p class="aviso" id="errIdea" role="alert" hidden>Contesta en el chat para poder seguir.</p>
+  <p id="arrancar" hidden><button type="button" id="btnArrancar">Crear mi marca</button></p>
 </section>
 
 <section data-paso="2" hidden>
@@ -62,7 +75,8 @@
 
 <section data-paso="3" hidden>
   <h1>3. Nombre</h1>
-  <p>Elige uno. Lo destacado es el elemento químico (regla heredada).</p>
+  <p>Elige uno.</p>
+  <p><label><input type="checkbox" id="optElemento"> Destacar un elemento químico entre corchetes, como [Br]anding (opcional)</label></p>
   <div id="listaNombres" role="radiogroup" aria-label="Nombres propuestos"></div>
   <p><label for="nombreMano">O escribe el tuyo</label><input id="nombreMano" type="text"></p>
   <p class="aviso" id="errNombre" role="alert" hidden>Elige un nombre o escribe el tuyo para seguir.</p>
@@ -95,7 +109,8 @@
 
 <section data-paso="8" hidden>
   <h1>8. Logotipo</h1>
-  <p>Horizontal, vertical e icono, en claro y oscuro. El gato va escondido (regla heredada).</p>
+  <p>Horizontal, vertical e icono, en claro y oscuro.</p>
+  <p><label><input type="checkbox" id="optGato"> Esconder un gato sutil en el símbolo, como en Quantiverso (opcional)</label></p>
   <fieldset><legend>Símbolo</legend><div id="listaSimbolos"></div></fieldset>
   <div id="previewLogo"></div>
 </section>
@@ -137,7 +152,7 @@ const ELEMENTOS = "H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr
 const MADRES = {
   artehelio: {
     nombre: "Art[He]lio",
-    reglas: ["Nombre de una palabra con un elemento químico real entre corchetes", "Logotipo con un gato sutil escondido", "Valores de Quantiverso como base", "Colores cálidos de la familia (base provisional hasta la fase 3)", "WCAG AA en claro y oscuro"],
+    reglas: ["Valores de Quantiverso como base", "Colores cálidos de la familia (base provisional hasta la fase 3)", "WCAG AA en claro y oscuro"],
     valores: ["Universal", "Humor", "Gratuito", "Libertad", "Confianza"],
     tono: 30, elemento: true, gato: true
   },
@@ -195,7 +210,7 @@ function texto(hexFondo) { return contraste(hexFondo, "#FFFFFF") >= contraste(he
 
 /* ===== Estado ===== */
 const estadoInicial = () => ({
-  paso: 1, idea: "", refs: [], madre: "artehelio", nombres: [], nombre: "", valores: [], colores: {}, tipo: 0, familia: "material", modo: "lineal", simbolo: "círculo",
+  paso: 1, usarIA: true, elemento: false, gato: false, idea: "", refs: [], madre: "artehelio", nombres: [], nombre: "", valores: [], colores: {}, tipo: 0, familia: "material", modo: "lineal", simbolo: "círculo",
   locks: {}, semilla: Math.floor(Math.random() * 1e6)
 });
 let E = estadoInicial();
@@ -209,13 +224,52 @@ const IA = {
   disponible: false,
   async comprobar() {
     try { const r = await fetch("api/ia/estado", { cache: "no-store" }); if (r.ok) { const j = await r.json(); this.disponible = !!j.conectada; } } catch (e) { this.disponible = false; }
-    $("#estadoIA").textContent = this.disponible ? "IA conectada" : "Sin IA · reglas propias";
+    pintarEstadoIA();
   },
   async proponer(tipo, contexto) {
-    if (!this.disponible) return null;
+    if (!this.disponible || !E.usarIA) return null;
     try { const r = await fetch("api/ia/" + tipo, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(contexto) }); return r.ok ? await r.json() : null; } catch (e) { return null; }
   }
 };
+
+function pintarEstadoIA() {
+  if (!E.iaElegida) { $("#estadoIA").textContent = ""; return; }
+  $("#estadoIA").textContent = !E.usarIA ? "Sin IA · elegido por ti" : IA.disponible ? "Con IA" : "Sin IA · reglas propias";
+}
+/* Estilo Quantiverso opcional: solo la marca de la propia app lo lleva siempre; el usuario decide */
+$("#optElemento").onchange = e => { E.elemento = e.target.checked; if (!E.locks[3]) { generar([3]); } pintar(); };
+$("#optGato").onchange = e => { E.gato = e.target.checked; pintarLogo(); };
+
+/* ===== Chat inicial: la app se presenta como un chatbot ===== */
+function burbuja(quien, txt) {
+  const d = document.createElement("div"); d.className = "msg " + quien;
+  const b = document.createElement("b"); b.textContent = quien === "bot" ? "Branding" : "Tú";
+  const t = document.createElement("span"); t.textContent = txt; d.append(b, t); $("#chat").appendChild(d); d.scrollIntoView({ block: "nearest" });
+}
+function iniciarChat() {
+  $("#chat").innerHTML = ""; E.chatListo = false;
+  burbuja("bot", "¡Hola! Te ayudo a crear la marca de tu app, paso a paso.");
+  burbuja("bot", "Antes de nada: ¿quieres que use inteligencia artificial para proponerte ideas?");
+  $("#respIA").hidden = false; $("#composer").hidden = true; $("#errIdea").hidden = true;
+}
+document.querySelectorAll("[data-ia]").forEach(b => b.onclick = () => {
+  E.usarIA = b.dataset.ia === "si"; E.iaElegida = true; burbuja("yo", b.textContent); pintarEstadoIA(); $("#respIA").hidden = true;
+  // Sin IA se usan las reglas propias de la app: el elemento químico entre corchetes va activado (se puede quitar en el paso 3).
+  E.elemento = !E.usarIA;
+  if (!E.usarIA) burbuja("bot", "Perfecto. Sin IA uso mis propias reglas: tu nombre destacará un elemento químico entre corchetes, como [Br]anding. Podrás quitarlo en el paso del nombre.");
+  if (E.usarIA && !IA.disponible) burbuja("bot", "Ahora mismo la IA no está conectada, así que usaré mis reglas. Me acuerdo de tu elección por si se conecta.");
+  burbuja("bot", "Cuéntame de qué va tu aplicación, en una o dos frases.");
+  $("#composer").hidden = false; $("#idea").focus();
+});
+$("#composer").onsubmit = e => {
+  e.preventDefault(); const txt = $("#idea").value.trim(); if (!txt) return;
+  burbuja("yo", txt); $("#idea").value = "";
+  if (txt.split(/\s+/).length < 4) { burbuja("bot", "Necesito un poco más: al menos cuatro palabras sobre qué hace la app y para quién."); return; }
+  E.idea = txt; E.chatListo = true; $("#errIdea").hidden = true;
+  burbuja("bot", "¡Entendido! Pulsa «Crear mi marca» y te guío en 9 pasos hasta tenerla lista para programar. Si quieres cambiar la idea, escríbela otra vez.");
+  pintar();
+};
+$("#idea").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("#composer").requestSubmit(); } });
 
 /* ===== Generadores por reglas ===== */
 function palabrasClave(idea) {
@@ -249,7 +303,7 @@ function genNombres() {
     const w = pick(base); const corte = Math.max(3, Math.min(w.length - 1, 4 + Math.floor(rnd() * 3)));
     let n = w.slice(0, corte).replace(/[aeiou]+$/, "") + pick(suf);
     n = n.replace(/(.)\1\1/g, "$1$1");
-    if (n.length >= 4 && n.length <= 11 && (!MADRES[E.madre].elemento || marcarElemento(n))) set.add(n);
+    if (n.length >= 4 && n.length <= 11 && (!E.elemento || marcarElemento(n))) set.add(n);
   }
   return [...set].map(n => ({ base: n, motivo: "Sale de «" + base.find(b => n.toLowerCase().includes(b.slice(0, 3))) + "»" }));
 }
@@ -282,9 +336,9 @@ function generar(pasos) {
 }
 
 /* ===== Logotipo SVG ===== */
-function nombreFinal() { return formatoNombre(E.nombre || "Marca", MADRES[E.madre].elemento); }
+function nombreFinal() { return formatoNombre(E.nombre || "Marca", E.elemento); }
 function simboloSVG(c, fondo) {
-  const p = c.primario, conGato = MADRES[E.madre].gato;
+  const p = c.primario, conGato = E.gato;
   const sim = nombreFinal().sim || (E.nombre || "M").slice(0, 2);
   // Gato escondido: dos orejas triangulares integradas en el borde superior del símbolo.
   const orejas = conGato ? `<path d="M30 14 L36 2 L42 14 Z M58 14 L64 2 L70 14 Z" fill="${p}"/>` : "";
@@ -317,7 +371,12 @@ function pintar() {
   const regenerable = [3, 4, 5, 6, 7, 8].includes(E.paso);
   $("#otra").hidden = !regenerable; $("#candado").parentElement.hidden = !regenerable;
   $("#candado").checked = !!E.locks[E.paso];
+  $("#optElemento").checked = E.elemento; $("#optGato").checked = E.gato;
   $("#seguir").hidden = E.paso === 10;
+  // Paso 1 = solo el chat: sin barra de pasos ni navegación, para que lo primero sea la conversación.
+  const enChat = E.paso === 1;
+  $("nav").hidden = enChat; $("#pasoTexto").hidden = enChat; $("#progreso").hidden = enChat;
+  $("#arrancar").hidden = !(enChat && E.chatListo);
   $("#seguir").textContent = E.paso === 9 ? "Ir a exportar" : "Seguir";
   const f = { 2: pintarMadre, 3: pintarNombres, 4: pintarValores, 5: pintarColores, 6: pintarTipos, 7: pintarIconos, 8: pintarLogo, 9: pintarComp, 10: pintarFinal }[E.paso];
   if (f) f();
@@ -325,7 +384,7 @@ function pintar() {
 function pintarMadre() { $("#reglasMadre").innerHTML = "<p>Reglas que hereda:</p><ul>" + MADRES[E.madre].reglas.map(r => "<li>" + esc(r) + "</li>").join("") + "</ul>"; }
 function pintarNombres() {
   $("#listaNombres").innerHTML = E.nombres.map((n, i) => {
-    const f = formatoNombre(n.base, MADRES[E.madre].elemento);
+    const f = formatoNombre(n.base, E.elemento);
     return `<p><label><input type="radio" name="nombre" value="${i}" ${E.nombre === n.base ? "checked" : ""}> <strong>${f.html}</strong> · ${esc(n.motivo)}</label></p>`;
   }).join("");
   $("#listaNombres").querySelectorAll("input").forEach(r => r.onchange = () => { E.nombre = E.nombres[r.value].base; $("#nombreMano").value = ""; $("#errNombre").hidden = true; });
@@ -430,11 +489,11 @@ function exportar(que) {
 
 /* ===== Navegación, validación, candados y deshacer ===== */
 function validar() {
-  if (E.paso === 1) { E.idea = $("#idea").value.trim(); const ok = E.idea.split(/\s+/).filter(Boolean).length >= 4; $("#errIdea").hidden = ok; if (!ok) $("#idea").focus(); return ok; }
+  if (E.paso === 1) { const ok = !!E.chatListo; $("#errIdea").hidden = ok; return ok; }
   if (E.paso === 3) {
     const mano = $("#nombreMano").value.trim(); if (mano) E.nombre = mano.replace(/[\[\]<>]/g, "");
     const ok = !!E.nombre; $("#errNombre").hidden = ok;
-    if (ok && MADRES[E.madre].elemento && !marcarElemento(E.nombre)) avisar("Tu nombre no contiene ningún elemento químico: se usará sin corchetes.");
+    if (ok && E.elemento && !marcarElemento(E.nombre)) avisar("Tu nombre no contiene ningún elemento químico: se usará sin corchetes.");
     return ok;
   }
   return true;
@@ -451,6 +510,7 @@ function avisar(txt, conDeshacer) {
   $("#toastTxt").textContent = txt; $("#toastDeshacer").hidden = !conDeshacer; $("#toast").hidden = false;
   clearTimeout(avisar.t); avisar.t = setTimeout(() => $("#toast").hidden = true, 6000);
 }
+$("#btnArrancar").onclick = () => { if (validar()) ir(2); };
 $("#seguir").onclick = () => { if (validar()) ir(E.paso + 1); };
 $("#atras").onclick = () => ir(Math.max(1, E.paso - 1));
 $("#otra").onclick = () => {
@@ -466,9 +526,10 @@ document.querySelectorAll('input[name="madre"]').forEach(r => r.onchange = () =>
 });
 $("#refs").onchange = e => { E.refs = [...e.target.files].map(f => f.name); $("#refsInfo").textContent = E.refs.length ? E.refs.length + " imagen(es) añadida(s). Sin IA no se analizan; con IA conectada se envían al modelo." : ""; };
 document.querySelectorAll("[data-export]").forEach(b => b.onclick = () => exportar(b.dataset.export));
-$("#empezar").onclick = () => { if (confirm("¿Empezar otra marca? Se pierde la actual (no se guarda nada).")) { E = estadoInicial(); $("#idea").value = ""; $("#nombreMano").value = ""; ir(1); } };
+$("#empezar").onclick = () => { if (confirm("¿Empezar otra marca? Se pierde la actual (no se guarda nada).")) { E = estadoInicial(); $("#idea").value = ""; iniciarChat(); pintarEstadoIA(); $("#nombreMano").value = ""; ir(1); } };
 
 IA.comprobar();
+iniciarChat();
 pintar();
 </script>
 </body>

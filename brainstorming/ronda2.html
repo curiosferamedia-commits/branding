@@ -1,0 +1,109 @@
+<title>Brainstorming Branding · ronda 2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: ronda 2, cinco dudas
+   IDEA una carta de muestras de taller: cada referencia es una ficha de muestrario
+   PICTURE las 5 fichas dibujadas con el estilo de cada referencia (sin logos)
+   COLOUR fondo papel blanco, tinta casi negra, ocre helio #B8640F, verde visto bueno
+   TYPE Fraunces (títulos) + Work Sans (texto)
+   LAYOUT una pregunta por pantalla; fichas en rejilla de 2 columnas en escritorio, 1 en móvil */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15130f);--ink:light-dark(#1c1a16,#f3efe6);--soft:light-dark(#5d574c,#bdb5a6);--line:light-dark(#d9d2c4,#3a352c);--panel:light-dark(#f7f3ea,#1f1c16);--acc:light-dark(#9a510a,#f0a24a);--accInk:light-dark(#ffffff,#1c1a16);--ok:light-dark(#1f6b3a,#6fd394)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Work Sans",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(20px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:980px;margin:auto}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.02em;margin:0 0 8px}
+h1{font-size:clamp(30px,6vw,44px)}h2{font-size:clamp(22px,4.5vw,30px)}
+p{margin:0 0 12px;max-width:64ch}.soft{color:var(--soft)}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:12px 0 4px}.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.prog{font-size:14px;color:var(--soft)}
+.refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:16px}
+.ref{border:2px solid var(--line);border-radius:14px;padding:0;background:var(--panel);text-align:left;color:inherit;font:inherit;cursor:pointer;overflow:hidden;display:flex;flex-direction:column}
+.ref[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.ref[disabled]{opacity:.5;cursor:not-allowed}
+.ref .mock{height:120px;position:relative}
+.ref .txt{padding:12px 14px 14px}
+.ref h3{margin:0 0 4px;font-size:18px;display:flex;justify-content:space-between;gap:8px}
+.ref ul{margin:6px 0 8px;padding-left:18px;font-size:14px}
+.ref .aporta{font-size:14px}
+.tick{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:15px}
+.ref[aria-pressed=true] .tick{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+.opts{display:grid;gap:10px;margin:16px 0}
+.opt{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);border-radius:12px;padding:12px 14px;min-height:56px;cursor:pointer;background:var(--panel)}
+.opt:has(input:checked){border-color:var(--acc)}
+.opt input{width:20px;height:20px;margin-top:3px;accent-color:var(--acc);flex:none}
+.rec{display:inline-block;font-size:13px;font-weight:600;color:var(--ok);margin-left:6px;white-space:nowrap}
+.why{display:block;font-size:14px;color:var(--soft)}
+label.libre{display:block;margin-top:4px;font-weight:500}
+textarea{width:100%;font:inherit;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:64px}
+.nav{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;justify-content:space-between;align-items:center}
+button.b{font:inherit;font-weight:600;min-height:48px;padding:0 20px;border-radius:24px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button.p{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+button.b:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,.opt:focus-within,.ref:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.msg{font-size:14px;color:var(--soft);flex:1;text-align:center}
+.res dt{font-weight:600;margin-top:10px}.res dd{margin:0}
+.saved{color:var(--ok);font-weight:600}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+<div class="band">
+  <h1>Cinco dudas sobre Branding</h1>
+  <div class="bar" aria-hidden="true"><i id="barra" style="width:0"></i></div>
+  <div class="prog" id="prog" aria-live="polite"></div>
+</div>
+<main class="band" id="vista" style="padding-top:0"></main>
+<div class="nav"><button class="b" id="atras" type="button">Atrás</button><span class="msg" id="msg" role="status"></span><button class="b p" id="sig" type="button">Seguir</button></div>
+<script>
+{
+const RESUMEN=[
+ ["Lo que está claro","Confianza profesional, personalidad de artesano meticuloso, textos cercanos de tú, sobria con detalles que sorprenden, cálida frente a lo frío de plantilla y solo WCAG AA como límite."],
+ ["Choque 1","Tu única referencia es Canva (colorido, degradados, muy redondeado), pero pides una marca sobria y profesional."],
+ ["Choque 2","El público es «una mezcla de todos», pero la frase que debe quedar es «Tu marca lista para programar», que habla sobre todo a quien programa."],
+ ["Hueco 1","«Artesano» y «detalles que sorprenden» no dicen todavía cómo se ven."],
+ ["Hueco 2","Quieres Branding independiente de Quantiverso, pero vive en Art[He]lio y partíamos de mejorar la marca de Curiosfera."]
+];
+const Q=[
+ {k:"canva",t:"¿Qué nos quedamos de Canva?",o:[["Lo redondeado y cercano, sin degradados","Mantiene la calidez sin perder sobriedad.",1],["Color vivo solo en los acentos, base sobria",""],["Todo su colorido: menos sobria",""]]},
+ {k:"habla",t:"¿A quién habla primero la pantalla?",o:[["A quien no sabe de diseño; lo técnico (Vuetify, tokens) al final","Sirve a todos y la promesa «lista para programar» se cumple al exportar.",1],["A quien programa, con lenguaje técnico desde el inicio",""],["Dos modos: sencillo y experto",""]]},
+ {k:"artesano",t:"¿Cómo se nota lo artesano?",o:[["Trazos y texturas sutiles hechas a mano en iconos e ilustraciones","Se ve sin recargar la interfaz.",1],["Una tipografía de títulos con carácter artesano",""],["Solo en el tono de los textos",""]]},
+ {k:"sorpresa",t:"¿Qué detalle debe sorprender?",o:[["Pequeñas animaciones cuando la app genera tu marca","Premia el momento clave sin distraer el resto del tiempo.",1],["Una ilustración del sol de Art[He]lio que cambia con tu marca",""],["Algún mensaje con humor en el chat",""]]},
+ {k:"herencia",t:"¿Qué toma Branding de las marcas que ya hay?",o:[["Un rasgo común de Art[He]lio (color o símbolo del sol) y nada de Curiosfera","Se reconoce el sistema de profesionales sin parecerse a Curiosfera.",1],["Solo las reglas de nombre, nada más",""],["La calidez de Curiosfera (su coral) como acento",""]]}
+];
+let S={r:{},libre:{},paso:0};let doc=null,guardando=false;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TOTAL=Q.length+2;
+function pintar(){
+  const v=$("#vista"),p=S.paso;
+  $("#barra").style.width=Math.round(p/(TOTAL-1)*100)+"%";
+  $("#atras").disabled=p===0;$("#sig").textContent=p===TOTAL-1?"Guardar respuestas":"Seguir";
+  if(p===0){$("#prog").textContent="Por qué te pregunto esto";
+    v.innerHTML='<h2>Lo que dicen tus respuestas</h2><dl class="res">'+RESUMEN.map(x=>'<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>').join("")+'</dl><p class="soft" style="margin-top:12px">Con una sola referencia no hace falta combinar estilos: el choque con Canva se resuelve en la primera duda.</p>';return}
+  if(p===TOTAL-1){$("#prog").textContent="Resumen";
+    v.innerHTML='<h2>Tus respuestas</h2><dl class="res">'+Q.map(q=>{const r=S.r[q.k];const t=(r!==undefined?q.o[r][0]:"")+(S.libre[q.k]?(r!==undefined?" · ":"")+S.libre[q.k]:"");return '<dt>'+esc(q.t)+'</dt><dd>'+(t?esc(t):'<em>Sin responder</em>')+'</dd>'}).join("")+'</dl><p id="estado" class="soft"></p><button class="b" type="button" id="copiar">Copiar para pegar en el chat</button>';
+    $("#copiar").onclick=async()=>{try{await navigator.clipboard.writeText(Q.map((q,i)=>(i+1)+". "+q.t+" → "+(S.r[q.k]!==undefined?q.o[S.r[q.k]][0]:"")+(S.libre[q.k]?" · "+S.libre[q.k]:"")).join("\n"));$("#estado").textContent="Copiado."}catch(e){$("#estado").textContent="No se pudo copiar; usa «Guardar respuestas»."}};return}
+  const q=Q[p-1];$("#prog").textContent="Duda "+p+" de "+Q.length;
+  v.innerHTML='<h2>'+esc(q.t)+'</h2><div class="opts" role="radiogroup" aria-label="'+esc(q.t)+'">'+q.o.map((x,i)=>'<label class="opt"><input type="radio" name="q" value="'+i+'" '+(S.r[q.k]===i?'checked':'')+'><span>'+esc(x[0])+(x[2]?'<span class="rec">Recomendada</span>':'')+(x[2]&&x[1]?'<span class="why">'+esc(x[1])+'</span>':'')+'</span></label>').join("")+'</div><label class="libre" for="libre">Otra respuesta o matiz (opcional)</label><textarea id="libre">'+esc(S.libre[q.k]||"")+'</textarea>';
+  v.querySelectorAll("input[name=q]").forEach(i=>i.onchange=()=>{S.r[q.k]=+i.value;$("#msg").textContent=""});
+  $("#libre").oninput=e=>{S.libre[q.k]=e.target.value};
+}
+async function guardar(){
+  if(!doc){$("#msg").textContent="Aquí no se puede guardar: copia y pega las respuestas en el chat.";return}
+  if(guardando)return;guardando=true;$("#sig").disabled=true;
+  try{const o={};Q.forEach(q=>{o[q.k]={pregunta:q.t,eleccion:S.r[q.k]!==undefined?q.o[S.r[q.k]][0]:null,libre:S.libre[q.k]||""}});
+    await doc.set({respuestas:o,estado:S,guardado:new Date().toISOString()});
+    $("#msg").innerHTML='<span class="saved">✓ Guardado. Ya puedes volver al chat.</span>';
+  }catch(e){$("#msg").textContent="No se pudo guardar. Copia y pega en el chat."}
+  guardando=false;$("#sig").disabled=false;
+}
+$("#sig").onclick=()=>{const p=S.paso;
+  if(p>0&&p<TOTAL-1){const q=Q[p-1];if(S.r[q.k]===undefined&&!(S.libre[q.k]||"").trim()){S.r[q.k]=q.o.findIndex(x=>x[2]);$("#msg").textContent="Sin respuesta: he marcado la recomendada."}else $("#msg").textContent=""}
+  if(p===TOTAL-1){guardar();return}
+  S.paso++;pintar();window.scrollTo(0,0)};
+$("#atras").onclick=()=>{if(S.paso>0){S.paso--;$("#msg").textContent="";pintar()}};
+pintar();
+(async()=>{try{const db=await window.claude?.use?.("db");if(!db)return;doc=db.doc("brainstorming/ronda2");const s=await doc.get();const d=s&&s.exists?s.data():null;if(d&&d.estado){S=Object.assign(S,d.estado);S.paso=Math.min(S.paso,TOTAL-1);pintar()}}catch(e){}})();
+}
+</script>

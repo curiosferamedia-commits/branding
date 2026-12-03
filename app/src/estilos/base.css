@@ -1,0 +1,43 @@
+/* Ajustes de marca que no cubren los valores por defecto de Vuetify */
+h1, h2, h3, .titulo { font-family: 'Nunito', ui-rounded, system-ui, sans-serif; font-weight: 800; letter-spacing: -.01em; line-height: 1.15; }
+h1 { font-size: 28px; line-height: 32px; margin: 16px 0 8px; } h2 { font-size: 20px; line-height: 24px; margin: 24px 0 8px; } h3 { font-size: 17px; line-height: 24px; margin: 16px 0 8px; }
+p { margin: 0 0 12px; }
+.v-application { font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; line-height: 1.5; }
+.contenedor { max-width: 760px; margin: 0 auto; padding: 0 16px; width: 100%; }
+.icono-lucide { display: inline-flex; }
+.elem { color: rgb(var(--v-theme-secondary)); font-weight: 700; }
+:focus-visible { outline: 3px solid rgb(var(--v-theme-on-background)); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.v-btn { font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; }
+.v-selection-control .v-label { opacity: 1; }
+@media print { .no-print, header, nav, .v-snackbar { display: none !important; } }
+/* Botones contorneados: texto en tinta y borde turquesa, como en la fase 3 */
+.v-btn--variant-outlined.text-secondary { color: rgb(var(--v-theme-on-background)) !important; border-color: rgb(var(--v-theme-secondary)); }
+.v-btn--variant-outlined .v-btn__overlay { background: rgb(var(--v-theme-secondary)); }
+/* Listas de lectura (resumen, reglas): el texto se parte en líneas en vez de cortarse con «…» */
+.lista-texto .v-list-item-title, .lista-texto .v-list-item-subtitle { white-space: normal; -webkit-line-clamp: unset; line-clamp: unset; overflow: visible; }
+.lista-texto .v-list-item__spacer { width: 12px !important; }
+/* Etiqueta de los grupos de radios alineada con el borde del texto, no sangrada */
+.v-radio-group > .v-input__control > .v-label { margin-inline-start: 0; }
+/* Pantallas de cuenta: columna más estrecha, aplicada al propio contenedor para que todo arranque en su borde */
+.contenedor:has(> .acceso) { max-width: 472px; }
+.contenedor:has(> .bienvenida), .contenedor:has(> .perfil) { max-width: 592px; }
+/* Interlineados enteros (múltiplos de 4) en las clases de texto y mensajes de campos de Vuetify */
+.text-body-1 { line-height: 24px !important; } .text-body-2 { line-height: 20px !important; } .text-caption { line-height: 16px !important; }
+.v-input__details { min-height: 24px; padding-top: 4px; } .v-messages__message { line-height: 16px; }
+/* Estructura de app: la página no se desplaza; solo el contenido (v-main scrollable). Cabecera y pies siempre fijos. */
+html, body { overflow: hidden !important; height: 100%; }
+.v-application__wrap { height: 100dvh; min-height: 0; }
+
+/* Cambio de sección: desplazamiento lateral (transiciones v-window de Vuetify) */
+.secciones { overflow-x: clip; }
+@media (prefers-reduced-motion: reduce) {
+  .secciones .v-window-x-transition-enter-active, .secciones .v-window-x-transition-leave-active,
+  .secciones .v-window-x-reverse-transition-enter-active, .secciones .v-window-x-reverse-transition-leave-active { transition: opacity .15s linear; }
+  .secciones .v-window-x-transition-enter-from, .secciones .v-window-x-transition-leave-to,
+  .secciones .v-window-x-reverse-transition-enter-from, .secciones .v-window-x-reverse-transition-leave-to { transform: none; opacity: 0; }
+}
+
+/* Accesibilidad: con el campo relleno, Vuetify oculta con visibility la etiqueta real (la flotante es aria-hidden)
+   y el campo se queda sin nombre accesible. Se oculta solo a la vista, para que el lector de pantalla la siga leyendo. */
+.v-field--active .v-field-label:not(.v-field-label--floating) { visibility: visible !important; opacity: 0 !important; }
