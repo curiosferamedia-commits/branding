@@ -25,6 +25,9 @@ jobs:
         env:
           SALIDA: dist
           VITE_ENTORNO: ${{ github.event.workflow_run.head_branch }}
+          # Las IA van por las funciones de Cloudflare Pages (functions/), que guardan direcciones y claves
+          VITE_IA_URL: /api/ia
+          VITE_LOGO_URL: /api/logo
       - name: Fuera de buscadores en desarrollo y staging
         if: github.event.workflow_run.head_branch != 'main'
         run: |

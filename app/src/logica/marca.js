@@ -210,3 +210,38 @@ export function vuetify() {
   return `// ${nombreFinal().plano} · tema de Vuetify 3 generado con [Br]andisfera\nimport { createVuetify } from 'vuetify'\n\nexport default createVuetify({\n  theme: {\n    defaultTheme: 'claro',\n    themes: {\n      claro: { dark: false, colors: {\n        background: '#FFFFFF', surface: '#FFFFFF',\n${tema(FONDO_CLARO)}\n      } },\n      oscuro: { dark: true, colors: {\n        background: '${FONDO_OSCURO}', surface: '#1E1E1E',\n${tema(FONDO_OSCURO)}\n      } },\n    },\n  },\n  defaults: { global: { ripple: true }, VBtn: { rounded: 'lg' } },\n})\n\n// Fuentes: ${tipoActual().t} (títulos) y ${tipoActual().x} (texto), de Google Fonts.\n// Iconos: ${FAMILIAS.find(f => f.id === E.familia).n} (${E.modo}).\n`;
 }
 export function slug() { return nombreFinal().plano.toLowerCase().replace(/[\[\]]/g, "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-"); }
+
+/** Qué puede cambiar la IA en cada sección (formato que se le pide en el chat). */
+export const FORMATO_CAMBIOS = {
+  3: '{"propuestas": ["Nombre1", "Nombre2", "Nombre3", "Nombre4", "Nombre5"]}',
+  4: '{"valores": [{"nombre": "Valor", "satelites": ["a", "b", "c"]}, … 5 valores]}',
+  5: '{"colores": {"primario": "#RRGGBB", "secundario": "#RRGGBB", "terciario": "#RRGGBB", "exito": "#RRGGBB", "error": "#RRGGBB", "aviso": "#RRGGBB", "info": "#RRGGBB"}} (solo los que cambien)',
+  6: `{"tipografia": numero de 0 a ${TIPOS.length - 1}} entre: ${TIPOS.map((t, i) => `${i}=${t.t}+${t.x}`).join(', ')}`,
+  7: `{"familia": una de ${FAMILIAS.map(f => f.id).join('|')}, "modo": "lineal"|"relleno"|"dos colores"}`,
+};
+const HEX = /^#[0-9a-f]{6}$/i;
+/** Aplica los cambios que propone la IA en una sección, sin tocar nada bloqueado. Devuelve cuántos campos cambió. */
+export function aplicarCambios(p, c) {
+  if (!c || typeof c !== 'object' || E.locks[p]) return 0;
+  let n = 0;
+  if (p === 3 && Array.isArray(c.propuestas)) {
+    const limpios = c.propuestas.map(x => String(x).replace(/[\[\]<>]/g, '').trim()).filter(x => x.length >= 2 && x.length <= 20).slice(0, 5);
+    if (limpios.length) { E.nombres = limpios.map(base => ({ base, motivo: 'Propuesto por la IA' })); if (!limpios.includes(E.nombre)) E.nombre = ''; n = limpios.length; }
+  }
+  if (p === 4 && Array.isArray(c.valores)) {
+    let i = 0;
+    for (const v of E.valores) {
+      const nv = c.valores[i++]; if (!nv) break;
+      if (!v.bloq?.nombre && nv.nombre) { v.nombre = String(nv.nombre).slice(0, 30); n++; }
+      (nv.satelites || []).slice(0, 3).forEach((s, j) => { if (!v.bloq?.sat?.[j] && s) { v.satelites[j] = String(s).slice(0, 30); n++; } });
+    }
+  }
+  if (p === 5 && c.colores) for (const [k, v] of Object.entries(c.colores)) if (k in NOMBRES_COLOR && HEX.test(v) && !E.bloqColores[k]) { E.colores[k] = v.toUpperCase(); n++; }
+  if (p === 6 && Number.isInteger(c.tipografia) && TIPOS[c.tipografia]) { E.tipo = c.tipografia; n++; }
+  if (p === 7) {
+    const f = FAMILIAS.find(x => x.id === c.familia);
+    if (f) { E.familia = f.id; E.modo = f.modos.includes(c.modo) ? c.modo : f.modos[0]; n++; }
+    else if (FAMILIAS.find(x => x.id === E.familia).modos.includes(c.modo)) { E.modo = c.modo; n++; }
+  }
+  return n;
+}
