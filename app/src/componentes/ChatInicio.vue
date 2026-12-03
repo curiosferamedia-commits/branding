@@ -9,7 +9,14 @@ import { cuenta } from '../cuenta'
 // Paso 1: la app arranca como un chatbot. La IA ya se eligió en el perfil (bienvenida), así que va directo a la idea.
 // Desde otra sección (con IA) se vuelve aquí con su contexto; al contestar, o si no escribes, vuelve a esa sección.
 const campo = ref(null), refsInfo = ref(''), pensando = ref(false)
-const bot = t => chat.mensajes.push({ quien: 'bot', texto: t })
+// Los mensajes del asistente salen de uno en uno, con «escribiendo…» antes de cada uno, como en un chat de IA.
+const escribiendo = ref(false)
+const espera = ms => new Promise(r => setTimeout(r, ms))
+let cola = Promise.resolve()
+const bot = t => (cola = cola.then(async () => {
+  escribiendo.value = true; await espera(Math.min(1400, 450 + t.length * 12))
+  escribiendo.value = false; chat.mensajes.push({ quien: 'bot', texto: t }); await espera(120)
+}))
 const yo = t => chat.mensajes.push({ quien: 'yo', texto: t })
 const seccion = computed(() => SECCIONES[chat.origen])
 let regreso = null
@@ -30,12 +37,12 @@ onBeforeUnmount(cancelarRegreso)
 async function pedirCambio(txt) {
   const sec = seccion.value; yo(txt); pensando.value = true
   try {
-    if (chat.origen === 8) { E.logoIA = await generarLogos(peticionLogo(txt)); bot('Listo: te enseño las tres versiones nuevas del logotipo.'); return }
+    if (chat.origen === 8) { E.logoIA = await generarLogos(peticionLogo(txt)); await bot('Listo: te enseño las tres versiones nuevas del logotipo.'); return }
     if (!ia.disponible) throw new Error('sin conexión')
-    bot(await pedirTexto('Eres el asistente de [Br]andisfera, que crea la marca de una app. Responde en español, breve y cercano. Nunca cambies lo que está bloqueado.', contextoIA(txt)))
+    await bot(await pedirTexto('Eres el asistente de [Br]andisfera, que crea la marca de una app. Responde en español, breve y cercano. Nunca cambies lo que está bloqueado.', contextoIA(txt)))
   } catch {
-    if (chat.origen === 8) bot(`Ahora el generador de logotipos no está conectado, así que no puedo aplicar «${txt}». Te devuelvo a Logotipo.`); else
-    bot(`Ahora la IA no está conectada, así que no puedo aplicar «${txt}» en ${sec}. Te devuelvo a ${sec}: puedes cambiarlo a mano o pulsar el botón de nueva propuesta.`)
+    if (chat.origen === 8) await bot(`Ahora el generador de logotipos no está conectado, así que no puedo aplicar «${txt}». Te devuelvo a Logotipo.`); else
+    await bot(`Ahora la IA no está conectada, así que no puedo aplicar «${txt}» en ${sec}. Te devuelvo a ${sec}: puedes cambiarlo a mano o pulsar el botón de nueva propuesta.`)
   }
   finally { pensando.value = false; programarRegreso(3000) }
 }
@@ -44,8 +51,8 @@ function recibir(txt) {
   if (chat.origen) return pedirCambio(txt)
   yo(txt)
   if (txt.split(/\s+/).length < 4) { bot('Necesito un poco más: al menos cuatro palabras sobre qué hace la app y para quién.'); return }
-  E.idea = txt; E.chatListo = true; errores.idea = false
-  bot('¡Entendido! Pulsa «Crear mi marca» y te guío en 8 pasos hasta tenerla lista para programar. Si quieres cambiar la idea, escríbela otra vez.')
+  E.idea = txt; errores.idea = false
+  bot('¡Entendido! Pulsa «Crear mi marca» y te guío en 8 pasos hasta tenerla lista para programar. Si quieres cambiar la idea, escríbela otra vez.').then(() => { E.chatListo = true })
 }
 // Si vienes de una sección y no escribes nada, vuelves a ella.
 function sinEscribir(vacio) { if (chat.origen && vacio) programarRegreso(1500) }
@@ -60,11 +67,11 @@ onMounted(() => { observador = new ResizeObserver(() => bajar()); observador.obs
 onBeforeUnmount(() => observador?.disconnect())
 </script>
 <template>
-  <section class="paso-actual">
+  <section class="paso-actual chat-pantalla">
     <h1 class="sr">1. Tu idea</h1>
     <div class="chat" role="log" aria-live="polite" aria-label="Conversación con [Br]andisfera">
       <BurbujaChat v-for="(m, i) in chat.mensajes" :key="i" :quien="m.quien" :texto="m.texto" />
-      <v-progress-circular v-if="pensando" indeterminate color="primary" size="24" width="3" class="ml-2" aria-label="Pensando" />
+      <BurbujaChat v-if="pensando || escribiendo" quien="bot" escribiendo />
     </div>
     <v-alert v-if="errores.idea" type="error" variant="tonal" density="compact" class="mb-3" role="alert">Contesta en el chat para poder seguir.</v-alert>
     <div v-if="chat.origen" class="d-flex justify-center mt-2 mb-4">
@@ -85,7 +92,9 @@ onBeforeUnmount(() => observador?.disconnect())
   </section>
 </template>
 <style scoped>
-.chat { display: flex; flex-direction: column; gap: 10px; margin: 16px 0; }
+/* Como un chat de IA: los mensajes se apilan desde abajo, pegados al campo, y la conversación crece hacia arriba */
+.chat-pantalla { flex: 1 0 auto; display: flex; flex-direction: column; }
+.chat { display: flex; flex-direction: column; gap: 10px; margin: auto 0 0; padding-top: 16px; }
 .arrancar .v-btn { font-size: 18px; }
 .pie-chat { padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important; }
 .refs { margin: 0 0 8px 8px; font-size: 14px; line-height: 20px; color: rgb(var(--v-theme-on-surface-variant)); }

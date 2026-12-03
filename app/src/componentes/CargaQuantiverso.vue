@@ -8,7 +8,7 @@ const emit = defineEmits(['fin'])
 const visible = ref(true), saliendo = ref(false)
 const lienzo = ref(null), raiz = ref(null)
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches
-const MINIMO = quieto ? 400 : 1600
+const MINIMO = quieto ? 400 : 3600 // Moli: que la animación se vea entera aunque ya haya cargado todo
 const t0 = performance.now()
 let vivo = !quieto, raf = 0, medir = null
 onBeforeUnmount(() => { vivo = false; cancelAnimationFrame(raf); if (medir) removeEventListener('resize', medir) })
