@@ -13,7 +13,7 @@ import PasoIconos from './componentes/pasos/PasoIconos.vue'
 import PasoLogotipo from './componentes/pasos/PasoLogotipo.vue'
 import PasoComponentes from './componentes/pasos/PasoComponentes.vue'
 import PasoExportar from './componentes/pasos/PasoExportar.vue'
-import { E, aviso, deshacer, comprobarIA, chat } from './estado'
+import { E, aviso, deshacer, comprobarIA, chat, seguir, ir } from './estado'
 import { estadoInicial } from './logica/marca'
 import { cuenta } from './cuenta'
 import PantallaAcceso from './componentes/cuenta/PantallaAcceso.vue'
@@ -25,6 +25,22 @@ const PASOS = { 3: PasoNombre, 4: PasoValores, 5: PasoColores, 6: PasoTipografia
 const actual = computed(() => PASOS[E.paso])
 // La carga se cierra cuando la app está lista de verdad: fuentes cargadas y estado de la IA comprobado.
 const listo = ref(false)
+// Gestos: deslizar a la izquierda pasa a la sección siguiente (solo si la actual es válida); a la derecha, vuelve.
+// Se ignoran si empiezan en controles que ya se arrastran (deslizadores, selector de color, campos, pestañas, menús).
+// (Eventos táctiles propios: la directiva v-touch de Vuetify no se registra en componentes con <script setup>.)
+const ARRASTRABLES = '.v-slider, .v-color-picker, input, textarea, .v-tabs, .v-btn-toggle, .v-overlay, .v-window'
+let gesto = null
+function gestoInicio(e) {
+  const t = e.changedTouches[0]
+  gesto = e.target.closest?.(ARRASTRABLES) || E.paso < 2 ? null : { x: t.clientX, y: t.clientY }
+}
+function gestoFin(e) {
+  if (!gesto) return
+  const t = e.changedTouches[0], dx = t.clientX - gesto.x, dy = t.clientY - gesto.y; gesto = null
+  if (Math.abs(dx) < 64 || Math.abs(dy) > Math.abs(dx) * 0.5) return // corto o demasiado vertical: es un desplazamiento, no un gesto
+  if (dx < 0 && E.paso < 10) seguir() // seguir() solo avanza si la sección es válida
+  if (dx > 0) ir(E.paso - 1)
+}
 // Qué pantalla toca: sin sesión, acceso; perfil nuevo, bienvenida; si no, la app (o el perfil si se abre desde la cabecera).
 if (cuenta.email) cuenta.vista = 'app'
 const vista = computed(() => !cuenta.email ? 'acceso' : !cuenta.perfil.completo ? 'bienvenida' : cuenta.vista === 'perfil' ? 'perfil' : 'app')
@@ -44,12 +60,12 @@ onMounted(async () => {
     <CargaQuantiverso :listo="listo" />
     <CabeceraApp />
     <v-main scrollable>
-      <v-container v-if="vista !== 'app'" class="contenedor">
+      <v-container v-if="vista !== 'app'" class="contenedor pb-8">
         <PantallaAcceso v-if="vista === 'acceso'" />
         <PantallaBienvenida v-else-if="vista === 'bienvenida'" />
         <PantallaPerfil v-else />
       </v-container>
-      <v-container v-else class="contenedor">
+      <v-container v-else class="contenedor pb-8" @touchstart.passive="gestoInicio" @touchend.passive="gestoFin">
         <template v-if="E.paso > 1">
           <p class="paso-texto" aria-live="polite">Paso {{ E.paso - 1 }} de 9</p>
           <v-progress-linear :model-value="(E.paso - 1) / 9 * 100" aria-label="Progreso" />
