@@ -16,7 +16,7 @@ jobs:
     environment: ${{ github.event.workflow_run.head_branch == 'main' && 'produccion' || github.event.workflow_run.head_branch }}
     defaults: { run: { working-directory: app } }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { ref: '${{ github.event.workflow_run.head_sha }}' }
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm, cache-dependency-path: app/package-lock.json }

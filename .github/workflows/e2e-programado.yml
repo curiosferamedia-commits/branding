@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults: { run: { working-directory: app } }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: ¿Está desplegado?
         id: vivo
         run: echo "ok=$(curl -s -o /dev/null -w '%{http_code}' ${{ matrix.url }} | grep -q '^200$' && echo si || echo no)" >> "$GITHUB_OUTPUT"
