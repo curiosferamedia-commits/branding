@@ -25,7 +25,7 @@ jobs:
         id: vivo
         run: echo "ok=$(curl -s -o /dev/null -w '%{http_code}' ${{ matrix.url }} | grep -q '^200$' && echo si || echo no)" >> "$GITHUB_OUTPUT"
       - if: steps.vivo.outputs.ok == 'si'
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with: { node-version: 22, cache: npm, cache-dependency-path: app/package-lock.json }
       - if: steps.vivo.outputs.ok == 'si'
         run: npm ci && npx playwright install --with-deps
