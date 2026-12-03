@@ -41,3 +41,7 @@ html, body { overflow: hidden !important; height: 100%; }
 /* Accesibilidad: con el campo relleno, Vuetify oculta con visibility la etiqueta real (la flotante es aria-hidden)
    y el campo se queda sin nombre accesible. Se oculta solo a la vista, para que el lector de pantalla la siga leyendo. */
 .v-field--active .v-field-label:not(.v-field-label--floating) { visibility: visible !important; opacity: 0 !important; }
+
+/* Chat: el contenedor ocupa todo el alto visible para que los mensajes se apoyen abajo, junto al campo */
+.v-main__scroller > .contenedor:has(.chat-pantalla) { min-height: 100%; display: flex; flex-direction: column; }
+.contenedor:has(.chat-pantalla) > .secciones { flex: 1 0 auto; display: flex; flex-direction: column; }

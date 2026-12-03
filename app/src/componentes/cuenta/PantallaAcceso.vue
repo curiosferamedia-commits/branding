@@ -32,7 +32,7 @@ function cambiar() { cuenta.vista = crear.value ? 'acceso' : 'registro'; error.v
       </v-form>
     </v-card>
     <v-btn block variant="text" class="cambiar mt-6" @click="cambiar">{{ crear ? '¿Ya tienes cuenta?' : '¿Aún no tienes cuenta?' }}&nbsp;<span class="text-secondary font-weight-bold">{{ crear ? 'Entra' : 'Crea una' }}</span></v-btn>
-    <p class="text-center text-body-2 text-medium-emphasis mt-4">Prototipo: la cuenta se guarda solo en este navegador.</p>
+    <p class="text-center text-body-2 text-medium-emphasis mt-4">Prototipo: la cuenta aún no se guarda (llega con la base de datos).</p>
   </section>
 </template>
 <style scoped>
