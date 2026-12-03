@@ -3,7 +3,8 @@ import { ref, nextTick, onMounted, onBeforeUnmount, computed } from 'vue'
 import BurbujaChat from './atomos/BurbujaChat.vue'
 import CampoChat from './atomos/CampoChat.vue'
 import { E, ia, errores, ir, validar, zonaScroll, chat, SECCIONES, volverASeccion, contextoIA } from '../estado'
-import { pedirTexto } from '../logica/ia'
+import { pedirTexto, generarLogos } from '../logica/ia'
+import { peticionLogo } from '../logica/marca'
 import { cuenta } from '../cuenta'
 // Paso 1: la app arranca como un chatbot. La IA ya se eligió en el perfil (bienvenida), así que va directo a la idea.
 // Desde otra sección (con IA) se vuelve aquí con su contexto; al contestar, o si no escribes, vuelve a esa sección.
@@ -29,12 +30,14 @@ onBeforeUnmount(cancelarRegreso)
 async function pedirCambio(txt) {
   const sec = seccion.value; yo(txt); pensando.value = true
   try {
+    if (chat.origen === 8) { E.logoIA = await generarLogos(peticionLogo(txt)); bot('Listo: te enseño las tres versiones nuevas del logotipo.'); return }
     if (!ia.disponible) throw new Error('sin conexión')
     bot(await pedirTexto('Eres el asistente de [Br]andisfera, que crea la marca de una app. Responde en español, breve y cercano. Nunca cambies lo que está bloqueado.', contextoIA(txt)))
   } catch {
+    if (chat.origen === 8) bot(`Ahora el generador de logotipos no está conectado, así que no puedo aplicar «${txt}». Te devuelvo a Logotipo.`); else
     bot(`Ahora la IA no está conectada, así que no puedo aplicar «${txt}» en ${sec}. Te devuelvo a ${sec}: puedes cambiarlo a mano o pulsar el botón de nueva propuesta.`)
   }
-  pensando.value = false; programarRegreso(3000)
+  finally { pensando.value = false; programarRegreso(3000) }
 }
 function recibir(txt) {
   cancelarRegreso()

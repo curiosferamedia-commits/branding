@@ -44,7 +44,7 @@ export function contextoIA(peticion) {
   const p = chat.origen, sec = SECCIONES[p]
   const estado = { 3: { nombre: E.nombre, propuestas: E.nombres.map(n => n.base) }, 4: { valores: E.valores.map(v => ({ nombre: v.nombre, satelites: v.satelites, bloqueado: v.bloq })) },
     5: { colores: E.colores, bloqueados: Object.keys(E.bloqColores).filter(k => E.bloqColores[k]), tonos: E.tonos }, 6: { tipografia: E.tipo === 'propio' ? E.tipoPropio : E.tipo },
-    7: { familia: E.familia, modo: E.modo }, 8: { simbolo: E.simbolo }, 9: { iconosCampos: E.iconosCampos }, 10: {} }[p] || {}
+    7: { familia: E.familia, modo: E.modo }, 8: { simbolo: E.simbolo, logoIA: !!E.logoIA }, 9: { iconosCampos: E.iconosCampos }, 10: {} }[p] || {}
   return `Idea de la app: ${E.idea}\nSección actual: ${sec} (paso ${p - 1} de 9)\nSección bloqueada entera: ${E.locks[p] ? 'sí' : 'no'}\nEstado de la sección: ${JSON.stringify(estado)}\nPetición del usuario: ${peticion}`
 }
 

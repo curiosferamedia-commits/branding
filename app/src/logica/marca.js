@@ -71,7 +71,7 @@ export function esc(s) { return String(s).replace(/[&<>"']/g, ch => ({ "&": "&am
 
 export const estadoInicial = () => ({
   paso: 1, usarIA: true, iaElegida: false, chatListo: false, elemento: false, gato: false, idea: "", refs: [], nombres: [], nombre: "", valores: [],
-  colores: {}, bloqColores: {}, tonos: {}, tipo: 0, tipoPropio: { t: "Nunito", x: "Atkinson Hyperlegible" }, iconosCampos: { f1: "dentro-izquierda", f2: "dentro-izquierda", f3: "dentro-izquierda" }, familia: "material", modo: "lineal", simbolo: "círculo", locks: {}, semilla: Math.floor(Math.random() * 1e6)
+  colores: {}, bloqColores: {}, tonos: {}, tipo: 0, tipoPropio: { t: "Nunito", x: "Atkinson Hyperlegible" }, iconosCampos: { f1: "dentro-izquierda", f2: "dentro-izquierda", f3: "dentro-izquierda" }, familia: "material", modo: "lineal", simbolo: "círculo", logoIA: null, locks: {}, semilla: Math.floor(Math.random() * 1e6)
 });
 let E = estadoInicial();
 /** Conecta la lógica con el estado reactivo de Vue. */
@@ -155,11 +155,16 @@ export function generar(pasos) {
     if (p === 5) { const n = genColores(); for (const k of Object.keys(n)) if (!E.bloqColores[k] || !E.colores[k]) E.colores[k] = n[k]; }
     if (p === 6) E.tipo = Math.floor(rnd() * TIPOS.length);
     if (p === 7) { const f = pick(FAMILIAS); E.familia = f.id; E.modo = pick(f.modos); }
-    if (p === 8) E.simbolo = pick(SIMBOLOS);
+    if (p === 8) { E.simbolo = pick(SIMBOLOS); E.logoIA = null; }
   }
 }
 
 
+/** Peticion para el servicio de logotipos (Gemini): solo conceptos de la marca del usuario, sin herencias. */
+export function peticionLogo(cambio = "") {
+  return { nombre: nombreFinal().plano, idea: E.idea, valores: E.valores.map(v => v.nombre), colores: E.colores, tipografia: tipoActual().t, cambio,
+    variantes: ["horizontal", "vertical", "icono"], formato: "imagen con fondo transparente" };
+}
 export function nombreFinal() { return formatoNombre(E.nombre || "Marca", E.elemento); }
 export function simboloSVG(c, fondo) {
   const p = c.primario, conGato = E.gato;

@@ -15,7 +15,7 @@ const bloqueado = computed({ get: () => !!E.locks[E.paso], set: v => { E.locks[E
         <v-btn class="atras" icon="lucide:arrow-left" size="44" aria-label="Atrás" title="Atrás" @click="ir(Math.max(1, E.paso - 1))" />
         <v-btn v-if="regenerable" class="otra" icon="lucide:refresh-cw" size="44" aria-label="Otra propuesta" title="Otra propuesta" @click="otraPropuesta" />
         <CandadoCampo v-if="regenerable" v-model="bloqueado" que="este paso" :tamano="44" contorno class="candado-paso" />
-        <v-btn v-if="E.paso < 10" variant="flat" color="primary" class="seguir ml-auto" width="152" append-icon="lucide:arrow-right" @click="seguir">{{ E.paso === 9 ? 'Exportar' : 'Seguir' }}</v-btn>
+        <v-btn v-if="E.paso < 10" variant="flat" color="primary" class="seguir ml-auto" width="152" append-icon="lucide:arrow-right" @click="seguir">{{ E.paso === 9 ? 'Exportar' : E.paso === 8 ? 'Validar' : 'Seguir' }}</v-btn>
       </div>
     </v-container>
   </v-footer>

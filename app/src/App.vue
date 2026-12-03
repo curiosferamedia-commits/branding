@@ -1,5 +1,6 @@
 <script setup>
-import { ref, computed, onMounted, watchEffect } from 'vue'
+import { ref, computed, onMounted, watch, watchEffect } from 'vue'
+import 'vuetify/lib/components/VWindow/VWindow.css'
 import { useTheme } from 'vuetify'
 import CargaQuantiverso from './componentes/CargaQuantiverso.vue'
 import CabeceraApp from './componentes/CabeceraApp.vue'
@@ -23,6 +24,11 @@ import { URL_FUENTES } from './logica/marca'
 
 const PASOS = { 3: PasoNombre, 4: PasoValores, 5: PasoColores, 6: PasoTipografia, 7: PasoIconos, 8: PasoLogotipo, 9: PasoComponentes, 10: PasoExportar }
 const actual = computed(() => PASOS[E.paso])
+// Transición de desplazamiento entre secciones: avanzar entra por la derecha, volver por la izquierda
+const haciaAtras = ref(false)
+watch(() => E.paso, (n, v) => { haciaAtras.value = n < v })
+// Se usan las transiciones de v-window de Vuetify (desplazamiento a todo el ancho)
+const transicion = computed(() => haciaAtras.value ? 'v-window-x-reverse-transition' : 'v-window-x-transition')
 // La carga se cierra cuando la app está lista de verdad: fuentes cargadas y estado de la IA comprobado.
 const listo = ref(false)
 // Gestos: deslizar a la izquierda pasa a la sección siguiente (solo si la actual es válida); a la derecha, vuelve.
@@ -70,8 +76,12 @@ onMounted(async () => {
           <p class="paso-texto" aria-live="polite">Paso {{ E.paso - 1 }} de 9</p>
           <v-progress-linear :model-value="(E.paso - 1) / 9 * 100" aria-label="Progreso" />
         </template>
-        <ChatInicio v-if="E.paso === 1" />
-        <component :is="actual" v-else :key="E.paso" />
+        <div class="secciones position-relative">
+          <Transition :name="transicion">
+            <ChatInicio v-if="E.paso === 1" key="chat" />
+            <component :is="actual" v-else :key="E.paso" />
+          </Transition>
+        </div>
       </v-container>
       <NavPasos v-if="vista === 'app' && E.paso > 1" />
     </v-main>

@@ -20,6 +20,8 @@ function zipTodo() {
     'Archivos:', `  ${s}.tokens.json  tokens de diseño (formato W3C)`, `  ${s}.css  variables CSS (claro y oscuro)`, `  ${s}.vuetify.js  tema de Vuetify 3`, '  logotipos/  horizontal, vertical e icono, en claro y oscuro (SVG)', ''].join('\n')
   const archivos = { 'LEEME.txt': strToU8(leeme), [`${s}.tokens.json`]: strToU8(JSON.stringify(t, null, 2)), [`${s}.css`]: strToU8(css()), [`${s}.vuetify.js`]: strToU8(vuetify()) }
   for (const v of ['horizontal', 'vertical', 'icono']) for (const m of ['claro', 'oscuro']) archivos[`logotipos/${s}-${v}-${m}.svg`] = strToU8(logoSVG(v, m))
+  // Logotipos generados con IA (Gemini): se añaden tal cual llegaron, si vienen como data URL
+  if (E.logoIA) for (const v of ['horizontal', 'vertical', 'icono']) { const m = /^data:image\/(\w+);base64,(.+)$/.exec(E.logoIA[v] || ''); if (m) archivos[`logotipos/${s}-${v}-ia.${m[1]}`] = Uint8Array.from(atob(m[2]), c => c.charCodeAt(0)) }
   descargar(`${s}-marca.zip`, zipSync({ [s]: archivos }), 'application/zip')
   avisar('Descargando tu marca en un .zip')
 }

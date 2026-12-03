@@ -19,3 +19,17 @@ export async function pedirTexto(sistema, usuario) {
   if (!r.ok) throw new Error('La IA no respondió (' + r.status + ')')
   return (await r.json()).choices?.[0]?.message?.content ?? ''
 }
+
+// Logotipo con IA generativa de imágenes (Gemini). La clave NUNCA va en el navegador:
+// VITE_LOGO_URL apunta a un servicio propio (p. ej. una función de Supabase) que llama a Gemini
+// y devuelve { horizontal, vertical, icono } como imágenes (data URL o URL https).
+export const LOGO_IA = { url: (import.meta.env.VITE_LOGO_URL || '').replace(/\/$/, '') }
+/** Pide las tres versiones del logotipo. Lanza un error si no hay servicio o no responde. */
+export async function generarLogos(peticion) {
+  if (!LOGO_IA.url) throw new Error('sin servicio de logotipos')
+  const r = await fetch(LOGO_IA.url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(peticion), signal: AbortSignal.timeout(60000) })
+  if (!r.ok) throw new Error('El servicio de logotipos no respondió (' + r.status + ')')
+  const d = await r.json()
+  if (!d.horizontal || !d.vertical || !d.icono) throw new Error('Respuesta incompleta')
+  return { horizontal: d.horizontal, vertical: d.vertical, icono: d.icono }
+}

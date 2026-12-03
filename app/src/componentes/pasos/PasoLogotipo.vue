@@ -1,27 +1,24 @@
 <script setup>
-import { SIMBOLOS, logoSVG } from '../../logica/marca'
+// Logotipo: tres versiones a la vez (horizontal, vertical e icono). No se elige entre ellas:
+// el usuario las valida con «Validar» o pide cambios en el chat, que las regenera con la IA de imágenes (Gemini).
+import { logoSVG } from '../../logica/marca'
 import { E } from '../../estado'
+const VERSIONES = [{ v: 'horizontal', t: 'Horizontal' }, { v: 'vertical', t: 'Vertical' }, { v: 'icono', t: 'Icono' }]
 </script>
 <template>
   <section class="paso-actual">
     <h1>7. Logotipo</h1>
-    <p>Horizontal, vertical e icono, en claro y oscuro.</p>
-    <v-radio-group v-model="E.simbolo" label="Símbolo" inline>
-      <v-radio v-for="s in SIMBOLOS" :key="s" :value="s" :label="s" />
-    </v-radio-group>
-    <v-row dense class="logos mt-3">
-      <template v-for="v in ['horizontal', 'vertical', 'icono']" :key="v">
-        <v-col v-for="m in ['claro', 'oscuro']" :key="v + m" cols="6">
-          <v-card class="caja pa-2" rounded="lg">
-            <v-card-subtitle class="pa-0 mb-1 text-caption">{{ v }} · {{ m }}</v-card-subtitle>
-            <div v-html="logoSVG(v, m)" />
-          </v-card>
-        </v-col>
-      </template>
-    </v-row>
+    <p>Tu logotipo en sus tres versiones. Si te gusta, valídalo; si no, pide el cambio en el chat.</p>
+    <div class="d-flex flex-column ga-4 mt-4">
+      <v-card v-for="x in VERSIONES" :key="x.v" :class="['logo-' + x.v, 'pa-4']" variant="outlined">
+        <v-card-subtitle class="pa-0 mb-2">{{ x.t }}</v-card-subtitle>
+        <v-img v-if="E.logoIA" :src="E.logoIA[x.v]" :alt="`Logotipo ${x.t.toLowerCase()}`" height="120" contain />
+        <div v-else class="lienzo" v-html="logoSVG(x.v, 'claro')" />
+      </v-card>
+    </div>
   </section>
 </template>
 <style scoped>
-.caja :deep(svg) { display: block; width: 100%; height: 96px; }
-.caja .v-card-subtitle { line-height: 20px; opacity: 1; color: rgb(var(--v-theme-on-surface-variant)); }
+.lienzo :deep(svg) { display: block; width: 100%; height: 120px; }
+.v-card-subtitle { line-height: 20px; opacity: 1; color: rgb(var(--v-theme-on-surface-variant)); }
 </style>

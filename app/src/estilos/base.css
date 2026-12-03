@@ -28,3 +28,12 @@ p { margin: 0 0 12px; }
 /* Estructura de app: la página no se desplaza; solo el contenido (v-main scrollable). Cabecera y pies siempre fijos. */
 html, body { overflow: hidden !important; height: 100%; }
 .v-application__wrap { height: 100dvh; min-height: 0; }
+
+/* Cambio de sección: desplazamiento lateral (transiciones v-window de Vuetify) */
+.secciones { overflow-x: clip; }
+@media (prefers-reduced-motion: reduce) {
+  .secciones .v-window-x-transition-enter-active, .secciones .v-window-x-transition-leave-active,
+  .secciones .v-window-x-reverse-transition-enter-active, .secciones .v-window-x-reverse-transition-leave-active { transition: opacity .15s linear; }
+  .secciones .v-window-x-transition-enter-from, .secciones .v-window-x-transition-leave-to,
+  .secciones .v-window-x-reverse-transition-enter-from, .secciones .v-window-x-reverse-transition-leave-to { transform: none; opacity: 0; }
+}
